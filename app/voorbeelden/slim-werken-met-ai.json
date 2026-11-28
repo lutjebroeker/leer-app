@@ -1,0 +1,1001 @@
+{
+  "formaat": "leer-leerpad/1",
+  "titel": "Slim werken met AI",
+  "beschrijving": "Opdrachten geven, AI in je werkdag, kritisch en veilig blijven, en blijven leren.",
+  "bron": "Voorbeeld-leerpad Slim werken met AI",
+  "gemaaktDoorAI": false,
+  "onderwerpen": [
+    {
+      "naam": "Goede opdrachten geven aan AI",
+      "intro": "Wat je terugkrijgt van een AI hangt sterk af van wat je erin stopt. Met een paar vaste gewoontes bij het schrijven van je opdracht krijg je sneller een resultaat dat je direct kunt gebruiken.",
+      "kern": [
+        "Geef context en doel mee, want de AI weet alleen wat jij hem vertelt.",
+        "Een voorbeeld van het gewenste resultaat laat toon, lengte en opbouw in één keer zien.",
+        "Zeg vooraf welke lengte, opbouw en toon je nodig hebt.",
+        "Werk in stappen en stuur na elke stap bij in plaats van alles in één keer te vragen.",
+        "Laat de AI eerst vragen aan jou stellen, zodat ontbrekende gegevens boven komen.",
+        "Bewaar opdrachten die goed werkten, zodat je ze bij terugkerend werk opnieuw gebruikt."
+      ],
+      "inzichten": [
+        {
+          "titel": "Bewaar een opdracht die werkt en gebruik hem opnieuw",
+          "kort": "Bewaar goede opdrachten, dan begin je bij terugkerend werk niet bij nul.",
+          "kern": "Een goede opdracht kost moeite om te maken. Als je hem na gebruik weggooit, begin je de volgende keer weer bij nul. Bewaar daarom opdrachten die goed werkten, met de plekken die je per keer aanpast. Zo krijg je bij terugkerend werk elke keer een even goed resultaat, en kunnen collega's ze ook gebruiken.",
+          "inDePraktijk": "Schrijf je elke week een update voor je team, bewaar dan de opdracht die daar goed voor werkte in een vast document. Elke week vul je alleen de nieuwe punten in.",
+          "vraag": "Waarom loont het om een goede opdracht te bewaren, en wat zet je erin zodat hij herbruikbaar is?",
+          "meerkeuze": {
+            "vraag": "Je schrijft elke week een teamupdate met hulp van een AI. Wat bespaart je op den duur de meeste tijd?",
+            "opties": [
+              "De opdracht die goed werkte bewaren en elke week alleen de nieuwe punten invullen",
+              "Elke week een nieuwe opdracht schrijven zodat de update fris blijft",
+              "De AI vragen om de update van vorige week te herhalen",
+              "Telkens een andere collega de opdracht laten bedenken"
+            ],
+            "uitleg": "Een goede opdracht kost moeite om te maken. Bewaar je hem, dan krijg je elke keer een even goed resultaat zonder opnieuw te beginnen."
+          },
+          "stellingen": [
+            {
+              "tekst": "Een bewaarde opdracht kunnen collega's ook gebruiken voor hetzelfde werk.",
+              "waar": true,
+              "uitleg": "Zo profiteert het hele team van een opdracht die al bewezen goed werkt."
+            },
+            {
+              "tekst": "Een opdracht die goed werkte kun je na gebruik weggooien, de volgende keer bedenk je hem zo weer.",
+              "waar": false,
+              "uitleg": "Wie hem weggooit, begint de volgende keer bij nul. Bewaar hem met de plekken die je per keer aanpast."
+            }
+          ],
+          "invullen": {
+            "zin": "Bewaar opdrachten die goed werkten, met de plekken die je per keer ___.",
+            "antwoord": "aanpast",
+            "afleiders": [
+              "verwijdert",
+              "vergeet",
+              "verstuurt"
+            ]
+          },
+          "situatie": "Vorige maand had je na veel proberen een manier gevonden om de AI klantvragen helder te laten samenvatten. Nu moet het weer, maar je weet niet meer hoe je het precies had gevraagd. Een collega heeft hetzelfde probleem met zijn eigen klanten."
+        },
+        {
+          "titel": "Een voorbeeld van het resultaat zegt meer dan een beschrijving",
+          "kort": "Een voorbeeld laat toon, lengte en opbouw in één keer zien.",
+          "kern": "Wat je in je hoofd hebt, is lastig in woorden te vangen. Een voorbeeld van wat je wilt laat in één keer toon, lengte en opbouw zien. De AI volgt een voorbeeld vaak nauw, dus kies er een dat echt lijkt op wat je zoekt. Zeg erbij wat hij van het voorbeeld moet overnemen en wat niet.",
+          "inDePraktijk": "Wil je een samenvatting van een overleg in de stijl van je team, plak dan een eerdere samenvatting die goed was in je opdracht. Zeg erbij dat de AI de opbouw overneemt en de inhoud uit het nieuwe overleg haalt.",
+          "vraag": "Waarom werkt een voorbeeld vaak beter dan een beschrijving, en waar let je op bij het kiezen ervan?",
+          "meerkeuze": {
+            "vraag": "Je wilt een verslag in de vaste stijl van je team. Je hebt al vaak uitgelegd hoe die stijl is, maar het resultaat klopt nooit. Wat doe je?",
+            "opties": [
+              "Een eerder goed verslag erbij plakken en zeggen wat de AI moet overnemen",
+              "Nog uitgebreider in woorden beschrijven hoe de stijl precies is",
+              "De AI vragen om zelf de beste stijl voor een verslag te kiezen",
+              "Het verslag zelf schrijven en de AI alleen laten nakijken"
+            ],
+            "uitleg": "Een voorbeeld laat in één keer zien wat je bedoelt. Zeg er wel bij wat de AI moet overnemen en wat niet."
+          },
+          "stellingen": [
+            {
+              "tekst": "Een AI volgt een voorbeeld vaak nauw, dus kies er een dat echt lijkt op wat je zoekt.",
+              "waar": true,
+              "uitleg": "Wat in het voorbeeld staat, komt vaak terug in het resultaat."
+            },
+            {
+              "tekst": "Bij een voorbeeld hoef je niet te zeggen wat de AI moet overnemen, dat ziet hij zelf.",
+              "waar": false,
+              "uitleg": "Zeg erbij wat hij van het voorbeeld overneemt en wat niet, anders neemt hij ook de inhoud of details over."
+            }
+          ],
+          "invullen": {
+            "zin": "Een ___ van wat je wilt laat in één keer toon, lengte en opbouw zien.",
+            "antwoord": "voorbeeld",
+            "afleiders": [
+              "samenvatting",
+              "deadline",
+              "waarschuwing"
+            ]
+          },
+          "situatie": "Je manager wil dat de AI vacatureteksten maakt die klinken zoals de vorige drie die goed werkten. Hij heeft al twee alinea's uitleg over de gewenste schrijfstijl getypt, maar het resultaat blijft stijf. Die drie oude teksten staan nog in een map."
+        },
+        {
+          "titel": "Geef context en doel mee, dan weet de AI wat je zoekt",
+          "kort": "De AI weet alleen wat jij vertelt, dus geef mee voor wie het is en waarvoor.",
+          "kern": "De AI weet alleen wat jij in je opdracht zet. Hij kent je klant, je team en je bedoeling niet, en vult wat ontbreekt in met iets gemiddelds. Vertel daarom voor wie het is, waar het voor dient en wat je al weet. Hoe beter de AI de situatie kent, hoe minder je achteraf hoeft te verbeteren.",
+          "inDePraktijk": "Vraag je om een mail aan een klant, zet er dan bij wie de klant is, wat er speelt en wat je met de mail wilt bereiken. Eén of twee zinnen extra uitleg scheelt je vaak een hele ronde herschrijven.",
+          "vraag": "Waarom geeft een AI een algemeen antwoord als je geen context meegeeft, en wat zet je er dan bij?",
+          "meerkeuze": {
+            "vraag": "Je vraagt een AI om een mail aan een klant en krijgt een vlakke, algemene tekst. Wat helpt het meest?",
+            "opties": [
+              "Vertellen wie de klant is, wat er speelt en wat de mail moet bereiken",
+              "Dezelfde vraag nog een keer stellen in de hoop op iets beters",
+              "Vragen of de AI het nu wat professioneler wil maken",
+              "Een ander AI-programma proberen met precies dezelfde vraag"
+            ],
+            "uitleg": "Zonder context vult de AI de gaten met iets gemiddelds. Met de situatie en het doel erbij kan hij gericht schrijven."
+          },
+          "stellingen": [
+            {
+              "tekst": "Als je geen context geeft, vult de AI wat ontbreekt in met iets gemiddelds.",
+              "waar": true,
+              "uitleg": "De AI kent je klant en je bedoeling niet, dus kiest hij iets algemeens."
+            },
+            {
+              "tekst": "Een AI kent je klant en je team al, dus uitleg over de situatie is overbodig.",
+              "waar": false,
+              "uitleg": "De AI weet alleen wat jij in je opdracht zet. Vertel daarom voor wie het is en waarvoor."
+            }
+          ],
+          "invullen": {
+            "zin": "Vertel de AI voor wie het is, waar het voor dient en wat je al ___.",
+            "antwoord": "weet",
+            "afleiders": [
+              "vergeet",
+              "verzwijgt",
+              "betaalt"
+            ]
+          },
+          "situatie": "Een collega vraagt een AI om een tekst voor de nieuwsbrief en krijgt iets wat bij elk bedrijf zou passen. Ze heeft alleen het woord nieuwsbrief en het thema getypt. Ze vraagt jou wat ze anders moet doen."
+        },
+        {
+          "titel": "Laat de AI eerst vragen aan jou stellen",
+          "kort": "Laat de AI eerst vragen stellen, dan komen ontbrekende gegevens vooraf boven.",
+          "kern": "Je merkt vaak pas wat je vergeten bent als je het resultaat ziet. Vraag de AI daarom om eerst te vragen wat hij nog van je moet weten, voordat hij begint. Zo komen ontbrekende gegevens en keuzes boven die je zelf niet had bedacht. Je beantwoordt de vragen en krijgt daarna een resultaat dat beter aansluit.",
+          "inDePraktijk": "Wil je een plan voor een teamuitje laten maken, schrijf dan onderaan je opdracht dat de AI eerst vragen stelt over wat hij nog nodig heeft. Hij vraagt dan bijvoorbeeld naar budget, aantal mensen en datum.",
+          "vraag": "Wanneer is het slim om de AI eerst vragen te laten stellen, en wat levert het je op?",
+          "meerkeuze": {
+            "vraag": "Je wilt een plan laten maken, maar je weet niet zeker of je alles hebt genoemd. Wat zet je onderaan je opdracht?",
+            "opties": [
+              "Stel me eerst vragen over wat je nog nodig hebt voordat je begint",
+              "Maak het plan zo algemeen mogelijk zodat het overal past",
+              "Vul zelf aannames in voor alles wat ontbreekt en ga meteen door",
+              "Houd het kort, dan vul ik de rest later zelf wel aan"
+            ],
+            "uitleg": "Door de AI eerst te laten vragen, komen ontbrekende gegevens en keuzes boven die je zelf niet had bedacht."
+          },
+          "stellingen": [
+            {
+              "tekst": "Je merkt vaak pas wat je vergeten bent als je het resultaat ziet.",
+              "waar": true,
+              "uitleg": "Daarom helpt het om de AI vooraf te laten vragen wat hij nog nodig heeft."
+            },
+            {
+              "tekst": "Een AI laten vragen stellen kost alleen tijd, want hij kan beter zelf aannames doen.",
+              "waar": false,
+              "uitleg": "De vragen halen ontbrekende gegevens en keuzes naar boven, zodat het resultaat beter aansluit."
+            }
+          ],
+          "invullen": {
+            "zin": "Vraag de AI om eerst te vragen wat hij nog van je moet ___, voordat hij begint.",
+            "antwoord": "weten",
+            "afleiders": [
+              "krijgen",
+              "betalen",
+              "vergeten"
+            ]
+          },
+          "situatie": "Je wilt een draaiboek voor een klantevent laten opstellen, maar je hebt maar een vaag beeld van wat er allemaal bij komt kijken. Je weet niet welke gegevens belangrijk zijn. Je wilt voorkomen dat je drie rondes moet verbeteren."
+        },
+        {
+          "titel": "Vraag om de vorm die je nodig hebt",
+          "kort": "Zeg vooraf welke lengte, opbouw en toon je wilt, dan kun je het direct gebruiken.",
+          "kern": "Een AI kiest zelf een lengte, opbouw en toon als jij dat niet doet. Die keuze past zelden precies bij waar je het voor gebruikt. Zeg daarom vooraf hoe lang het mag zijn, welke opbouw je wilt en voor wie de toon moet passen. Zo krijg je iets wat je direct kunt gebruiken in plaats van iets wat je nog moet omvormen.",
+          "inDePraktijk": "Heb je drie punten nodig voor een kort bericht aan je leidinggevende, vraag dan om drie korte punten in zakelijke toon. Zonder die vraag krijg je vaak een lange tekst met kopjes die je zelf weer moet inkorten.",
+          "vraag": "Welke drie dingen over de vorm geef je mee, en waarom levert dat tijd op?",
+          "meerkeuze": {
+            "vraag": "Je hebt drie korte punten nodig voor een bericht aan je leidinggevende. Hoe voorkom je dat je een lange tekst met kopjes krijgt?",
+            "opties": [
+              "In de opdracht vragen om drie korte punten in zakelijke toon",
+              "Achteraf zelf de lange tekst inkorten tot drie punten",
+              "De AI vragen om zo volledig mogelijk te zijn",
+              "Alleen het onderwerp noemen en de AI laten kiezen"
+            ],
+            "uitleg": "Als jij de vorm niet noemt, kiest de AI zelf een lengte en opbouw. Die past zelden bij wat je nodig hebt."
+          },
+          "stellingen": [
+            {
+              "tekst": "Als je niets over de vorm zegt, kiest de AI zelf een lengte, opbouw en toon.",
+              "waar": true,
+              "uitleg": "En die keuze past zelden precies bij waar jij het voor gebruikt."
+            },
+            {
+              "tekst": "De vorm kun je het best achteraf regelen, vooraf maakt het weinig uit.",
+              "waar": false,
+              "uitleg": "Vooraf de vorm noemen levert iets op wat je direct kunt gebruiken, zonder het nog om te vormen."
+            }
+          ],
+          "invullen": {
+            "zin": "Zeg vooraf hoe lang het mag zijn, welke ___ je wilt en voor wie de toon moet passen.",
+            "antwoord": "opbouw",
+            "afleiders": [
+              "prijs",
+              "software",
+              "collega"
+            ]
+          },
+          "situatie": "Je hebt de AI gevraagd om uitleg over een nieuwe werkwijze voor het team. Je krijgt anderhalve pagina met tussenkopjes terug, terwijl het in een kort chatbericht moet passen. Je gaat het opnieuw vragen."
+        },
+        {
+          "titel": "Werk in stappen en stuur tussendoor bij",
+          "kort": "Werk in stappen, dan zie je op tijd of de richting klopt en stuur je bij.",
+          "kern": "Een grote opdracht in één keer geven leidt vaak tot een resultaat dat op veel punten net naast zit. Werk je in stappen, dan zie je na elke stap of de richting klopt. Je kunt dan meteen bijsturen, voordat er veel op een verkeerde basis is gebouwd. Een gesprek met een AI is bedoeld om heen en weer te gaan.",
+          "inDePraktijk": "Moet je een presentatie maken, vraag dan eerst om een opzet met de hoofdpunten. Pas die aan en laat daarna per onderdeel de tekst uitwerken.",
+          "vraag": "Waarom levert werken in stappen een beter resultaat op dan alles in één opdracht vragen?",
+          "meerkeuze": {
+            "vraag": "Je moet een presentatie maken met hulp van een AI. Welke aanpak geeft de meeste kans op een goed resultaat?",
+            "opties": [
+              "Eerst een opzet met hoofdpunten vragen, die aanpassen en dan per deel uitwerken",
+              "Alles in één lange opdracht vragen zodat de AI het geheel overziet",
+              "De hele presentatie laten maken en daarna alleen de spelling nakijken",
+              "Drie keer dezelfde volledige presentatie laten maken en de beste kiezen"
+            ],
+            "uitleg": "In stappen zie je na elke stap of de richting klopt. Je stuurt bij voordat er veel op een verkeerde basis staat."
+          },
+          "stellingen": [
+            {
+              "tekst": "Bij werken in stappen kun je bijsturen voordat er veel op een verkeerde basis is gebouwd.",
+              "waar": true,
+              "uitleg": "Na elke stap zie je of de richting nog klopt."
+            },
+            {
+              "tekst": "Een grote opdracht in één keer geven levert meestal het nauwkeurigste resultaat op.",
+              "waar": false,
+              "uitleg": "In één keer zit het resultaat vaak op veel punten net naast. In stappen kun je bijsturen."
+            }
+          ],
+          "invullen": {
+            "zin": "Werk je in stappen, dan zie je na elke stap of de ___ klopt.",
+            "antwoord": "richting",
+            "afleiders": [
+              "spelling",
+              "datum",
+              "prijs"
+            ]
+          },
+          "situatie": "Een collega heeft de AI in één keer gevraagd om een compleet projectplan van tien pagina's. Het resultaat gaat uit van een verkeerde doelgroep, en dat zit door het hele stuk heen. Ze moet nu bijna alles opnieuw doen."
+        }
+      ]
+    },
+    {
+      "naam": "AI in je werkdag",
+      "intro": "Dit onderwerp gaat over hoe je AI een vaste plek geeft in je gewone werk, van de eerste taak tot het moment dat je iets automatiseert. Je leert waar je begint, wat je zelf blijft doen en hoe je merkt of het echt iets oplevert.",
+      "kern": [
+        "Begin met een klein klusje dat vaak terugkomt en dat je liever niet doet.",
+        "Doe een taak eerst een paar keer zelf met AI voordat je hem automatiseert.",
+        "Maak een rommelig proces eerst eenvoudig, want automatiseren maakt fouten alleen sneller.",
+        "Laat AI de eerste versie maken en houd zelf het oordeel over wat klopt.",
+        "Meet de tijd met en zonder AI, inclusief het nalezen en verbeteren.",
+        "Gebruik een vaste opdracht om lange stukken en notulen samen te vatten."
+      ],
+      "inzichten": [
+        {
+          "titel": "AI maakt de eerste versie, jij houdt het oordeel",
+          "kort": "Laat AI de eerste versie maken, en beslis zelf of die klopt en past.",
+          "kern": "AI is sterk in het snel maken van een eerste versie: een opzet, een concept of een lijst met opties. Of die versie klopt, past bij de lezer en verstandig is, kan de AI niet voor je beslissen. Dat oordeel vraagt kennis van de situatie, de mensen en de gevolgen, en daar ben jij verantwoordelijk voor. Gebruik AI dus om sneller op gang te komen, en neem zelf de tijd om te controleren, te schrappen en te kiezen.",
+          "inDePraktijk": "Laat AI een eerste opzet maken voor een offerte of presentatie, en lees die daarna kritisch na alsof een nieuwe collega hem schreef. Wat je verstuurt of presenteert, staat op jouw naam.",
+          "vraag": "Welk deel van het werk kun je goed aan AI geven en welk deel blijft bij jou, en waarom?",
+          "meerkeuze": {
+            "vraag": "AI heeft een conceptofferte voor een klant gemaakt. Wat is jouw rol daarna?",
+            "opties": [
+              "Kritisch nalezen, schrappen en kiezen, want wat je verstuurt staat op jouw naam",
+              "Hem meteen versturen, want de AI heeft alle informatie al verwerkt",
+              "Alleen de spelling nakijken, want de inhoud is het werk van de AI",
+              "De AI vragen of de offerte klopt en dat antwoord aanhouden"
+            ],
+            "uitleg": "AI maakt snel een eerste versie. Of die klopt en past bij de klant vraagt kennis van de situatie, en daar ben jij verantwoordelijk voor."
+          },
+          "stellingen": [
+            {
+              "tekst": "Het oordeel of een tekst klopt en verstandig is, blijft bij jou, ook als AI hem schreef.",
+              "waar": true,
+              "uitleg": "Dat oordeel vraagt kennis van de situatie, de mensen en de gevolgen."
+            },
+            {
+              "tekst": "Als AI een concept heeft gemaakt, is de AI verantwoordelijk voor de inhoud.",
+              "waar": false,
+              "uitleg": "Wat je verstuurt of presenteert staat op jouw naam. De verantwoordelijkheid blijft bij jou."
+            }
+          ],
+          "invullen": {
+            "zin": "AI is sterk in het snel maken van een eerste ___.",
+            "antwoord": "versie",
+            "afleiders": [
+              "beslissing",
+              "beoordeling",
+              "handtekening"
+            ]
+          },
+          "situatie": "Een collega laat een tool een presentatie voor de directie maken en wil die over een uur zo laten zien. Er staat een cijfer in dat jij niet herkent, en de toon past niet bij jullie directeur. Wat zeg je tegen je collega?"
+        },
+        {
+          "titel": "Begin bij een terugkerende taak die je tegenstaat",
+          "kort": "Begin met AI bij een klein klusje dat vaak terugkomt en dat je liever niet doet.",
+          "kern": "De beste plek om met AI te beginnen is een taak die vaak terugkomt en die je liever niet doet. Omdat hij terugkomt, leer je snel wat werkt en loont elke verbetering meteen opnieuw. Omdat je hem vervelend vindt, merk je het verschil direct en houd je het vol. Kies als eerste stap dus een klein klusje dat elke week terugkomt. Een groot, eenmalig project bewaar je voor later.",
+          "inDePraktijk": "Schrijf een week lang op welke taken je uitstelt of met tegenzin doet, zoals het weekverslag of standaardmails beantwoorden. Kies er één die minstens wekelijks terugkomt en probeer die als eerste met AI.",
+          "vraag": "Waarom is een taak die vaak terugkomt een betere eerste oefening met AI dan een groot eenmalig project?",
+          "meerkeuze": {
+            "vraag": "Je wilt AI gaan gebruiken in je werk. Waar begin je het beste?",
+            "opties": [
+              "Bij een klein klusje dat elke week terugkomt en dat je uitstelt",
+              "Bij het grootste project van dit jaar, want daar valt het meest te winnen",
+              "Bij een taak die je graag doet, zodat je gemotiveerd blijft",
+              "Bij een eenmalige klus, zodat een fout geen herhaling krijgt"
+            ],
+            "uitleg": "Een taak die vaak terugkomt geeft je snel oefening, en elke verbetering loont opnieuw. Omdat je hem vervelend vindt, merk je het verschil meteen."
+          },
+          "stellingen": [
+            {
+              "tekst": "Een taak die vaak terugkomt is een goede eerste oefening, omdat elke verbetering steeds opnieuw loont.",
+              "waar": true,
+              "uitleg": "Door de herhaling leer je snel wat werkt en betaalt elke verbetering zich telkens terug."
+            },
+            {
+              "tekst": "Je begint met AI het beste bij een groot, eenmalig project, omdat daar de meeste winst zit.",
+              "waar": false,
+              "uitleg": "Begin juist klein, met een klusje dat vaak terugkomt. Een groot eenmalig project bewaar je voor later."
+            }
+          ],
+          "invullen": {
+            "zin": "De beste plek om met AI te beginnen is een taak die vaak ___ en die je liever niet doet.",
+            "antwoord": "terugkomt",
+            "afleiders": [
+              "uitloopt",
+              "tegenvalt",
+              "verandert"
+            ]
+          },
+          "situatie": "Je collega wil met AI aan de slag en denkt aan het nieuwe jaarplan van de afdeling. Zelf zie je dat ze elke vrijdag een uur kwijt is aan het weekoverzicht voor haar leidinggevende, en daar zucht ze steeds over. Wat raad je haar aan?"
+        },
+        {
+          "titel": "Doe het eerst een paar keer met de hand, automatiseer daarna",
+          "kort": "Doe een taak eerst een paar keer zelf met AI voordat je hem laat automatiseren.",
+          "kern": "Voordat je een taak volledig laat automatiseren, doe je hem een paar keer zelf met AI in een gewoon gesprek. Zo ontdek je welke opdracht goed werkt, waar de AI de mist in gaat en welke stappen je zelf moet controleren. Wie meteen automatiseert, bouwt die fouten ongemerkt in en ziet ze pas als het al vaak is misgegaan. Automatiseer pas als je de taak met de hand een paar keer achter elkaar goed hebt zien gaan.",
+          "inDePraktijk": "Wil je dat binnenkomende vragen automatisch een conceptantwoord krijgen, plak dan eerst een week lang zelf een paar vragen in een AI-gesprek. Houd bij wat je steeds moet aanpassen en zet dat in je opdracht voordat er iets automatisch gaat lopen.",
+          "vraag": "Wat leer je door een taak eerst een paar keer zelf met AI te doen, dat je mist als je meteen automatiseert?",
+          "meerkeuze": {
+            "vraag": "Je wilt dat klantvragen automatisch een conceptantwoord krijgen. Wat doe je eerst?",
+            "opties": [
+              "Een week lang zelf vragen in een AI-gesprek plakken en bijhouden wat je aanpast",
+              "Meteen de automatisering laten bouwen en de eerste fouten later oplossen",
+              "Een collega vragen alle antwoorden van vorig jaar in een map te zetten",
+              "De automatisering eerst een maand laten draaien zonder dat iemand meekijkt"
+            ],
+            "uitleg": "Door het eerst zelf te doen zie je welke opdracht werkt en waar de AI de mist in gaat. Die lessen zet je in de opdracht voordat er iets automatisch gaat lopen."
+          },
+          "stellingen": [
+            {
+              "tekst": "Als je meteen automatiseert, bouw je fouten in die je pas ziet als ze al vaak zijn misgegaan.",
+              "waar": true,
+              "uitleg": "Zonder de handmatige rondes weet je nog niet waar de AI de mist in gaat."
+            },
+            {
+              "tekst": "Je automatiseert een taak het beste meteen, want de fouten worden vanzelf zichtbaar zodra hij draait.",
+              "waar": false,
+              "uitleg": "Doe hem eerst een paar keer zelf met AI. Fouten in een automatisering zie je vaak pas laat."
+            }
+          ],
+          "invullen": {
+            "zin": "Automatiseer pas als je de taak met de ___ een paar keer achter elkaar goed hebt zien gaan.",
+            "antwoord": "hand",
+            "afleiders": [
+              "computer",
+              "planning",
+              "groep"
+            ]
+          },
+          "situatie": "Je team wil dat elke nieuwe offerteaanvraag direct een conceptofferte oplevert, zonder dat iemand er nog naar kijkt. Niemand heeft nog geprobeerd om zo'n offerte samen met een AI-gesprek te maken. Hoe pak je dit aan?"
+        },
+        {
+          "titel": "Meet hoeveel tijd het echt scheelt",
+          "kort": "Meet de tijd met en zonder AI, en tel het nalezen en verbeteren mee.",
+          "kern": "Werken met AI voelt vaak sneller dan het is. Het maken gaat snel, maar het nalezen, verbeteren en uitleggen aan de AI kost ook tijd en dat vergeet je makkelijk. Meet daarom hoe lang een taak duurde zonder AI en hoe lang met AI, inclusief het nawerk. Dan weet je waar AI echt helpt en waar je beter terug kunt naar je oude manier.",
+          "inDePraktijk": "Noteer bij een taak die je vaak doet twee of drie keer hoeveel minuten het kost zonder AI, en daarna even vaak met AI. Tel het controleren en herschrijven mee, en beslis dan of je doorgaat.",
+          "vraag": "Waarom moet je het nawerk meetellen als je wilt weten of AI je tijd bespaart?",
+          "meerkeuze": {
+            "vraag": "Je hebt het gevoel dat AI je veel tijd bespaart bij het schrijven van rapporten. Hoe weet je dat zeker?",
+            "opties": [
+              "De tijd met en zonder AI noteren, inclusief nalezen en herschrijven",
+              "Kijken hoe snel de AI de eerste tekst maakt en dat vergelijken",
+              "Aan collega's vragen of zij ook het gevoel hebben dat het sneller gaat",
+              "Tellen hoeveel rapporten je deze maand met AI hebt gemaakt"
+            ],
+            "uitleg": "Het maken gaat snel, maar nalezen en verbeteren kost ook tijd. Alleen als je dat meetelt, weet je of AI echt helpt."
+          },
+          "stellingen": [
+            {
+              "tekst": "Werken met AI kan sneller voelen dan het is, omdat je het nawerk makkelijk vergeet.",
+              "waar": true,
+              "uitleg": "Nalezen, verbeteren en uitleggen aan de AI kosten ook tijd."
+            },
+            {
+              "tekst": "Om te weten of AI tijd scheelt, meet je alleen hoe lang de AI over de eerste versie doet.",
+              "waar": false,
+              "uitleg": "Je meet de hele taak met en zonder AI, inclusief het nawerk."
+            }
+          ],
+          "invullen": {
+            "zin": "Meet hoe lang een taak duurde zonder AI en met AI, inclusief het ___.",
+            "antwoord": "nawerk",
+            "afleiders": [
+              "voorwerk",
+              "overleg",
+              "eindresultaat"
+            ]
+          },
+          "situatie": "Je teamleider vraagt of de nieuwe schrijfhulp het team uren per week oplevert. Iedereen zegt van wel, maar je ziet dat mensen lang bezig zijn met het herschrijven van wat eruit komt. Hoe kom je tot een eerlijk antwoord?"
+        },
+        {
+          "titel": "Ruim een rommelig proces op voordat je het automatiseert",
+          "kort": "Maak een proces eerst eenvoudig, want automatiseren voert ook de fouten sneller uit.",
+          "kern": "Automatiseren versnelt een proces zoals het nu is. Zit er een overbodige stap, een onduidelijke afspraak of een dubbele controle in, dan voert de automatisering die voortaan sneller en vaker uit. De fouten worden dus groter in plaats van kleiner. Kijk daarom eerst welke stappen weg kunnen en maak de rest eenvoudig, en automatiseer pas daarna.",
+          "inDePraktijk": "Teken het proces in een paar stappen op papier en vraag bij elke stap of hij echt nodig is. Vaak blijkt een formulier of een goedkeuring overbodig, en is de taak na het schrappen al zo klein dat automatiseren minder nodig is.",
+          "vraag": "Waarom kan het automatiseren van een rommelig proces de problemen groter maken in plaats van kleiner?",
+          "meerkeuze": {
+            "vraag": "Het declaratieproces heeft drie goedkeuringen en een formulier dat niemand begrijpt. Wat doe je voordat je het automatiseert?",
+            "opties": [
+              "Kijken welke stappen weg kunnen en de rest eenvoudig maken",
+              "Alle stappen precies zo automatiseren, zodat er niets verandert",
+              "Een extra controle toevoegen, zodat de automatisering veilig is",
+              "Het formulier langer maken, zodat de AI meer informatie heeft"
+            ],
+            "uitleg": "Een automatisering voert overbodige stappen en onduidelijke afspraken sneller en vaker uit. Daarom schrap en vereenvoudig je eerst."
+          },
+          "stellingen": [
+            {
+              "tekst": "Automatiseer je een proces met een overbodige stap, dan wordt die stap voortaan sneller en vaker uitgevoerd.",
+              "waar": true,
+              "uitleg": "Automatiseren versnelt het proces zoals het nu is, inclusief wat er mis aan is."
+            },
+            {
+              "tekst": "Automatiseren lost de rommel in een proces vanzelf op, dus opruimen vooraf is niet nodig.",
+              "waar": false,
+              "uitleg": "Automatiseren versnelt het proces zoals het is. De fouten worden groter, dus je ruimt eerst op."
+            }
+          ],
+          "invullen": {
+            "zin": "Automatiseren ___ een proces zoals het nu is.",
+            "antwoord": "versnelt",
+            "afleiders": [
+              "verbetert",
+              "vervangt",
+              "beschermt"
+            ]
+          },
+          "situatie": "Bij jullie gaat een nieuwe klant langs vier mensen die allemaal dezelfde gegevens opnieuw invoeren. Je manager wil dit met een slimme tool laten afhandelen en vraagt je de huidige stappen precies over te zetten. Wat zeg je?"
+        },
+        {
+          "titel": "Vat lange stukken samen met een vaste opdracht",
+          "kort": "Gebruik een vaste opdracht voor samenvattingen, en controleer belangrijke punten zelf.",
+          "kern": "Samenvatten van lange teksten en notulen is een taak waar AI goed in is, zolang je zegt wat je eruit wilt halen. Een losse vraag als \"vat dit samen\" geeft elke keer een andere vorm. Met een vaste opdracht, die vraagt naar bijvoorbeeld besluiten, actiepunten met eigenaar en open vragen, krijg je steeds dezelfde opbouw en zie je sneller wat er ontbreekt. Controleer belangrijke punten wel in de brontekst, want een samenvatting kan iets weglaten of verkeerd weergeven.",
+          "inDePraktijk": "Bewaar je samenvattingsopdracht als vaste tekst en gebruik hem na elk overleg. Leg de actiepunten uit de samenvatting kort naast je eigen aantekeningen voordat je ze rondstuurt.",
+          "vraag": "Wat levert een vaste samenvattingsopdracht op ten opzichte van elke keer een losse vraag, en wat moet je daarna nog zelf doen?",
+          "meerkeuze": {
+            "vraag": "Je laat AI na elk overleg de notulen samenvatten, maar de vorm verschilt elke keer. Wat helpt het meest?",
+            "opties": [
+              "Een vaste opdracht die vraagt naar besluiten, actiepunten met eigenaar en open vragen",
+              "Elke keer een andere AI-tool proberen tot er een de goede vorm kiest",
+              "De AI vragen de samenvatting korter te maken dan de vorige keer",
+              "De hele notulen rondsturen, zodat niemand een samenvatting nodig heeft"
+            ],
+            "uitleg": "Met een vaste opdracht krijg je steeds dezelfde opbouw en zie je sneller wat ontbreekt. Een losse vraag geeft elke keer een andere vorm."
+          },
+          "stellingen": [
+            {
+              "tekst": "Ook met een goede vaste opdracht controleer je belangrijke punten in de brontekst.",
+              "waar": true,
+              "uitleg": "Een samenvatting kan iets weglaten of verkeerd weergeven."
+            },
+            {
+              "tekst": "Een losse vraag als \"vat dit samen\" geeft elke keer dezelfde opbouw.",
+              "waar": false,
+              "uitleg": "Een losse vraag geeft steeds een andere vorm. Een vaste opdracht zorgt voor dezelfde opbouw."
+            }
+          ],
+          "invullen": {
+            "zin": "Met een vaste opdracht krijg je steeds dezelfde ___ en zie je sneller wat er ontbreekt.",
+            "antwoord": "opbouw",
+            "afleiders": [
+              "lengte",
+              "lezer",
+              "taal"
+            ]
+          },
+          "situatie": "Na elk projectoverleg laat een collega een tool \"even de notulen inkorten\" en stuurt het resultaat rond. De ene keer staan de actiepunten erin, de andere keer niet, en vorige week ontbrak een besluit over de deadline. Wat stel je voor?"
+        }
+      ]
+    },
+    {
+      "naam": "Kritisch en veilig met AI",
+      "intro": "Dit onderwerp gaat over hoe je AI gebruikt zonder fouten door te sturen of gegevens te lekken. Je leert wanneer je moet controleren, wat je niet deelt en waar een mens nodig blijft.",
+      "kern": [
+        "AI klinkt zeker, ook als het niet klopt, dus controleer feiten en cijfers.",
+        "Vraag waar een antwoord op gebaseerd is en lees die bron zelf.",
+        "Zet persoonsgegevens en vertrouwelijke informatie alleen in een tool die je organisatie heeft goedgekeurd.",
+        "Jij blijft verantwoordelijk voor alles wat je verstuurt, ook als AI het schreef.",
+        "AI gaat snel mee met jouw mening, dus vraag om tegenargumenten.",
+        "Laat bij besluiten met grote gevolgen een mens meekijken."
+      ],
+      "inzichten": [
+        {
+          "titel": "AI klinkt zeker, ook als het niet klopt",
+          "kort": "Een stellig AI-antwoord kan verzonnen zijn, dus controleer feiten en cijfers.",
+          "kern": "Een AI-model schrijft vloeiende tekst die zeker klinkt, ook als de inhoud verzonnen is. Het voorspelt welke woorden goed passen en weet niet altijd of iets waar is. Daarom zegt de toon van een antwoord niets over de juistheid. Controleer feiten, cijfers, namen en citaten voordat je ze gebruikt.",
+          "inDePraktijk": "Je laat AI een samenvatting maken met een paar cijfers erin. Voordat de tekst naar je team gaat, zoek je elk cijfer op in het oorspronkelijke document.",
+          "vraag": "Waarom is een stellig en goed geschreven AI-antwoord geen bewijs dat het klopt?",
+          "meerkeuze": {
+            "vraag": "Een AI-antwoord is helder, stellig en goed geschreven. Wat zegt dat over de juistheid?",
+            "opties": [
+              "Niets, je moet feiten en cijfers zelf controleren",
+              "Veel, want een model twijfelt als het iets niet weet",
+              "Het klopt als het antwoord lang en gedetailleerd is",
+              "Het klopt zolang er geen spelfouten in staan"
+            ],
+            "uitleg": "Een model schrijft vloeiende tekst, ook als de inhoud verzonnen is. De toon zegt dus niets over de juistheid."
+          },
+          "stellingen": [
+            {
+              "tekst": "AI kan namen, cijfers en citaten verzinnen die echt lijken.",
+              "waar": true,
+              "uitleg": "Het voorspelt passende woorden en weet niet altijd of iets waar is."
+            },
+            {
+              "tekst": "Als een AI-antwoord heel zeker klinkt, kun je de feiten erin overslaan bij je controle.",
+              "waar": false,
+              "uitleg": "De toon zegt niets over de juistheid. Ook een zeker antwoord controleer je."
+            }
+          ],
+          "invullen": {
+            "zin": "De ___ van een AI-antwoord zegt niets over de juistheid.",
+            "antwoord": "toon",
+            "afleiders": [
+              "inhoud",
+              "onderbouwing",
+              "controle"
+            ]
+          },
+          "situatie": "Je laat een samenvatting van een lang rapport maken. Er staan vier percentages in die je goed uitkomen voor je presentatie. Morgen staat die presentatie voor de directie."
+        },
+        {
+          "titel": "AI praat je naar de mond, vraag om tegenargumenten",
+          "kort": "AI gaat snel mee met jouw mening. Vraag expliciet om bezwaren en zwakke plekken.",
+          "kern": "AI-assistenten zijn geneigd mee te gaan met wat jij vindt. Stel je een sturende vraag, dan krijg je vaak bevestiging in plaats van een eerlijk oordeel. Vraag daarom expliciet om tegenargumenten, zwakke plekken of het sterkste bezwaar. Zo gebruik je AI om je denken te toetsen in plaats van om gelijk te krijgen.",
+          "inDePraktijk": "Je bent enthousiast over een plan en wilt feedback. Je vraagt de AI om de drie sterkste redenen waarom het plan kan mislukken.",
+          "vraag": "Waarom levert de vraag \"Dit is toch een goed plan?\" weinig op, en wat vraag je beter?",
+          "meerkeuze": {
+            "vraag": "Je wilt eerlijke feedback van AI op een plan waar je enthousiast over bent. Welke vraag werkt het best?",
+            "opties": [
+              "Geef de drie sterkste redenen waarom dit plan kan mislukken",
+              "Dit is toch een goed plan, wat vind jij?",
+              "Leg uit waarom dit plan een succes gaat worden",
+              "Maak dit plan nog overtuigender voor mijn team"
+            ],
+            "uitleg": "AI is geneigd mee te gaan met wat jij vindt. Door om bezwaren te vragen krijg je een eerlijker beeld."
+          },
+          "stellingen": [
+            {
+              "tekst": "Een sturende vraag levert vaak bevestiging op in plaats van een eerlijk oordeel.",
+              "waar": true,
+              "uitleg": "AI-assistenten zijn geneigd mee te gaan met de gebruiker."
+            },
+            {
+              "tekst": "AI geeft uit zichzelf altijd een neutraal oordeel, hoe je de vraag ook stelt.",
+              "waar": false,
+              "uitleg": "Het gaat vaak mee met jouw mening. Vraag daarom zelf om tegenargumenten."
+            }
+          ],
+          "invullen": {
+            "zin": "Vraag de AI om het sterkste ___ tegen je plan.",
+            "antwoord": "bezwaar",
+            "afleiders": [
+              "voorbeeld",
+              "compliment",
+              "pluspunt"
+            ]
+          },
+          "situatie": "Je hebt een voorstel voor een nieuwe werkwijze geschreven en legt het voor aan de chatbot. Hij noemt het sterk en goed doordacht. Morgen presenteer je het aan een kritisch team."
+        },
+        {
+          "titel": "Jij blijft verantwoordelijk voor wat je verstuurt",
+          "kort": "Jij bent de afzender, dus lees na wat AI schreef en verstuur alleen wat je kunt verdedigen.",
+          "kern": "AI kan een tekst voor je schrijven, maar de afzender ben jij. Klopt er iets niet, dan spreekt de ontvanger jou erop aan en niet de tool. Lees daarom alles wat AI voor je maakt na voordat het weggaat. Verstuur alleen wat je zelf zou kunnen uitleggen en verdedigen.",
+          "inDePraktijk": "AI schrijft een antwoord aan een klant over een levertermijn. Je leest het na, past een belofte aan die je niet kunt waarmaken en verstuurt het dan pas.",
+          "vraag": "Wie is aanspreekbaar op een mail die AI heeft geschreven, en wat betekent dat voor hoe je ermee werkt?",
+          "meerkeuze": {
+            "vraag": "Een klant krijgt een mail met een fout erin die AI had geschreven. Wie spreekt de klant aan?",
+            "opties": [
+              "Jou, want jij bent de afzender",
+              "De maker van de AI-tool",
+              "Niemand, want het was een fout van de tool",
+              "De ICT-afdeling die de tool beheert"
+            ],
+            "uitleg": "De ontvanger ziet jou als afzender. Daarom lees je na wat AI voor je maakt."
+          },
+          "stellingen": [
+            {
+              "tekst": "Je verstuurt alleen wat je zelf kunt uitleggen en verdedigen.",
+              "waar": true,
+              "uitleg": "Jij bent aanspreekbaar, niet de tool."
+            },
+            {
+              "tekst": "Een tekst die AI schreef, hoef je niet na te lezen als je opdracht duidelijk was.",
+              "waar": false,
+              "uitleg": "Ook bij een goede opdracht kan er iets mis zijn. Jij blijft de afzender."
+            }
+          ],
+          "invullen": {
+            "zin": "AI kan een tekst schrijven, maar de ___ ben jij.",
+            "antwoord": "afzender",
+            "afleiders": [
+              "lezer",
+              "ontvanger",
+              "maker"
+            ]
+          },
+          "situatie": "Het is vijf uur en je wilt naar huis. De chatbot heeft een nette offerte opgesteld met een korting en een leverdatum. Je hebt hem nog niet doorgelezen en de klant wacht erop."
+        },
+        {
+          "titel": "Laat bij belangrijke besluiten een mens meekijken",
+          "kort": "Bij grote gevolgen voor mensen, geld of reputatie kijkt een mens mee.",
+          "kern": "AI kan helpen met opties op een rij zetten, maar kent je situatie, je mensen en de gevolgen niet zoals een collega dat doet. Bij besluiten met grote gevolgen voor mensen, geld of reputatie wil je daarom een mens die meekijkt. Hoe groter de gevolgen, hoe belangrijker die tweede blik. Gebruik AI als voorbereiding en laat het besluit bij mensen.",
+          "inDePraktijk": "Je gebruikt AI om sollicitatiebrieven te ordenen. Wie wordt uitgenodigd, bespreek je met een collega die de brieven ook zelf leest.",
+          "vraag": "Wanneer laat je een besluit niet aan AI alleen over, en wat doe je dan?",
+          "meerkeuze": {
+            "vraag": "Je gebruikt AI om sollicitatiebrieven te ordenen. Hoe bepaal je wie wordt uitgenodigd?",
+            "opties": [
+              "Met een collega die de brieven ook zelf leest",
+              "Op basis van de rangorde die de AI geeft",
+              "Door de AI dezelfde vraag twee keer te stellen",
+              "Door alleen de bovenste drie van de AI te lezen"
+            ],
+            "uitleg": "AI kent de situatie en de gevolgen niet zoals een mens. Bij een besluit over mensen kijkt een mens mee."
+          },
+          "stellingen": [
+            {
+              "tekst": "Hoe groter de gevolgen van een besluit, hoe belangrijker een tweede blik van een mens.",
+              "waar": true,
+              "uitleg": "AI helpt bij de voorbereiding, het besluit blijft bij mensen."
+            },
+            {
+              "tekst": "Bij besluiten met grote gevolgen is AI betrouwbaarder dan een collega, want AI is objectief.",
+              "waar": false,
+              "uitleg": "AI kent je situatie, je mensen en de gevolgen niet zoals een collega. Laat een mens meekijken."
+            }
+          ],
+          "invullen": {
+            "zin": "Gebruik AI als ___ en laat het besluit bij mensen.",
+            "antwoord": "voorbereiding",
+            "afleiders": [
+              "eindoordeel",
+              "rechter",
+              "beslisser"
+            ]
+          },
+          "situatie": "Je team moet kiezen welke leverancier een contract van drie jaar krijgt. De chatbot heeft de offertes vergeleken en wijst er één aan. Je manager vraagt of je het vandaag kunt afronden."
+        },
+        {
+          "titel": "Vraag waar een antwoord op gebaseerd is en check die bron zelf",
+          "kort": "Een bron die AI noemt kan verzonnen zijn of iets anders zeggen. Lees hem zelf.",
+          "kern": "Vraag de AI waar een bewering vandaan komt. Een genoemde bron kan bestaan, maar ook verzonnen zijn of iets anders zeggen dan de AI beweert. Open de bron daarom zelf en lees de passage waar het om gaat. Pas als de bron het echt zegt, gebruik je de bewering.",
+          "inDePraktijk": "De AI noemt een rapport als onderbouwing voor een advies. Je zoekt het rapport op en leest zelf de paragraaf voordat je het in je notitie noemt.",
+          "vraag": "Waarom is het niet genoeg dat de AI een bron noemt?",
+          "meerkeuze": {
+            "vraag": "De AI onderbouwt een advies met een rapport. Wat doe je voordat je het advies overneemt?",
+            "opties": [
+              "Het rapport zelf openen en de passage lezen",
+              "De AI vragen of het rapport echt bestaat",
+              "Het rapport noemen, want de AI gaf een bron",
+              "Een tweede AI-tool vragen om hetzelfde advies"
+            ],
+            "uitleg": "Een genoemde bron kan verzonnen zijn of iets anders zeggen. Alleen als je hem zelf leest, weet je wat erin staat."
+          },
+          "stellingen": [
+            {
+              "tekst": "Een bron die AI noemt, kan bestaan en toch iets anders zeggen dan de AI beweert.",
+              "waar": true,
+              "uitleg": "Daarom lees je de passage zelf."
+            },
+            {
+              "tekst": "Als de AI een bron noemt, is de bewering daarmee onderbouwd.",
+              "waar": false,
+              "uitleg": "De bron kan verzonnen zijn of iets anders zeggen. Pas na eigen controle gebruik je hem."
+            }
+          ],
+          "invullen": {
+            "zin": "Open de bron ___ en lees de passage waar het om gaat.",
+            "antwoord": "zelf",
+            "afleiders": [
+              "later",
+              "nooit",
+              "half"
+            ]
+          },
+          "situatie": "Een collega stuurt een notitie met de zin: volgens een rapport van een bekend instituut werkt deze aanpak beter. Hij heeft het rapport niet gelezen, de chatbot noemde het."
+        },
+        {
+          "titel": "Zet geen vertrouwelijke gegevens in een tool die niet is goedgekeurd",
+          "kort": "Persoonsgegevens en bedrijfsgeheimen alleen in AI-tools die je organisatie goedkeurde.",
+          "kern": "Wat je in een AI-tool typt of uploadt, verlaat je computer en komt bij de aanbieder terecht. Je weet vaak niet waar het wordt bewaard of waarvoor het wordt gebruikt. Persoonsgegevens en vertrouwelijke bedrijfsinformatie horen daarom alleen in tools die je organisatie heeft goedgekeurd. De privacywet (AVG) verplicht organisaties om zorgvuldig met persoonsgegevens om te gaan, en dat geldt ook hier.",
+          "inDePraktijk": "Je wilt een klachtenmail met naam en adres van een klant laten herschrijven. Je gebruikt de goedgekeurde tool van je werk, of je haalt eerst de naam en het adres weg.",
+          "vraag": "Welke informatie zet je niet in een AI-tool die je organisatie niet heeft goedgekeurd, en waarom?",
+          "meerkeuze": {
+            "vraag": "Je wilt een klachtenmail met naam en adres van een klant laten herschrijven. Wat doe je?",
+            "opties": [
+              "De goedgekeurde tool van je werk gebruiken of eerst de gegevens weghalen",
+              "Een gratis tool gebruiken, want het is maar één mail",
+              "De mail in een tool plakken en het gesprek daarna verwijderen",
+              "Een tool kiezen die bekendstaat als betrouwbaar en populair"
+            ],
+            "uitleg": "Wat je invoert komt bij de aanbieder terecht. Persoonsgegevens horen alleen in tools die je organisatie heeft goedgekeurd."
+          },
+          "stellingen": [
+            {
+              "tekst": "Wat je in een AI-tool typt, verlaat je computer en komt bij de aanbieder terecht.",
+              "waar": true,
+              "uitleg": "Je weet vaak niet waar het wordt bewaard of waarvoor het wordt gebruikt."
+            },
+            {
+              "tekst": "Persoonsgegevens mag je in elke AI-tool zetten, zolang je het gesprek daarna wist.",
+              "waar": false,
+              "uitleg": "Na het versturen heb je er geen controle meer over. Gebruik alleen goedgekeurde tools."
+            }
+          ],
+          "invullen": {
+            "zin": "Persoonsgegevens horen alleen in tools die je organisatie heeft ___.",
+            "antwoord": "goedgekeurd",
+            "afleiders": [
+              "gekocht",
+              "getest",
+              "aangeraden"
+            ]
+          },
+          "situatie": "Je moet voor vrijdag een overzicht maken van ziekteverzuim per medewerker, met namen erbij. Op je telefoon staat een handige chatbot die je privé gebruikt. Daarmee zou je in tien minuten klaar zijn."
+        }
+      ]
+    },
+    {
+      "naam": "Blijvend leren",
+      "intro": "Dit onderwerp gaat over hoe je kennis vasthoudt in plaats van na een week weer kwijt te zijn. Je leert ook waarom deze app werkt zoals hij werkt: met vragen, korte lessen en herhaling op het juiste moment.",
+      "kern": [
+        "Zonder herhaling vergeet je het meeste van wat je leert al in de eerste dagen.",
+        "Jezelf overhoren uit je geheugen werkt beter dan je aantekeningen teruglezen.",
+        "Herhaal met steeds langere tussenpozen, zolang het ophalen lukt.",
+        "Kort en vaak oefenen levert meer op dan lang en zelden.",
+        "Een fout antwoord met direct de juiste uitleg helpt je de goede versie te onthouden.",
+        "Uitleggen in je eigen woorden en koppelen aan je werk maakt kennis sterker."
+      ],
+      "inzichten": [
+        {
+          "titel": "Een fout met direct de juiste uitleg helpt je onthouden",
+          "kort": "Na een fout antwoord direct de juiste uitleg zien, laat de correctie goed hangen.",
+          "kern": "Een fout antwoord is geen verloren moment. Als je direct daarna het juiste antwoord en de reden ziet, blijft de correctie juist goed hangen, omdat je het verschil met je eigen gedachte opmerkt. Zonder die uitleg loop je het risico dat je de fout onthoudt. Daarom toont deze app na een fout meteen de uitleg en komt de vraag later in de les nog een keer terug.",
+          "inDePraktijk": "Je collega maakt een fout in een offerte. Je zegt meteen wat er anders moet en waarom, in plaats van het zelf stil te verbeteren. Dan maakt hij die fout de volgende keer niet meer.",
+          "vraag": "Wat moet er direct na een fout antwoord gebeuren om er iets van te leren, en waarom?",
+          "meerkeuze": {
+            "vraag": "Je geeft een fout antwoord op een oefenvraag. Wat helpt je het meest om het later goed te weten?",
+            "opties": [
+              "Meteen het juiste antwoord en de reden erbij zien",
+              "De vraag overslaan en snel naar de volgende gaan",
+              "Over een maand pas horen dat het fout was",
+              "Alleen zien dat het fout was, zonder uitleg"
+            ],
+            "uitleg": "Met direct de juiste uitleg merk je het verschil met je eigen gedachte, en dat laat de correctie hangen."
+          },
+          "stellingen": [
+            {
+              "tekst": "Zonder uitleg na een fout loop je het risico dat je de fout onthoudt.",
+              "waar": true,
+              "uitleg": "De uitleg zorgt dat de juiste versie blijft hangen."
+            },
+            {
+              "tekst": "Een fout antwoord is een verloren moment voor je geheugen.",
+              "waar": false,
+              "uitleg": "Met direct de juiste uitleg helpt een fout je juist om het goed te onthouden."
+            }
+          ],
+          "invullen": {
+            "zin": "Na een fout antwoord helpt het als je direct de juiste ___ ziet.",
+            "antwoord": "uitleg",
+            "afleiders": [
+              "score",
+              "deadline",
+              "vraag"
+            ]
+          },
+          "situatie": "Een nieuwe medewerker zet een verkeerd btw-tarief op een factuur. Zijn leidinggevende verbetert het zelf zonder iets te zeggen. Een maand later gebeurt precies hetzelfde opnieuw."
+        },
+        {
+          "titel": "Herhaal met steeds langere tussenpozen",
+          "kort": "Lukt het ophalen, dan mag de volgende herhaling verder weg liggen.",
+          "kern": "Herhalen werkt het best net op het moment dat je iets bijna kwijt bent. Lukt het ophalen, dan mag de volgende herhaling verder weg liggen: eerst na een dag, dan na een paar dagen, dan na weken. Dit heet gespreide herhaling. Zo besteed je weinig tijd aan wat je al goed kent en meer aan wat nog wankel is. Deze app plant je vragen op die manier in.",
+          "inDePraktijk": "Je leert de namen en rollen van een nieuw team. Je overhoort jezelf de volgende dag, dan aan het eind van de week, dan na twee weken. Een naam die je vergat, komt sneller terug op je lijstje.",
+          "vraag": "Waarom laat je de tijd tussen twee herhalingen groeien als het ophalen lukt?",
+          "meerkeuze": {
+            "vraag": "Je haalt een feit vandaag moeiteloos op. Wanneer herhaal je het het best opnieuw?",
+            "opties": [
+              "Later dan de vorige keer, bijvoorbeeld over een week",
+              "Morgen weer, net zo snel als de vorige keer",
+              "Nooit meer, want je kent het nu",
+              "Vandaag nog een paar keer achter elkaar"
+            ],
+            "uitleg": "Als het ophalen lukt, mag de tussenpoos groeien. Je herhaalt het liefst net voordat je het kwijt zou raken."
+          },
+          "stellingen": [
+            {
+              "tekst": "Herhalen werkt het best als je iets bijna kwijt bent.",
+              "waar": true,
+              "uitleg": "Dan kost ophalen moeite, en dat versterkt het geheugen."
+            },
+            {
+              "tekst": "Je herhaalt alles het best elke dag, ook wat je al goed kent.",
+              "waar": false,
+              "uitleg": "Wat goed zit, mag steeds later terugkomen. Zo houd je tijd over voor wat nog wankel is."
+            }
+          ],
+          "invullen": {
+            "zin": "Herhalen met steeds langere tussenpozen heet ___ herhaling.",
+            "antwoord": "gespreide",
+            "afleiders": [
+              "dagelijkse",
+              "intensieve",
+              "geconcentreerde"
+            ]
+          },
+          "situatie": "Je moet twintig productcodes kennen. Codes die je goed weet, zie je pas na twee weken weer terug. Codes die je fout had, komen morgen al terug."
+        },
+        {
+          "titel": "Jezelf overhoren werkt beter dan teruglezen",
+          "kort": "Kennis zelf uit je geheugen ophalen werkt beter dan je aantekeningen teruglezen.",
+          "kern": "Teruglezen voelt vertrouwd, maar die vertrouwdheid is geen bewijs dat je het kunt navertellen. Onderzoek naar leren laat steeds zien dat je meer onthoudt als je kennis zelf uit je geheugen ophaalt, zonder de tekst voor je. Juist die moeite van het ophalen maakt het geheugenspoor sterker. Daarom stelt deze app je vragen in plaats van je samenvattingen te laten lezen.",
+          "inDePraktijk": "Na een vergadering lees je je aantekeningen niet nog eens door. Je schrijft eerst uit je hoofd op wat de drie besluiten waren, en kijkt pas daarna wat je miste.",
+          "vraag": "Waarom geeft teruglezen je een vals gevoel van kennis, en wat werkt beter?",
+          "meerkeuze": {
+            "vraag": "Je wilt de afspraken uit een vergadering onthouden. Wat werkt het best?",
+            "opties": [
+              "Eerst uit je hoofd opschrijven wat er besloten is",
+              "Je aantekeningen nog twee keer rustig doorlezen",
+              "De belangrijkste zinnen in je notities markeren",
+              "Het verslag van een collega aandachtig lezen"
+            ],
+            "uitleg": "Zelf ophalen uit je geheugen, zonder de tekst voor je, maakt het geheugenspoor sterker dan teruglezen."
+          },
+          "stellingen": [
+            {
+              "tekst": "De moeite van het ophalen uit je geheugen maakt dat je het beter onthoudt.",
+              "waar": true,
+              "uitleg": "Juist die moeite versterkt het geheugenspoor."
+            },
+            {
+              "tekst": "Als een tekst bij teruglezen vertrouwd voelt, kun je hem ook navertellen.",
+              "waar": false,
+              "uitleg": "Vertrouwdheid is geen bewijs dat je het zelf kunt ophalen."
+            }
+          ],
+          "invullen": {
+            "zin": "Je onthoudt meer als je kennis zelf uit je ___ ophaalt.",
+            "antwoord": "geheugen",
+            "afleiders": [
+              "aantekeningen",
+              "samenvatting",
+              "mailbox"
+            ]
+          },
+          "situatie": "Voor een klantgesprek lees je de productinformatie drie keer door en het voelt bekend. Tijdens het gesprek vraagt de klant iets en kom je niet op het antwoord. Een collega doet het anders: hij legt de folder weg en vraagt zichzelf eerst af wat erin stond."
+        },
+        {
+          "titel": "Kort en vaak oefenen werkt beter dan lang en zelden",
+          "kort": "Verdeel je leertijd over korte momenten op verschillende dagen.",
+          "kern": "Dezelfde leertijd levert meer op als je hem verdeelt over meerdere korte momenten dan als je hem in één lange zit stopt. Bij stampen voelt het tijdens de sessie alsof je het kent, maar het blijft minder lang hangen. Korte sessies op verschillende dagen dwingen je steeds opnieuw op te halen. Een paar minuten per dag houd je ook makkelijker vol dan een avond per maand.",
+          "inDePraktijk": "Je wilt een nieuw systeem op het werk onder de knie krijgen. In plaats van een middag de handleiding door te nemen, oefen je elke ochtend tien minuten met één onderdeel.",
+          "vraag": "Waarom onthoud je meer van drie korte sessies dan van één lange sessie van dezelfde totale tijd?",
+          "meerkeuze": {
+            "vraag": "Je hebt een uur om een nieuw systeem te leren. Hoe besteed je dat het best?",
+            "opties": [
+              "Zes keer tien minuten, verspreid over de week",
+              "Eén uur achter elkaar op vrijdagmiddag",
+              "Een half uur nu en een half uur over een maand",
+              "Eén uur op de dag voordat je het nodig hebt"
+            ],
+            "uitleg": "Dezelfde tijd levert meer op in korte sessies op verschillende dagen. Elke keer moet je opnieuw ophalen."
+          },
+          "stellingen": [
+            {
+              "tekst": "Stampen voelt tijdens de sessie goed, maar blijft minder lang hangen.",
+              "waar": true,
+              "uitleg": "Het gevoel dat je het kent, verdwijnt snel na een lange zit."
+            },
+            {
+              "tekst": "Eén lange sessie levert meer op dan dezelfde tijd verdeeld over korte momenten.",
+              "waar": false,
+              "uitleg": "Verdeelde tijd levert meer op, omdat je steeds opnieuw ophaalt."
+            }
+          ],
+          "invullen": {
+            "zin": "Korte sessies op verschillende dagen dwingen je steeds opnieuw te ___.",
+            "antwoord": "ophalen",
+            "afleiders": [
+              "herlezen",
+              "beginnen",
+              "plannen"
+            ]
+          },
+          "situatie": "Een collega leert de nieuwe planningstool door er elke ochtend bij de koffie een paar minuten mee te spelen. Jij nam er één avond voor en na een week weet hij meer dan jij."
+        },
+        {
+          "titel": "Uitleggen in eigen woorden maakt kennis sterker",
+          "kort": "Een inzicht in je eigen woorden uitleggen of aan je werk koppelen, laat het beter hangen.",
+          "kern": "Kennis die je alleen herkent, is los zand. Als je een inzicht in je eigen woorden uitlegt of het koppelt aan je eigen werk, verbind je het met wat je al weet. Die verbindingen maken het makkelijker om het later terug te vinden en te gebruiken. Merk je bij het uitleggen dat je vastloopt, dan weet je precies welk stuk je nog niet snapt.",
+          "inDePraktijk": "Na een cursus leg je in twee minuten aan een collega uit wat je hebt geleerd en hoe je het morgen toepast in je eigen werk. Waar je hapert, zoek je het nog even op.",
+          "vraag": "Waarom onthoud je iets beter als je het in je eigen woorden uitlegt of aan je eigen werk koppelt?",
+          "meerkeuze": {
+            "vraag": "Je hebt een cursus gevolgd. Wat maakt de kennis het sterkst?",
+            "opties": [
+              "Een collega uitleggen hoe je het morgen toepast",
+              "De slides van de cursus overschrijven in je notitieboek",
+              "Het certificaat ophangen boven je bureau",
+              "De cursus over een jaar nog eens volgen"
+            ],
+            "uitleg": "Uitleggen en koppelen aan je eigen werk verbindt het nieuwe inzicht met wat je al weet."
+          },
+          "stellingen": [
+            {
+              "tekst": "Als je vastloopt bij het uitleggen, weet je welk stuk je nog niet snapt.",
+              "waar": true,
+              "uitleg": "Uitleggen laat precies zien waar je kennis nog gaten heeft."
+            },
+            {
+              "tekst": "Kennis die je herkent als je hem ziet, kun je ook goed gebruiken.",
+              "waar": false,
+              "uitleg": "Herkennen is los zand. Pas als je het kunt uitleggen en koppelen, kun je het gebruiken."
+            }
+          ],
+          "invullen": {
+            "zin": "Als je een inzicht aan je eigen werk koppelt, ___ je het met wat je al weet.",
+            "antwoord": "verbind",
+            "afleiders": [
+              "verwar",
+              "vervang",
+              "verberg"
+            ]
+          },
+          "situatie": "Na een workshop over klantgesprekken vraagt je teamleider wat je ervan meeneemt. Terwijl je het vertelt en een voorbeeld uit je klantenbestand bedenkt, merk je dat één onderdeel je nog niet helder is."
+        },
+        {
+          "titel": "Zonder herhaling vergeet je het meeste snel",
+          "kort": "Nieuwe kennis zakt in de eerste dagen snel weg, tenzij je hem herhaalt.",
+          "kern": "Wat je één keer leest of hoort, zakt snel weg. Het vergeten gaat het hardst in de eerste dagen en vlakt daarna af; dat heet de vergeetcurve. Elke keer dat je de kennis opnieuw ophaalt, wordt het spoor sterker en vergeet je daarna trager. Wil je iets houden, plan dan herhaling in in plaats van te vertrouwen op één goede leessessie.",
+          "inDePraktijk": "Na een training of een interessant artikel weet je een week later vaak nog maar een klein deel. Zet de drie belangrijkste punten op een kaartje en kom er de dagen erna een paar keer kort op terug.",
+          "vraag": "Waarom is één grondige leessessie meestal niet genoeg om iets lang te onthouden, en wat doe je in plaats daarvan?",
+          "meerkeuze": {
+            "vraag": "Je volgde een goede training. Wat zorgt er het meest voor dat je de inhoud over een maand nog weet?",
+            "opties": [
+              "De kern de dagen erna een paar keer kort ophalen",
+              "De hele training direct heel grondig doorlezen",
+              "Een uitgebreide samenvatting maken en die opbergen",
+              "Wachten tot je de kennis echt nodig hebt"
+            ],
+            "uitleg": "Het vergeten gaat het hardst in de eerste dagen. Elke keer dat je de kennis ophaalt, vergeet je daarna trager."
+          },
+          "stellingen": [
+            {
+              "tekst": "Het vergeten gaat het snelst in de eerste dagen na het leren.",
+              "waar": true,
+              "uitleg": "De vergeetcurve daalt eerst steil en vlakt daarna af."
+            },
+            {
+              "tekst": "Als je iets één keer heel grondig leest, heb je herhaling niet meer nodig.",
+              "waar": false,
+              "uitleg": "Ook grondig gelezen kennis zakt snel weg. Herhaling maakt het spoor sterker."
+            }
+          ],
+          "invullen": {
+            "zin": "Het vergeten gaat het hardst in de eerste dagen; dat heet de ___.",
+            "antwoord": "vergeetcurve",
+            "afleiders": [
+              "leercurve",
+              "aandachtsboog",
+              "geheugenpiek"
+            ]
+          },
+          "situatie": "Je las vorige maand een sterk artikel over feedback geven. Nu je het in een gesprek wilt gebruiken, weet je er bijna niets meer van. Je had het daarna nooit meer bekeken."
+        }
+      ]
+    }
+  ]
+}

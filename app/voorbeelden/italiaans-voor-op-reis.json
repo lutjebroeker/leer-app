@@ -1,0 +1,738 @@
+{
+  "formaat": "leer-leerpad/1",
+  "titel": "Italiaans voor op reis",
+  "beschrijving": "De Italiaanse zinnen die je op reis het meest nodig hebt, voor wie bij nul begint.",
+  "gemaaktDoorAI": true,
+  "onderwerpen": [
+    {
+      "naam": "Groeten en beleefd zijn",
+      "intro": "Met een paar vaste woorden ben je overal welkom. Dit zijn de woorden die je elke dag gebruikt.",
+      "kern": [
+        "Buongiorno tot de middag, buonasera daarna.",
+        "Ciao is voor bekenden, salve past bij iedereen.",
+        "Per favore is alsjeblieft.",
+        "Grazie is dank je, prego is graag gedaan.",
+        "Scusi is pardon of sorry, in de beleefde vorm.",
+        "Arrivederci is tot ziens."
+      ],
+      "inzichten": [
+        {
+          "titel": "Buongiorno tot de middag, buonasera daarna",
+          "kort": "Overdag groet je met buongiorno, vanaf de late middag met buonasera.",
+          "kern": "Buongiorno betekent goedemorgen of goedendag en gebruik je tot in de vroege middag. Vanaf de late middag zeg je buonasera, goedenavond. Bij binnenkomen in een winkel of restaurant groet je altijd.",
+          "inDePraktijk": "Je loopt om zeven uur 's avonds een restaurant binnen en zegt buonasera tegen de ober.",
+          "vraag": "Hoe groet je in Italië 's ochtends en hoe 's avonds?",
+          "meerkeuze": {
+            "vraag": "Het is acht uur 's avonds. Hoe groet je de ober?",
+            "opties": ["Buonasera", "Buongiorno", "Buonanotte", "Arrivederci"],
+            "uitleg": "Vanaf de late middag zeg je buonasera. Buonanotte zeg je pas bij het slapengaan."
+          },
+          "stellingen": [
+            { "tekst": "Buongiorno gebruik je tot ongeveer de middag.", "waar": true, "uitleg": "Daarna wordt het buonasera." },
+            { "tekst": "Buonanotte is de gewone groet als je 's avonds een restaurant binnenkomt.", "waar": false, "uitleg": "Buonanotte zeg je bij het slapengaan. Binnenkomen doe je met buonasera." }
+          ],
+          "invullen": {
+            "zin": "'s Ochtends groet je de bakker met ___.",
+            "antwoord": "buongiorno",
+            "afleiders": ["buonasera", "buonanotte", "arrivederci"]
+          },
+          "situatie": "Het is half negen 's ochtends en je stapt een kleine bakkerij binnen. De eigenaar kijkt op van de toonbank."
+        },
+        {
+          "titel": "Ciao bij bekenden, salve bij iedereen",
+          "kort": "Ciao is een losse groet voor vrienden, salve is een neutrale groet die altijd past.",
+          "kern": "Ciao betekent hoi en ook doei. Je zegt het tegen vrienden, familie en kinderen. Tegen een onbekende in een winkel past het minder goed. Salve is een neutrale groet die je tegen iedereen kunt zeggen.",
+          "inDePraktijk": "Bij de kassa van een museum zeg je salve. Tegen je Italiaanse vriendin op het terras zeg je ciao.",
+          "vraag": "Wanneer zeg je ciao en wanneer kies je beter voor salve?",
+          "meerkeuze": {
+            "vraag": "Welke groet is neutraal en past bij iedereen, ook bij onbekenden?",
+            "opties": ["Salve", "Ciao", "Prego", "Grazie"],
+            "uitleg": "Salve is neutraal. Ciao is los en vooral voor mensen die je kent."
+          },
+          "stellingen": [
+            { "tekst": "Ciao kun je zowel bij aankomst als bij afscheid zeggen.", "waar": true, "uitleg": "Ciao betekent hoi en ook doei." },
+            { "tekst": "Salve is alleen bedoeld voor goede vrienden.", "waar": false, "uitleg": "Salve is juist neutraal en past ook bij onbekenden." }
+          ],
+          "invullen": {
+            "zin": "Je vriendin komt aan op het terras. Je zegt: ___, come stai?",
+            "antwoord": "ciao",
+            "afleiders": ["prego", "grazie", "scusi"]
+          },
+          "situatie": "Je oude studievriend uit Bologna staat op het perron op je te wachten. Je loopt op hem af en wilt hem losjes begroeten."
+        },
+        {
+          "titel": "Per favore betekent alsjeblieft",
+          "kort": "Met per favore maak je elke vraag of bestelling beleefd.",
+          "kern": "Per favore betekent alsjeblieft of graag. Je zet het achter een vraag of bestelling: un caffè, per favore. Zo klinkt een korte vraag meteen vriendelijk.",
+          "inDePraktijk": "Bij de bakker wijs je een broodje aan en zegt: questo, per favore.",
+          "vraag": "Waar zet je per favore in een bestelling, en wat doet het?",
+          "meerkeuze": {
+            "vraag": "Wat betekent per favore?",
+            "opties": ["Alsjeblieft", "Dank je wel", "Graag gedaan", "Tot ziens"],
+            "uitleg": "Per favore is alsjeblieft. Dank je wel is grazie, graag gedaan is prego."
+          },
+          "stellingen": [
+            { "tekst": "Je kunt per favore achter een bestelling zetten om beleefd te zijn.", "waar": true, "uitleg": "Un caffè, per favore is een beleefde bestelling." },
+            { "tekst": "Per favore zeg je om iemand te bedanken.", "waar": false, "uitleg": "Bedanken doe je met grazie. Per favore is alsjeblieft." }
+          ],
+          "invullen": {
+            "zin": "Un caffè, ___.",
+            "antwoord": "per favore",
+            "afleiders": ["scusi", "buonasera", "arrivederci"]
+          },
+          "situatie": "Je staat aan de toonbank van een bakkerij en wijst naar een broodje. Je wilt het netjes bestellen en niet bot overkomen."
+        },
+        {
+          "titel": "Grazie is dank je, prego is graag gedaan",
+          "kort": "Bedanken doe je met grazie, en op een bedankje antwoord je met prego.",
+          "kern": "Grazie betekent dank je of dank u. Grazie mille is duizendmaal dank. Bedankt iemand jou, dan zeg je prego, graag gedaan. Prego hoor je ook als iemand je uitnodigt om binnen te komen of te gaan zitten.",
+          "inDePraktijk": "Je houdt de deur open voor iemand. Die zegt grazie, en jij zegt prego.",
+          "vraag": "Wat zeg je als je iemand bedankt, en wat als iemand jou bedankt?",
+          "meerkeuze": {
+            "vraag": "Iemand bedankt je omdat je de deur openhield. Wat zeg je terug?",
+            "opties": ["Prego", "Grazie", "Scusi", "Per favore"],
+            "uitleg": "Op een bedankje antwoord je met prego, graag gedaan."
+          },
+          "stellingen": [
+            { "tekst": "Grazie mille is een sterkere vorm van bedanken.", "waar": true, "uitleg": "Het betekent duizendmaal dank." },
+            { "tekst": "Prego zeg je om iemand te bedanken.", "waar": false, "uitleg": "Bedanken doe je met grazie. Prego is het antwoord daarop." }
+          ],
+          "invullen": {
+            "zin": "De ober brengt je koffie en jij zegt: ___.",
+            "antwoord": "grazie",
+            "afleiders": ["prego", "buonanotte", "arrivederci"]
+          },
+          "situatie": "Een ober zet net je bord pasta op tafel en schenkt water bij. Je wilt laten merken dat je dat waardeert."
+        },
+        {
+          "titel": "Scusi om iemand aan te spreken of sorry te zeggen",
+          "kort": "Met scusi spreek je een onbekende beleefd aan, of bied je je excuses aan.",
+          "kern": "Scusi betekent pardon of sorry, in de beleefde vorm voor iemand die je niet kent. Je gebruikt het om iemands aandacht te vragen voordat je iets vraagt. Je zegt het ook als je per ongeluk tegen iemand aan loopt.",
+          "inDePraktijk": "Je wilt de weg vragen en begint met scusi, zodat de ander weet dat er een vraag komt.",
+          "vraag": "Voor welke twee dingen gebruik je scusi?",
+          "meerkeuze": {
+            "vraag": "Je wilt een voorbijganger iets vragen. Met welk woord begin je?",
+            "opties": ["Scusi", "Prego", "Grazie", "Arrivederci"],
+            "uitleg": "Met scusi vraag je beleefd om aandacht voordat je je vraag stelt."
+          },
+          "stellingen": [
+            { "tekst": "Scusi gebruik je ook om aandacht te vragen voordat je een vraag stelt.", "waar": true, "uitleg": "Het werkt als pardon, mag ik even iets vragen." },
+            { "tekst": "Scusi is de losse vorm die je alleen tegen vrienden zegt.", "waar": false, "uitleg": "Scusi is juist de beleefde vorm voor onbekenden." }
+          ],
+          "invullen": {
+            "zin": "___, dov'è la stazione?",
+            "antwoord": "Scusi",
+            "afleiders": ["Prego", "Grazie", "Arrivederci"]
+          },
+          "situatie": "In een volle bus stap je per ongeluk op de voet van een oudere dame. Je wilt meteen laten merken dat het je spijt."
+        },
+        {
+          "titel": "Arrivederci bij het weggaan",
+          "kort": "Als je een winkel of restaurant verlaat, neem je afscheid met arrivederci.",
+          "kern": "Arrivederci betekent tot ziens. Je zegt het als je weggaat uit een winkel, hotel of restaurant. Het past bij iedereen, ook bij mensen die je niet kent. Tegen vrienden zeg je vaak gewoon ciao.",
+          "inDePraktijk": "Na het afrekenen in de winkel zeg je grazie, arrivederci.",
+          "vraag": "Wat zeg je als je een winkel uit loopt, en waarom past dat bij iedereen?",
+          "meerkeuze": {
+            "vraag": "Welk woord betekent tot ziens?",
+            "opties": ["Arrivederci", "Per favore", "Prego", "Scusi"],
+            "uitleg": "Arrivederci is tot ziens. Per favore is alsjeblieft, prego is graag gedaan, scusi is pardon."
+          },
+          "stellingen": [
+            { "tekst": "Arrivederci kun je ook zeggen tegen iemand die je niet kent.", "waar": true, "uitleg": "Het past bij iedereen." },
+            { "tekst": "Arrivederci zeg je als je ergens binnenkomt.", "waar": false, "uitleg": "Arrivederci zeg je bij het weggaan. Bij binnenkomst groet je met buongiorno of buonasera." }
+          ],
+          "invullen": {
+            "zin": "Bij het weggaan uit het hotel zeg je: grazie e ___.",
+            "antwoord": "arrivederci",
+            "afleiders": ["per favore", "scusi", "prego"]
+          },
+          "situatie": "Je hebt afgerekend bij de kapper en pakt je jas. Je loopt naar de deur en wilt netjes afscheid nemen."
+        }
+      ]
+    },
+    {
+      "naam": "In het restaurant en de bar",
+      "intro": "Eten en drinken bestellen doe je elke dag op reis. Met deze zinnen krijg je een tafel, bestel je wat je wilt en reken je af.",
+      "kern": [
+        "Un tavolo per due is een tafel voor twee.",
+        "Vorrei is ik zou graag willen.",
+        "Un caffè is een espresso.",
+        "Acqua naturale is zonder koolzuur, frizzante met.",
+        "Un bicchiere di vino is een glas wijn.",
+        "Il conto is de rekening, en daar vraag je zelf om."
+      ],
+      "inzichten": [
+        {
+          "titel": "Un tavolo per due: een tafel voor twee",
+          "kort": "Bij binnenkomst vraag je om een plek en noem je met hoeveel personen je bent.",
+          "kern": "Un tavolo betekent een tafel. Per due is voor twee. Bij binnenkomst zeg je un tavolo per due, per favore. Met z'n drieën wordt het per tre, met z'n vieren per quattro.",
+          "inDePraktijk": "Je komt met je gezin van vier binnen en zegt: buonasera, un tavolo per quattro, per favore.",
+          "vraag": "Hoe vraag je om een tafel, en hoe geef je aan met hoeveel je bent?",
+          "meerkeuze": {
+            "vraag": "Je komt met z'n drieën een restaurant binnen. Wat zeg je?",
+            "opties": ["Un tavolo per tre, per favore", "Il conto per tre, per favore", "Un biglietto per tre, per favore", "Un caffè per tre, per favore"],
+            "uitleg": "Un tavolo is een tafel. Il conto is de rekening, un biglietto een kaartje."
+          },
+          "stellingen": [
+            { "tekst": "Met per due geef je aan dat je met twee personen bent.", "waar": true, "uitleg": "Due is twee, per due is voor twee." },
+            { "tekst": "Un tavolo betekent de rekening.", "waar": false, "uitleg": "Un tavolo is een tafel. De rekening is il conto." }
+          ],
+          "invullen": {
+            "zin": "Je komt binnen en zegt: buonasera, un ___ per due, per favore.",
+            "antwoord": "tavolo",
+            "afleiders": ["conto", "biglietto", "bicchiere"]
+          },
+          "situatie": "Je loopt met je partner een trattoria binnen. De zaak is nog half leeg en een ober komt op jullie af met de menukaarten."
+        },
+        {
+          "titel": "Vorrei: ik zou graag willen",
+          "kort": "Met vorrei begin je een bestelling op een beleefde manier.",
+          "kern": "Vorrei betekent ik zou graag willen. Je zet erachter wat je wilt: vorrei una pizza margherita. Het klinkt beleefder dan voglio, dat ik wil betekent.",
+          "inDePraktijk": "De ober vraagt wat je wilt. Je zegt: vorrei gli spaghetti al pomodoro, per favore.",
+          "vraag": "Waarom begin je een bestelling beter met vorrei dan met voglio?",
+          "meerkeuze": {
+            "vraag": "Wat betekent vorrei?",
+            "opties": ["Ik zou graag willen", "Ik heb al betaald", "Ik begrijp het niet", "Ik kom later terug"],
+            "uitleg": "Vorrei is ik zou graag willen. Daarmee begin je een beleefde bestelling."
+          },
+          "stellingen": [
+            { "tekst": "Vorrei klinkt beleefder dan voglio.", "waar": true, "uitleg": "Voglio is ik wil, vorrei is ik zou graag willen." },
+            { "tekst": "Vorrei betekent ik heb al besteld.", "waar": false, "uitleg": "Vorrei is ik zou graag willen. Je gebruikt het om te bestellen." }
+          ],
+          "invullen": {
+            "zin": "___ una pizza margherita, per favore.",
+            "antwoord": "Vorrei",
+            "afleiders": ["Scusi", "Prego", "Arrivederci"]
+          },
+          "situatie": "De ober staat met zijn blokje naast je en kijkt je afwachtend aan. Je weet al welke pasta je neemt en zoekt een beleefde manier om dat te zeggen."
+        },
+        {
+          "titel": "Un caffè is een espresso",
+          "kort": "Vraag je in een Italiaanse bar om koffie, dan krijg je een klein kopje espresso.",
+          "kern": "Un caffè is in Italië een espresso. Wil je koffie met opgeschuimde melk, dan vraag je om un cappuccino. Latte betekent gewoon melk, dus zeg caffè latte als je koffie met melk wilt.",
+          "inDePraktijk": "Aan de bar zeg je un caffè, per favore, en je krijgt een klein kopje sterke koffie.",
+          "vraag": "Wat krijg je als je un caffè bestelt, en waarom moet je opletten met latte?",
+          "meerkeuze": {
+            "vraag": "Je wilt in een bar een espresso. Wat bestel je?",
+            "opties": ["Un caffè", "Un latte", "Un tè", "Un vino"],
+            "uitleg": "Un caffè is een espresso. Un latte is een glas melk."
+          },
+          "stellingen": [
+            { "tekst": "Als je un caffè bestelt, krijg je een espresso.", "waar": true, "uitleg": "In Italië is caffè gewoon espresso." },
+            { "tekst": "Met un latte bestel je koffie met melk.", "waar": false, "uitleg": "Latte betekent melk. Dan krijg je een glas melk. Zeg caffè latte." }
+          ],
+          "invullen": {
+            "zin": "Een espresso bestel je met: un ___, per favore.",
+            "antwoord": "caffè",
+            "afleiders": ["latte", "tavolo", "conto"]
+          },
+          "situatie": "Het is half elf en je staat aan de toonbank van een drukke bar. Je wilt snel een klein, sterk kopje zwarte koffie."
+        },
+        {
+          "titel": "Acqua naturale is zonder bubbels, frizzante met",
+          "kort": "Bij water kies je tussen naturale, zonder koolzuur, en frizzante, met koolzuur.",
+          "kern": "Acqua betekent water. Naturale is water zonder koolzuur, frizzante is bruisend water. De ober vraagt vaak naturale o frizzante? Je antwoordt met één woord.",
+          "inDePraktijk": "De ober vraagt naturale o frizzante? en jij zegt frizzante, grazie.",
+          "vraag": "Wat is het verschil tussen acqua naturale en acqua frizzante?",
+          "meerkeuze": {
+            "vraag": "Je wilt water met koolzuur. Wat zeg je?",
+            "opties": ["Acqua frizzante", "Acqua naturale", "Acqua calda", "Acqua e latte"],
+            "uitleg": "Frizzante is met koolzuur. Naturale is zonder."
+          },
+          "stellingen": [
+            { "tekst": "Acqua naturale is water zonder koolzuur.", "waar": true, "uitleg": "Naturale is gewoon, plat water." },
+            { "tekst": "Frizzante betekent water zonder koolzuur.", "waar": false, "uitleg": "Frizzante is bruisend. Zonder koolzuur is naturale." }
+          ],
+          "invullen": {
+            "zin": "Water zonder bubbels is acqua ___.",
+            "antwoord": "naturale",
+            "afleiders": ["frizzante", "latte", "rosso"]
+          },
+          "situatie": "De ober zet de menukaarten neer en vraagt wat je wilt drinken. Je hebt dorst en wilt een fles bruisend water."
+        },
+        {
+          "titel": "Un bicchiere di vino: een glas wijn",
+          "kort": "Een glas wijn bestel je als un bicchiere di vino, rosso voor rood en bianco voor wit.",
+          "kern": "Un bicchiere is een glas. Un bicchiere di vino is een glas wijn. Rosso is rood en bianco is wit. Je zegt dus un bicchiere di vino rosso.",
+          "inDePraktijk": "Bij de vis bestel je un bicchiere di vino bianco, per favore.",
+          "vraag": "Hoe bestel je een glas rode wijn?",
+          "meerkeuze": {
+            "vraag": "Je wilt een glas witte wijn. Wat zeg je?",
+            "opties": ["Un bicchiere di vino bianco", "Un bicchiere di vino rosso", "Una bottiglia di acqua", "Un bicchiere di latte"],
+            "uitleg": "Bianco is wit, rosso is rood. Una bottiglia is een fles."
+          },
+          "stellingen": [
+            { "tekst": "Rosso betekent rood.", "waar": true, "uitleg": "Vino rosso is rode wijn." },
+            { "tekst": "Un bicchiere betekent een fles.", "waar": false, "uitleg": "Un bicchiere is een glas. Een fles is una bottiglia." }
+          ],
+          "invullen": {
+            "zin": "Un bicchiere di vino ___ is een glas rode wijn.",
+            "antwoord": "rosso",
+            "afleiders": ["bianco", "frizzante", "naturale"]
+          },
+          "situatie": "Je eet alleen in een trattoria. Een hele fles is te veel, maar bij je biefstuk wil je wel iets roods om te drinken."
+        },
+        {
+          "titel": "Il conto, per favore: de rekening graag",
+          "kort": "Aan het eind van de maaltijd vraag je zelf om de rekening, want die komt niet vanzelf.",
+          "kern": "Il conto betekent de rekening. In Italië brengt de ober de rekening meestal pas als je erom vraagt. Je zegt il conto, per favore als hij langsloopt.",
+          "inDePraktijk": "Je vangt de blik van de ober en zegt: il conto, per favore.",
+          "vraag": "Waarom moet je in Italië vaak zelf om de rekening vragen, en hoe doe je dat?",
+          "meerkeuze": {
+            "vraag": "Je bent klaar met eten en wilt betalen. Wat zeg je?",
+            "opties": ["Il conto, per favore", "Il menù, per favore", "Un tavolo, per favore", "Un caffè, per favore"],
+            "uitleg": "Il conto is de rekening. Il menù is de menukaart."
+          },
+          "stellingen": [
+            { "tekst": "In Italië vraag je meestal zelf om de rekening.", "waar": true, "uitleg": "De ober brengt hem meestal pas als je erom vraagt." },
+            { "tekst": "Il conto betekent de menukaart.", "waar": false, "uitleg": "Il conto is de rekening. De menukaart is il menù." }
+          ],
+          "invullen": {
+            "zin": "Na het dessert wil je betalen en zeg je: il ___, per favore.",
+            "antwoord": "conto",
+            "afleiders": ["tavolo", "biglietto", "treno"]
+          },
+          "situatie": "Het dessert is op en je zit al een kwartier te wachten, maar er komt niemand meer langs met iets. Je wilt betalen en verder."
+        }
+      ]
+    },
+    {
+      "naam": "De weg vragen en vervoer",
+      "intro": "Op reis zoek je vaak de weg en neem je de trein of bus. Met deze zinnen vraag je waar iets is en koop je een kaartje.",
+      "kern": [
+        "Dov'è? is waar is?",
+        "A destra is rechts, a sinistra is links, sempre dritto is rechtdoor.",
+        "Lontano is ver, vicino is dichtbij.",
+        "Un biglietto per is een kaartje naar.",
+        "Andata e ritorno is een retour, solo andata een enkele reis.",
+        "A che ora parte? is hoe laat vertrekt hij?"
+      ],
+      "inzichten": [
+        {
+          "titel": "Dov'è? betekent waar is?",
+          "kort": "Met dov'è vraag je naar de plek van iets, zoals het station of het toilet.",
+          "kern": "Dov'è betekent waar is. Je zet erachter wat je zoekt: dov'è la stazione? of dov'è il bagno? Begin met scusi, dan klinkt het beleefd.",
+          "inDePraktijk": "In een restaurant vraag je de ober: scusi, dov'è il bagno?",
+          "vraag": "Hoe vraag je beleefd naar de plek van het station?",
+          "meerkeuze": {
+            "vraag": "Wat betekent dov'è la stazione?",
+            "opties": ["Waar is het station?", "Hoe laat vertrekt de trein?", "Is het station ver?", "Hoeveel kost een kaartje?"],
+            "uitleg": "Dov'è is waar is. La stazione is het station."
+          },
+          "stellingen": [
+            { "tekst": "Met dov'è il bagno? vraag je waar het toilet is.", "waar": true, "uitleg": "Il bagno is het toilet." },
+            { "tekst": "Dov'è betekent hoe laat is het.", "waar": false, "uitleg": "Dov'è is waar is. Hoe laat is a che ora." }
+          ],
+          "invullen": {
+            "zin": "Scusi, ___ la stazione?",
+            "antwoord": "dov'è",
+            "afleiders": ["quanto costa", "vorrei", "prego"]
+          },
+          "situatie": "Je loopt door een smal straatje in Napels en bent je kaart kwijt. Je wilt weten hoe je bij het treinstation komt en spreekt een voorbijganger aan."
+        },
+        {
+          "titel": "A destra is rechts, a sinistra is links",
+          "kort": "In een routebeschrijving hoor je a destra voor rechts, a sinistra voor links en dritto voor rechtdoor.",
+          "kern": "A destra betekent naar rechts, a sinistra naar links. Sempre dritto is steeds rechtdoor. Dit zijn de woorden die je het vaakst hoort als iemand je de weg wijst.",
+          "inDePraktijk": "Iemand zegt: sempre dritto, poi a destra. Je loopt rechtdoor en slaat daarna rechtsaf.",
+          "vraag": "Wat doe je als iemand zegt: a sinistra, poi sempre dritto?",
+          "meerkeuze": {
+            "vraag": "Iemand zegt: sempre dritto. Wat doe je?",
+            "opties": ["Je loopt rechtdoor", "Je slaat rechtsaf", "Je slaat linksaf", "Je keert om"],
+            "uitleg": "Sempre dritto is steeds rechtdoor."
+          },
+          "stellingen": [
+            { "tekst": "A sinistra betekent naar links.", "waar": true, "uitleg": "Sinistra is links, destra is rechts." },
+            { "tekst": "A destra betekent naar links.", "waar": false, "uitleg": "A destra is naar rechts. Links is a sinistra." }
+          ],
+          "invullen": {
+            "zin": "Rechtsaf heet in het Italiaans a ___.",
+            "antwoord": "destra",
+            "afleiders": ["sinistra", "dritto", "favore"]
+          },
+          "situatie": "Een vriendelijke man legt uit hoe je bij de kerk komt. Hij wijst met zijn arm eerst de ene kant op, en bij de bakker de andere kant."
+        },
+        {
+          "titel": "È lontano? betekent is het ver?",
+          "kort": "Met è lontano? vraag je of je kunt lopen. Vicino betekent dichtbij.",
+          "kern": "Lontano betekent ver, vicino betekent dichtbij. Je vraagt è lontano? om te horen of je kunt lopen. Hoor je è vicino, dan is het dichtbij.",
+          "inDePraktijk": "Je vraagt: dov'è il museo? È lontano? De ander zegt: no, è vicino.",
+          "vraag": "Wat vraag je met è lontano?, en wat betekent het antwoord è vicino?",
+          "meerkeuze": {
+            "vraag": "Iemand antwoordt op je vraag: è vicino. Wat betekent dat?",
+            "opties": ["Het is dichtbij", "Het is ver weg", "Het is gesloten", "Het is rechtdoor"],
+            "uitleg": "Vicino is dichtbij. Lontano is ver."
+          },
+          "stellingen": [
+            { "tekst": "Vicino betekent dichtbij.", "waar": true, "uitleg": "È vicino is het is dichtbij." },
+            { "tekst": "Lontano betekent dichtbij.", "waar": false, "uitleg": "Lontano is ver. Dichtbij is vicino." }
+          ],
+          "invullen": {
+            "zin": "Je wilt weten of je kunt lopen. Je vraagt: è ___?",
+            "antwoord": "lontano",
+            "afleiders": ["destra", "bianco", "frizzante"]
+          },
+          "situatie": "Je staat bij je hotel en wilt naar het museum. Je twijfelt of je kunt lopen of beter een taxi neemt, en vraagt het aan de receptie."
+        },
+        {
+          "titel": "Un biglietto per Firenze: een kaartje naar Florence",
+          "kort": "Je koopt een treinrit met un biglietto per en de naam van de plaats waar je heen gaat.",
+          "kern": "Un biglietto is een kaartje voor trein, bus of museum. Met per zeg je waar je heen gaat: un biglietto per Firenze. Voor twee kaartjes zeg je due biglietti.",
+          "inDePraktijk": "Aan het loket zeg je: due biglietti per Roma, per favore.",
+          "vraag": "Hoe vraag je aan het loket om een kaartje naar Rome?",
+          "meerkeuze": {
+            "vraag": "Wat betekent un biglietto per Roma?",
+            "opties": ["Een kaartje naar Rome", "Een tafel in Rome", "De trein uit Rome", "Het station van Rome"],
+            "uitleg": "Un biglietto is een kaartje, per Roma is naar Rome."
+          },
+          "stellingen": [
+            { "tekst": "Met per geef je bij een kaartje aan waar je heen wilt.", "waar": true, "uitleg": "Un biglietto per Firenze is een kaartje naar Florence." },
+            { "tekst": "Un biglietto betekent een tafel.", "waar": false, "uitleg": "Un biglietto is een kaartje. Een tafel is un tavolo." }
+          ],
+          "invullen": {
+            "zin": "Aan het loket zeg je: un ___ per Firenze, per favore.",
+            "antwoord": "biglietto",
+            "afleiders": ["tavolo", "conto", "bicchiere"]
+          },
+          "situatie": "Je staat aan het loket van het station in Milaan. Je wilt vandaag nog met de trein naar Venetië."
+        },
+        {
+          "titel": "Andata e ritorno is een retourtje",
+          "kort": "Andata e ritorno is heen en terug, solo andata is alleen de heenreis.",
+          "kern": "Andata is de heenreis, ritorno de terugreis. Wil je heen en terug, dan vraag je andata e ritorno. Ga je maar één kant op, dan zeg je solo andata.",
+          "inDePraktijk": "Je zegt: un biglietto per Siena, andata e ritorno, per favore.",
+          "vraag": "Wanneer vraag je om andata e ritorno en wanneer om solo andata?",
+          "meerkeuze": {
+            "vraag": "Je gaat vandaag naar Siena en komt vanavond terug. Wat vraag je?",
+            "opties": ["Andata e ritorno", "Solo andata", "Solo ritorno", "Sempre dritto"],
+            "uitleg": "Heen en terug is andata e ritorno."
+          },
+          "stellingen": [
+            { "tekst": "Solo andata is een kaartje voor één kant op.", "waar": true, "uitleg": "Solo is alleen, andata is de heenreis." },
+            { "tekst": "Andata e ritorno is alleen de terugreis.", "waar": false, "uitleg": "Andata e ritorno is heen en terug." }
+          ],
+          "invullen": {
+            "zin": "Heen en terug is andata e ___.",
+            "antwoord": "ritorno",
+            "afleiders": ["andata", "dritto", "vicino"]
+          },
+          "situatie": "Je logeert in Florence en wilt een dag naar Pisa. 's Avonds wil je weer in je eigen hotel slapen, dus je wilt meteen voor beide ritten betalen."
+        },
+        {
+          "titel": "A che ora parte? Hoe laat vertrekt hij?",
+          "kort": "Met a che ora parte il treno? vraag je hoe laat de trein vertrekt.",
+          "kern": "A che ora betekent hoe laat. Parte is vertrekt. A che ora parte il treno? is dus hoe laat vertrekt de trein? Voor de bus zeg je a che ora parte l'autobus?",
+          "inDePraktijk": "Op het perron vraag je een conducteur: scusi, a che ora parte il treno per Napoli?",
+          "vraag": "Hoe vraag je hoe laat de bus vertrekt?",
+          "meerkeuze": {
+            "vraag": "Wat vraag je met a che ora parte il treno?",
+            "opties": ["Hoe laat vertrekt de trein?", "Waar is de trein?", "Hoeveel kost de trein?", "Is de trein ver weg?"],
+            "uitleg": "A che ora is hoe laat, parte is vertrekt."
+          },
+          "stellingen": [
+            { "tekst": "A che ora betekent hoe laat.", "waar": true, "uitleg": "Daarmee vraag je naar een tijd." },
+            { "tekst": "Parte betekent komt aan.", "waar": false, "uitleg": "Parte is vertrekt." }
+          ],
+          "invullen": {
+            "zin": "A che ora ___ il treno per Bologna?",
+            "antwoord": "parte",
+            "afleiders": ["costa", "dov'è", "vorrei"]
+          },
+          "situatie": "Je hebt een treinrit naar Bologna gekocht maar ziet nergens een bord met tijden. Je wilt weten of je nog tijd hebt voor een broodje."
+        }
+      ]
+    },
+    {
+      "naam": "Winkelen en betalen",
+      "intro": "In winkels en op de markt wil je weten wat iets kost en hoe je betaalt. Met deze zinnen kom je de hele aankoop door.",
+      "kern": [
+        "Quanto costa? is hoeveel kost het?",
+        "Sto solo guardando is ik kijk alleen even.",
+        "Lo prendo is ik neem het.",
+        "Posso pagare con la carta? is kan ik met de kaart betalen?",
+        "In contanti is contant.",
+        "Lo scontrino is de kassabon."
+      ],
+      "inzichten": [
+        {
+          "titel": "Quanto costa? Hoeveel kost het?",
+          "kort": "Met quanto costa? vraag je de prijs van iets.",
+          "kern": "Quanto costa? betekent hoeveel kost het? Je wijst iets aan en vraagt het. Gaat het om meer dingen tegelijk, dan zeg je quanto costano?",
+          "inDePraktijk": "Op de markt wijs je naar de tomaten en vraagt: quanto costano?",
+          "vraag": "Hoe vraag je naar de prijs van één ding, en hoe van meer dingen?",
+          "meerkeuze": {
+            "vraag": "Je wilt de prijs van een tas weten. Wat vraag je?",
+            "opties": ["Quanto costa?", "Dov'è?", "A che ora parte?", "Parla inglese?"],
+            "uitleg": "Quanto costa? is hoeveel kost het?"
+          },
+          "stellingen": [
+            { "tekst": "Met quanto costa? vraag je de prijs.", "waar": true, "uitleg": "Het betekent hoeveel kost het?" },
+            { "tekst": "Quanto costa? betekent waar is de kassa?", "waar": false, "uitleg": "Quanto costa? is hoeveel kost het? Waar is, is dov'è." }
+          ],
+          "invullen": {
+            "zin": "Scusi, quanto ___ questa borsa?",
+            "antwoord": "costa",
+            "afleiders": ["parte", "dov'è", "vorrei"]
+          },
+          "situatie": "Op de markt ligt een mooie leren riem, maar er hangt geen prijskaartje aan. De verkoper staat ernaast."
+        },
+        {
+          "titel": "Sto solo guardando: ik kijk alleen even",
+          "kort": "Vraagt een verkoper of hij kan helpen terwijl je rondkijkt, dan zeg je sto solo guardando.",
+          "kern": "Sto solo guardando betekent ik kijk alleen even. Je zegt het als een verkoper je komt helpen terwijl je nog niets wilt kopen. Met grazie erachter klinkt het vriendelijk.",
+          "inDePraktijk": "De verkoper vraagt of hij kan helpen. Jij zegt: sto solo guardando, grazie.",
+          "vraag": "Wat zeg je als een verkoper wil helpen, maar je nog niets wilt kopen?",
+          "meerkeuze": {
+            "vraag": "Een verkoper vraagt of ze je kan helpen, maar je kijkt nog rond. Wat zeg je?",
+            "opties": ["Sto solo guardando, grazie", "Il conto, per favore", "Lo prendo, grazie", "Un biglietto, per favore"],
+            "uitleg": "Sto solo guardando is ik kijk alleen even."
+          },
+          "stellingen": [
+            { "tekst": "Sto solo guardando zeg je als je nog niets wilt kopen.", "waar": true, "uitleg": "Je laat weten dat je alleen rondkijkt." },
+            { "tekst": "Sto solo guardando betekent ik neem het.", "waar": false, "uitleg": "Ik neem het is lo prendo." }
+          ],
+          "invullen": {
+            "zin": "Sto solo ___, grazie.",
+            "antwoord": "guardando",
+            "afleiders": ["ritorno", "lontano", "frizzante"]
+          },
+          "situatie": "Je loopt een schoenenwinkel binnen om wat rond te neuzen. Meteen komt er een verkoopster naar je toe die vraagt of ze iets voor je kan doen."
+        },
+        {
+          "titel": "Lo prendo: ik neem het",
+          "kort": "Heb je gekozen wat je koopt, dan zeg je lo prendo.",
+          "kern": "Lo prendo betekent ik neem het. Je zegt het als je hebt besloten iets te kopen. Gaat het om een vrouwelijk woord, zoals la borsa, dan zeg je la prendo.",
+          "inDePraktijk": "Je hebt een boek gevonden en zegt tegen de verkoper: lo prendo, grazie.",
+          "vraag": "Wat zeg je als je hebt besloten iets te kopen, en wanneer wordt het la prendo?",
+          "meerkeuze": {
+            "vraag": "Je hebt gekozen en wilt het boek kopen. Wat zeg je?",
+            "opties": ["Lo prendo", "Sto solo guardando", "Quanto costa?", "Non capisco"],
+            "uitleg": "Lo prendo is ik neem het."
+          },
+          "stellingen": [
+            { "tekst": "Lo prendo zeg je als je besloten hebt iets te kopen.", "waar": true, "uitleg": "Het betekent ik neem het." },
+            { "tekst": "Lo prendo betekent ik kijk alleen even.", "waar": false, "uitleg": "Ik kijk alleen even is sto solo guardando." }
+          ],
+          "invullen": {
+            "zin": "Questo libro è bello. Lo ___.",
+            "antwoord": "prendo",
+            "afleiders": ["costa", "parte", "ritorno"]
+          },
+          "situatie": "Je hebt het horloge drie keer omgedaan en de prijs valt mee. Je draait je om naar de verkoper en wilt laten weten dat je het koopt."
+        },
+        {
+          "titel": "Posso pagare con la carta? Kan ik pinnen?",
+          "kort": "Met posso pagare con la carta? vraag je of je met je bankpas of creditcard kunt betalen.",
+          "kern": "Posso betekent mag ik of kan ik. Pagare is betalen, con la carta is met de kaart. Zo vraag je voor het afrekenen of pinnen kan.",
+          "inDePraktijk": "In een klein winkeltje vraag je voor je iets pakt: posso pagare con la carta?",
+          "vraag": "Hoe vraag je of je met je bankpas kunt betalen?",
+          "meerkeuze": {
+            "vraag": "Wat vraag je met posso pagare con la carta?",
+            "opties": ["Kan ik met de kaart betalen?", "Mag ik de menukaart zien?", "Waar is de geldautomaat?", "Hoeveel kost het kaartje?"],
+            "uitleg": "Posso is kan ik, pagare is betalen, con la carta is met de kaart."
+          },
+          "stellingen": [
+            { "tekst": "Pagare betekent betalen.", "waar": true, "uitleg": "Posso pagare? is kan ik betalen?" },
+            { "tekst": "Con la carta betekent contant.", "waar": false, "uitleg": "Con la carta is met de kaart. Contant is in contanti." }
+          ],
+          "invullen": {
+            "zin": "Posso ___ con la carta?",
+            "antwoord": "pagare",
+            "afleiders": ["guardando", "ritorno", "lontano"]
+          },
+          "situatie": "Je staat bij de kassa van een kleine winkel met een fles olijfolie. Je hebt geen euro's op zak, alleen je bankpas."
+        },
+        {
+          "titel": "In contanti betekent contant",
+          "kort": "Wil je met munten en briefjes betalen, dan zeg je in contanti.",
+          "kern": "Contanti zijn munten en biljetten. Pago in contanti betekent ik betaal contant. De kassa vraagt soms contanti o carta? Dan kies je hoe je betaalt.",
+          "inDePraktijk": "Bij het ijskraampje zeg je: pago in contanti, en je geeft een briefje van vijf.",
+          "vraag": "Wat antwoord je op contanti o carta? als je met munten wilt betalen?",
+          "meerkeuze": {
+            "vraag": "De kassière vraagt: contanti o carta? Je wilt met een briefje van twintig betalen. Wat zeg je?",
+            "opties": ["Contanti", "Carta", "Conto", "Biglietto"],
+            "uitleg": "Contanti is contant geld. Carta is de kaart."
+          },
+          "stellingen": [
+            { "tekst": "Pago in contanti betekent ik betaal contant.", "waar": true, "uitleg": "Contanti zijn munten en biljetten." },
+            { "tekst": "Contanti betekent met de bankpas.", "waar": false, "uitleg": "Contanti is contant geld. Met de bankpas is con la carta." }
+          ],
+          "invullen": {
+            "zin": "Ik betaal contant: pago in ___.",
+            "antwoord": "contanti",
+            "afleiders": ["frizzante", "ritorno", "conto"]
+          },
+          "situatie": "Bij een ijskraampje betaal je liever met de munten die je nog in je broekzak hebt. De verkoper wil weten hoe je afrekent."
+        },
+        {
+          "titel": "Lo scontrino is de kassabon",
+          "kort": "Het bonnetje dat je na het betalen in een winkel of bar krijgt, heet lo scontrino.",
+          "kern": "Lo scontrino is de kassabon. Je krijgt hem na het betalen in een winkel of bar. Wil je hem hebben, dan vraag je lo scontrino, per favore. Bewaar hem als je iets wilt ruilen.",
+          "inDePraktijk": "Je koopt een cadeautje en vraagt: lo scontrino, per favore. Dan kun je het later ruilen.",
+          "vraag": "Wat is lo scontrino en waarom wil je hem soms bewaren?",
+          "meerkeuze": {
+            "vraag": "Wat is lo scontrino?",
+            "opties": ["De kassabon", "De menukaart", "De geldautomaat", "Het wisselgeld"],
+            "uitleg": "Lo scontrino is het bonnetje dat je na het betalen krijgt."
+          },
+          "stellingen": [
+            { "tekst": "Lo scontrino krijg je na het betalen.", "waar": true, "uitleg": "Het is de kassabon." },
+            { "tekst": "Lo scontrino is het wisselgeld.", "waar": false, "uitleg": "Lo scontrino is de kassabon, niet het geld dat je terugkrijgt." }
+          ],
+          "invullen": {
+            "zin": "Je wilt het bonnetje: lo ___, per favore.",
+            "antwoord": "scontrino",
+            "afleiders": ["tavolo", "ritorno", "bicchiere"]
+          },
+          "situatie": "Je hebt een paar schoenen gekocht en wilt ze misschien later ruilen. De verkoper geeft je het wisselgeld maar geen papiertje."
+        }
+      ]
+    },
+    {
+      "naam": "Hulp vragen en problemen",
+      "intro": "Soms gaat er op reis iets mis. Met deze zinnen vraag je om hulp en leg je uit wat er aan de hand is.",
+      "kern": [
+        "Aiuto is help.",
+        "Non parlo italiano is ik spreek geen Italiaans.",
+        "Parla inglese? is spreekt u Engels?",
+        "Non capisco is ik begrijp het niet.",
+        "Ho bisogno di un medico is ik heb een dokter nodig.",
+        "Ho perso is ik ben kwijt."
+      ],
+      "inzichten": [
+        {
+          "titel": "Aiuto betekent help",
+          "kort": "In nood roep je aiuto, zodat mensen om je heen weten dat er iets mis is.",
+          "kern": "Aiuto betekent help. Je roept het als je in gevaar bent of meteen hulp nodig hebt. Iedereen in de buurt begrijpt dan dat er iets mis is.",
+          "inDePraktijk": "Iemand rukt aan je tas en je roept zo hard je kunt: aiuto.",
+          "vraag": "Wat roep je als je meteen hulp nodig hebt?",
+          "meerkeuze": {
+            "vraag": "Wat roep je in nood?",
+            "opties": ["Aiuto", "Arrivederci", "Prego", "Salve"],
+            "uitleg": "Aiuto is help."
+          },
+          "stellingen": [
+            { "tekst": "Aiuto roep je als je meteen hulp nodig hebt.", "waar": true, "uitleg": "Het betekent help." },
+            { "tekst": "Aiuto is een gewone groet.", "waar": false, "uitleg": "Aiuto is een noodroep. Groeten doe je met buongiorno of salve." }
+          ],
+          "invullen": {
+            "zin": "Help heet in het Italiaans ___.",
+            "antwoord": "aiuto",
+            "afleiders": ["prego", "salve", "scusi"]
+          },
+          "situatie": "Je ziet op het strand iemand in het water spartelen die niet meer boven komt. Je wilt dat de mensen om je heen het meteen merken."
+        },
+        {
+          "titel": "Non parlo italiano: ik spreek geen Italiaans",
+          "kort": "Met non parlo italiano laat je weten dat je de taal niet beheerst.",
+          "kern": "Non zet je voor een werkwoord om het te ontkennen. Parlo betekent ik spreek. Non parlo italiano is dus ik spreek geen Italiaans. Zo weet de ander dat hij het eenvoudig moet houden.",
+          "inDePraktijk": "Een verkoper praat snel tegen je. Je zegt: scusi, non parlo italiano.",
+          "vraag": "Wat doet non in een Italiaanse zin, en hoe zeg je dat je geen Italiaans spreekt?",
+          "meerkeuze": {
+            "vraag": "Wat betekent non parlo italiano?",
+            "opties": ["Ik spreek geen Italiaans", "Ik begrijp het niet", "Spreekt u Engels?", "Ik kom uit Nederland"],
+            "uitleg": "Non is niet, parlo is ik spreek."
+          },
+          "stellingen": [
+            { "tekst": "Met non voor het werkwoord maak je een zin ontkennend.", "waar": true, "uitleg": "Parlo is ik spreek, non parlo is ik spreek niet." },
+            { "tekst": "Non parlo italiano betekent ik spreek een beetje Italiaans.", "waar": false, "uitleg": "Non maakt het ontkennend: ik spreek geen Italiaans." }
+          ],
+          "invullen": {
+            "zin": "Scusi, ___ parlo italiano.",
+            "antwoord": "non",
+            "afleiders": ["sto", "posso", "vorrei"]
+          },
+          "situatie": "Een vrouw op straat begint een lang en snel verhaal tegen je in haar eigen taal. Je wilt haar vriendelijk laten weten dat je die taal niet beheerst."
+        },
+        {
+          "titel": "Parla inglese? Spreekt u Engels?",
+          "kort": "Met parla inglese? vraag je beleefd of iemand Engels spreekt.",
+          "kern": "Parla is de beleefde vorm van spreekt u. Parla inglese? betekent dus spreekt u Engels? Begin met scusi. Tegen een vriend zou je parli zeggen, maar bij onbekenden gebruik je parla.",
+          "inDePraktijk": "Bij de receptie vraag je: scusi, parla inglese?",
+          "vraag": "Hoe vraag je beleefd aan een onbekende of die Engels spreekt?",
+          "meerkeuze": {
+            "vraag": "Je wilt bij de apotheek weten of de apotheker Engels spreekt. Wat vraag je?",
+            "opties": ["Parla inglese?", "Non parlo italiano.", "Può ripetere?", "Dov'è la farmacia?"],
+            "uitleg": "Parla inglese? is spreekt u Engels?"
+          },
+          "stellingen": [
+            { "tekst": "Parla inglese? is beleefd tegen iemand die je niet kent.", "waar": true, "uitleg": "Parla is de beleefde vorm." },
+            { "tekst": "Parla inglese? betekent ik spreek Engels.", "waar": false, "uitleg": "Het is een vraag: spreekt u Engels?" }
+          ],
+          "invullen": {
+            "zin": "Scusi, parla ___?",
+            "antwoord": "inglese",
+            "afleiders": ["contanti", "ritorno", "scontrino"]
+          },
+          "situatie": "Je moet bij de apotheek uitleggen welke medicijnen je zoekt. Dat lukt je niet in het Italiaans, maar in een andere taal wel."
+        },
+        {
+          "titel": "Non capisco: ik begrijp het niet",
+          "kort": "Snap je iets niet, dan zeg je non capisco en vraag je può ripetere? om het nog eens te horen.",
+          "kern": "Non capisco betekent ik begrijp het niet. Può ripetere, per favore? is kunt u het herhalen, alstublieft? Zo krijg je een tweede kans zonder dat het ongemakkelijk wordt.",
+          "inDePraktijk": "De ober noemt snel de gerechten van de dag. Je zegt: non capisco, può ripetere, per favore?",
+          "vraag": "Wat zeg je als je iets niet verstaat en het nog een keer wilt horen?",
+          "meerkeuze": {
+            "vraag": "De conducteur zegt iets wat je niet verstaat. Wat zeg je?",
+            "opties": ["Non capisco, può ripetere?", "Non parlo, posso pagare?", "Lo prendo, grazie mille.", "Il conto, per favore."],
+            "uitleg": "Non capisco is ik begrijp het niet, può ripetere? is kunt u het herhalen?"
+          },
+          "stellingen": [
+            { "tekst": "Met può ripetere? vraag je iemand om iets nog een keer te zeggen.", "waar": true, "uitleg": "Ripetere is herhalen." },
+            { "tekst": "Non capisco betekent ik heb het begrepen.", "waar": false, "uitleg": "Non maakt het ontkennend: ik begrijp het niet." }
+          ],
+          "invullen": {
+            "zin": "Non ___, può ripetere?",
+            "antwoord": "capisco",
+            "afleiders": ["prendo", "parte", "costa"]
+          },
+          "situatie": "De man achter het loket geeft je snel uitleg over je overstap. Je hebt er geen woord van meegekregen en wilt het nog een keer horen."
+        },
+        {
+          "titel": "Ho bisogno di un medico: ik heb een dokter nodig",
+          "kort": "Ben je ziek of gewond, dan zeg je ho bisogno di un medico.",
+          "kern": "Ho bisogno di betekent ik heb nodig. Un medico is een dokter. Voor medicijnen ga je naar la farmacia, de apotheek, te herkennen aan een groen kruis.",
+          "inDePraktijk": "Je hebt hoge koorts en zegt bij de receptie van je hotel: ho bisogno di un medico.",
+          "vraag": "Hoe zeg je dat je een dokter nodig hebt, en waar haal je medicijnen?",
+          "meerkeuze": {
+            "vraag": "Wat betekent ho bisogno di un medico?",
+            "opties": ["Ik heb een dokter nodig", "Waar is de apotheek?", "Ik ben mijn paspoort kwijt", "Spreekt u Engels?"],
+            "uitleg": "Ho bisogno di is ik heb nodig, un medico is een dokter."
+          },
+          "stellingen": [
+            { "tekst": "Un medico is een dokter.", "waar": true, "uitleg": "Ho bisogno di un medico is ik heb een dokter nodig." },
+            { "tekst": "La farmacia is het ziekenhuis.", "waar": false, "uitleg": "La farmacia is de apotheek." }
+          ],
+          "invullen": {
+            "zin": "Je hebt hoge koorts en zegt: ho bisogno di un ___.",
+            "antwoord": "medico",
+            "afleiders": ["tavolo", "biglietto", "scontrino"]
+          },
+          "situatie": "Je bent op een trap uitgegleden en je enkel wordt dik en blauw. Je kunt er bijna niet op staan en wilt dat iemand ernaar kijkt."
+        },
+        {
+          "titel": "Ho perso betekent ik ben kwijt",
+          "kort": "Ben je iets verloren, dan zeg je ho perso en noem je wat je zoekt, zoals il passaporto.",
+          "kern": "Ho perso betekent ik ben kwijt of ik heb verloren. Ho perso il passaporto is ik ben mijn paspoort kwijt. Zo zeg je ook ho perso la borsa, ik ben mijn tas kwijt.",
+          "inDePraktijk": "Bij de politie zeg je: ho perso il passaporto. Daarna kun je om hulp vragen bij de ambassade.",
+          "vraag": "Hoe zeg je dat je je paspoort kwijt bent?",
+          "meerkeuze": {
+            "vraag": "Je bent je paspoort kwijt. Wat zeg je bij de politie?",
+            "opties": ["Ho perso il passaporto", "Ho bisogno del passaporto", "Posso pagare il passaporto?", "Dov'è il passaporto?"],
+            "uitleg": "Ho perso is ik ben kwijt. Ho bisogno is ik heb nodig."
+          },
+          "stellingen": [
+            { "tekst": "Ho perso il passaporto betekent ik ben mijn paspoort kwijt.", "waar": true, "uitleg": "Ho perso is ik ben kwijt." },
+            { "tekst": "Ho perso betekent ik heb gevonden.", "waar": false, "uitleg": "Ho perso is juist ik ben kwijt of ik heb verloren." }
+          ],
+          "invullen": {
+            "zin": "Bij de politie zeg je: ho ___ il passaporto.",
+            "antwoord": "perso",
+            "afleiders": ["bisogno", "capisco", "prendo"]
+          },
+          "situatie": "Terug in je hotel zoek je je tas helemaal door, maar je reisdocument zit er niet meer in. Je gaat naar het politiebureau om het te melden."
+        }
+      ]
+    }
+  ]
+}

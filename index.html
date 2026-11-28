@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leer · gratis leer-app voor je eigen kennis</title>
+<meta name="description" content="Gratis leer-app in Duolingo-stijl voor je eigen kennis. Maak met AI een leerpad van je notities, een cursus of een onderwerp, en leer het in een paar minuten per dag. Open source.">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leer · gratis leer-app voor je eigen kennis">
+<meta property="og:description" content="Maak met AI een leerpad van je notities, een cursus of een onderwerp, en leer het in een paar minuten per dag. Gratis en open source.">
+<meta property="og:image" content="https://leer.jellespek.nl/og.png">
+<meta property="og:url" content="https://leer.jellespek.nl/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app/icon.svg">
+<link rel="apple-touch-icon" href="app/icon-180.png">
+<link rel="preload" href="app/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="s-boven">
+  <a class="s-merk" href="./"><img src="app/icon.svg" alt="" width="28" height="28">Leer</a>
+  <a class="knop s-klein-knop" href="app/">Open de app</a>
+</header>
+
+<main>
+  <section class="s-held">
+    <div class="s-held-tekst">
+      <h1>Wat je leest, blijft&nbsp;hangen.</h1>
+      <p class="s-lead">Leer is een gratis leer-app in de stijl van Duolingo, voor wat jij wilt onthouden. Maak met AI een leerpad van je notities, een cursus of een onderwerp. De app vraagt je terug wat je weet, net voordat je het vergeet.</p>
+      <div class="s-knoppen">
+        <a class="knop hoofd" href="app/">Probeer een voorbeeld</a>
+        <a class="knop" href="#maken">Maak je eigen leerpad</a>
+      </div>
+      <p class="klein">Geen account, geen server: alles blijft in je browser. Op je telefoon voelt hij het best.</p>
+    </div>
+    <div class="s-telefoon" aria-label="De app, hier direct te proberen">
+      <iframe src="app/" title="De Leer-app" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <section class="s-groei" aria-labelledby="groei-kop">
+    <h2 id="groei-kop">Elk onderwerp is een bed in je moestuin</h2>
+    <p class="s-breed">Een plant groeit alleen als je iets na dagen en weken nog weet. Vaak openen of veel lessen doen telt niet mee, onthouden wel.</p>
+    <ol class="s-fasen" id="fases"></ol>
+  </section>
+
+  <section class="s-werk" id="maken" aria-labelledby="werk-kop">
+    <h2 id="werk-kop">Maak je eigen leerpad</h2>
+    <p class="s-breed">Een leerpad is één bestand met onderwerpen, inzichten en oefeningen. Je laat het maken door AI, uit je eigen notities, een artikel of boek, of alleen een onderwerp zoals "Italiaans voor op reis". Kies de route die bij je past.</p>
+    <div class="s-stappen s-routes">
+      <div>
+        <h3>Met Claude</h3>
+        <p>Download de skill en upload hem in claude.ai of de Claude-app, bij Customize en dan Skills. Vraag daarna: "maak een leerpad van …".</p>
+        <a class="knop s-klein-knop" href="downloads/leerpad-maken.zip" download>Download de skill</a>
+      </div>
+      <div>
+        <h3>Met Claude Code</h3>
+        <p>Voor wie met een map notities werkt, zoals in Obsidian. Installeer de plugin met twee commando's:</p>
+        <pre class="s-code"><code>/plugin marketplace add lutjebroeker/leer-app
+/plugin install leer@leer-app</code></pre>
+        <button class="knop s-klein-knop" data-kopieer="/plugin marketplace add lutjebroeker/leer-app&#10;/plugin install leer@leer-app">Kopieer</button>
+      </div>
+      <div>
+        <h3>Met ChatGPT of een andere chatbot</h3>
+        <p>Kopieer de prompt, vul je onderwerp of tekst in en plak het antwoord in de app.</p>
+        <button class="knop s-klein-knop" id="kopieer-prompt">Kopieer de prompt</button>
+        <p class="klein"><a href="prompt.md">Of lees hem eerst</a></p>
+      </div>
+    </div>
+    <p class="s-breed">Open daarna de app en kies <b>Importeer een leerpad</b>. De app controleert het bestand. Klopt er iets niet, dan krijg je een melding die je terug kunt geven aan de chatbot. Op een iPhone zet je de app eerst op je beginscherm en importeer je daarna.</p>
+  </section>
+
+  <section class="s-wie" aria-labelledby="wie-kop">
+    <h2 id="wie-kop">Voor wie</h2>
+    <div class="s-twee">
+      <div class="s-doel">
+        <h3>Voor jezelf</h3>
+        <p>Je leest boeken, volgt cursussen en schrijft notities, en een maand later weet je er weinig meer van. Of je wilt een taal oppakken voor je volgende reis. Met Leer maak je er een leerpad van en oefen je het een paar minuten per dag.</p>
+        <ul><li>Gratis, zonder account</li><li>Je eigen onderwerpen, in jouw woorden</li><li>Zoveel leerpaden als je wilt, elk met eigen voortgang</li></ul>
+      </div>
+      <div class="s-doel">
+        <h3>Voor je team</h3>
+        <p>Een handboek dat niemand leest, een training die na een week vergeten is, nieuwe collega's die steeds dezelfde vragen stellen. Leer maakt er een leerpad van dat iedereen in korte stukken doorloopt.</p>
+        <ul><li>Inwerken, productkennis, werkafspraken of veiligheidsregels</li><li>Op maat gemaakt en nagekeken met jullie eigen inhoud</li><li>Werkt als app op het beginscherm, zonder installatie</li></ul>
+        <p><a href="https://jellespek.nl">Neem contact op</a> als je dat voor je team wilt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-open" aria-labelledby="open-kop">
+    <h2 id="open-kop">Open en gratis</h2>
+    <div class="s-stappen">
+      <div><h3>Open source</h3><p>De code staat op GitHub onder de MIT-licentie. Je mag hem gebruiken, aanpassen en zelf online zetten.</p><p><a href="https://github.com/lutjebroeker/leer-app">Naar de code</a></p></div>
+      <div><h3>Jouw kennis blijft van jou</h3><p>Er is geen account en geen server. Je leerpaden en voortgang staan alleen in je eigen browser. Bewaar je leerpad als bestand, dan kun je het ook delen.</p></div>
+      <div><h3>Gemaakt om zelf te leren</h3><p>Ik leer Italiaans met Duolingo en merkte hoe goed korte lessen met herhaling werken. Voor de rest van wat ik leer had ik dat niet, dus heb ik het gebouwd.</p></div>
+    </div>
+  </section>
+
+  <section class="s-slot" aria-labelledby="slot-kop">
+    <div class="s-slot-plant" id="slot-plant"></div>
+    <h2 id="slot-kop">Begin met een voorbeeld</h2>
+    <p>Italiaans voor op reis, of slim werken met AI. Een les duurt een paar minuten.</p>
+    <div class="s-knoppen s-midden">
+      <a class="knop hoofd" href="app/">Open de app</a>
+      <a class="knop" href="#maken">Maak je eigen leerpad</a>
+    </div>
+  </section>
+</main>
+
+<footer><p class="klein">Leer is gemaakt door Jelle Spek · <a href="https://jellespek.nl">jellespek.nl</a> · <a href="https://github.com/lutjebroeker/leer-app">GitHub</a> · MIT-licentie</p></footer>
+
+<script type="module">
+  import { plant } from './app/figuur.js';
+  import { NIVEAUNAMEN as namen } from './app/srs.js';
+  const uitleg = ['Nog niets geoefend', 'Alles een keer gezien', 'Na 3 dagen nog geweten', 'Na een week nog geweten', 'Na twee weken nog geweten', 'Na een maand nog geweten'];
+  document.getElementById('fases').innerHTML = namen.map((n, i) =>
+    `<li style="--i:${i}">${plant(i, { staat: 'stil', label: n })}<b>${n}</b><span>${uitleg[i]}</span></li>`).join('');
+  document.getElementById('slot-plant').innerHTML = plant(5, { staat: 'idle', label: 'Gouden wortel' });
+  const rij = document.getElementById('fases');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    rij.classList.add('wacht');
+    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { rij.classList.add('groeit'); o.disconnect(); } }, { threshold: .15 }).observe(rij);
+  }
+  const kopieer = async (knop, tekst) => {
+    const oud = knop.textContent;
+    try { await navigator.clipboard.writeText(tekst); knop.textContent = 'Gekopieerd'; } catch { knop.textContent = 'Lukt niet, selecteer zelf'; }
+    setTimeout(() => (knop.textContent = oud), 2200);
+  };
+  document.querySelectorAll('[data-kopieer]').forEach((b) => (b.onclick = () => kopieer(b, b.dataset.kopieer)));
+  // Vooraf ophalen: Safari staat kopiëren alleen toe direct na de tik, niet na een fetch.
+  let prompt = '';
+  fetch('prompt.md').then((r) => r.text()).then((t) => (prompt = t)).catch(() => {});
+  document.getElementById('kopieer-prompt').onclick = (e) => (prompt ? kopieer(e.target, prompt) : (location.href = 'prompt.md'));
+</script>
+</body>
+</html>

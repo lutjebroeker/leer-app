@@ -1,0 +1,87 @@
+# Het leerpad-formaat (`leer-leerpad/1`)
+
+Eén JSON-bestand per leerpad, in UTF-8, met de extensie `.leerpad.json`. Het bevat geen commentaar, geen komma na het laatste element en geen tekst ervoor of erna.
+
+## Het leerpad
+
+| veld | verplicht | wat |
+|---|---|---|
+| `formaat` | ja | altijd `"leer-leerpad/1"` |
+| `titel` | ja | naam van het leerpad, max. 100 tekens |
+| `beschrijving` | nee | één of twee zinnen |
+| `bron` | nee | waar de inhoud vandaan komt, bijvoorbeeld "Eigen notities" of de titel van een boek. Geldt voor elk inzicht zonder eigen `bron`. |
+| `gemaaktDoorAI` | nee | `true` als er geen bron is en de inhoud uit algemene kennis komt. Standaard `false`. |
+| `onderwerpen` | ja | lijst van 1 tot 30 onderwerpen, in de volgorde waarin je ze wilt leren |
+
+## Een onderwerp
+
+| veld | verplicht | wat |
+|---|---|---|
+| `naam` | ja | max. 60 tekens, uniek |
+| `intro` | nee, wel aangeraden | twee zinnen: waar gaat het over en wat heb je eraan |
+| `kern` | nee | lijst van korte zinnen die de inzichten samenvatten, te lezen in de app |
+| `inzichten` | ja | lijst inzichten, van makkelijk naar moeilijk. Vanaf 4 kan de app situatievragen stellen. De app verdeelt ze zelf in eenheden van ongeveer 5. |
+
+## Een inzicht
+
+| veld | verplicht | wat |
+|---|---|---|
+| `titel` | ja | het inzicht als korte uitspraak, max. 100 tekens, uniek in het hele leerpad |
+| `kort` | ja | de kern in één zin, max. 120 tekens, zonder de titel te begrijpen |
+| `kern` | ja | 2 tot 5 zinnen: wat is het, waarom klopt het, wat doe je ermee |
+| `inDePraktijk` | nee | 1 tot 3 zinnen: een concrete toepassing |
+| `vraag` | ja | open vraag die je alleen kunt beantwoorden als je de kern snapt |
+| `bron` | nee | alleen als dit inzicht een andere bron heeft dan het leerpad, bijvoorbeeld een ander boek. Bij eigen notities is één `bron` op het leerpad genoeg. |
+| `meerkeuze` | ja | `{ "vraag", "opties": [4 teksten, de eerste is juist], "uitleg" }` |
+| `stellingen` | ja | minstens 2: `{ "tekst", "waar": true/false, "uitleg" }`, minstens één ware en één onware |
+| `invullen` | ja | `{ "zin" met precies één ___, "antwoord", "afleiders": [minstens 2] }` |
+| `situatie` | ja | 2 of 3 zinnen, minstens 30 tekens, waarin dit inzicht het antwoord is |
+
+## Voorbeeld met één onderwerp en één inzicht
+
+```json
+{
+  "formaat": "leer-leerpad/1",
+  "titel": "Italiaans voor op reis",
+  "beschrijving": "De zinnen die je op vakantie het meest nodig hebt.",
+  "gemaaktDoorAI": true,
+  "onderwerpen": [
+    {
+      "naam": "Groeten en beleefd zijn",
+      "intro": "Met een paar vaste woorden ben je overal welkom. Dit zijn de woorden die je elke dag gebruikt.",
+      "kern": ["Buongiorno tot de middag, buonasera daarna."],
+      "inzichten": [
+        {
+          "titel": "Buongiorno tot de middag, buonasera daarna",
+          "kort": "Overdag groet je met buongiorno, vanaf de late middag met buonasera.",
+          "kern": "Buongiorno betekent goedemorgen of goedendag en gebruik je tot ongeveer de middag. Daarna zeg je buonasera, goedenavond. Bij binnenkomen in een winkel of restaurant groet je altijd.",
+          "inDePraktijk": "Je loopt om zeven uur 's avonds een restaurant binnen en zegt buonasera tegen de ober.",
+          "vraag": "Hoe groet je in Italië 's ochtends en hoe 's avonds?",
+          "meerkeuze": {
+            "vraag": "Het is acht uur 's avonds. Hoe groet je de ober?",
+            "opties": ["Buonasera", "Buongiorno", "Buonanotte", "Arrivederci"],
+            "uitleg": "Vanaf de late middag zeg je buonasera. Buonanotte zeg je pas bij het slapengaan."
+          },
+          "stellingen": [
+            { "tekst": "Buongiorno gebruik je tot ongeveer de middag.", "waar": true, "uitleg": "Daarna wordt het buonasera." },
+            { "tekst": "Buonanotte is de gewone groet als je 's avonds een restaurant binnenkomt.", "waar": false, "uitleg": "Buonanotte zeg je bij het slapengaan. Binnenkomen doe je met buonasera." }
+          ],
+          "invullen": {
+            "zin": "'s Ochtends groet je de bakker met ___.",
+            "antwoord": "buongiorno",
+            "afleiders": ["buonasera", "buonanotte", "arrivederci"]
+          },
+          "situatie": "Het is half negen 's ochtends en je stapt een kleine bakkerij binnen. De eigenaar kijkt op van de toonbank."
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Wat de app ermee doet
+
+- **Id's en eenheden**: de app maakt ze zelf. De titel van een inzicht is de sleutel van de voortgang. Importeer je een verbeterde versie met dezelfde leerpad-titel, dan blijft de voortgang staan voor elk inzicht dat dezelfde titel heeft.
+- **Per les**: een nieuw inzicht wordt eerst uitgelegd (titel, kort, kern, in de praktijk). Daarna volgen oefeningen die moeilijker worden naarmate je het beter kent: meerkeuze en stelling, dan invullen en situatie, dan de open vraag.
+- **Tekst**: alles wordt als platte tekst getoond. HTML en Markdown werken niet en zie je letterlijk.
+- **Opslag**: alleen in de browser van de gebruiker. Er gaat niets naar een server.

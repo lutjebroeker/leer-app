@@ -1,0 +1,15 @@
+{
+  "name": "leer-app",
+  "description": "De Leer-plugin: maak leerpaden voor de gratis leer-app Leer (leer.jellespek.nl).",
+  "owner": {
+    "name": "Jelle Spek",
+    "url": "https://jellespek.nl"
+  },
+  "plugins": [
+    {
+      "name": "leer",
+      "source": "./",
+      "description": "Maak van notities, een tekst of een onderwerp een leerpad voor de Leer-app."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "leer",
+  "description": "Maak van notities, een tekst of een onderwerp een leerpad voor de Leer-app (leer.jellespek.nl).",
+  "author": { "name": "Jelle Spek", "url": "https://jellespek.nl" },
+  "homepage": "https://leer.jellespek.nl",
+  "repository": "https://github.com/lutjebroeker/leer-app",
+  "license": "MIT"
+}
