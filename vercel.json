@@ -1,17 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "leer-demo.vercel.app"
-        }
-      ],
-      "destination": "https://leer.jellespek.nl/:path*",
-      "permanent": false
-    }
-  ],
   "headers": [
     {
       "source": "/app/sw.js",
