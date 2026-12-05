@@ -1,6 +1,7 @@
 import { verwerkLes, streak, dagString, niveau, naarVolgend, NIVEAUNAMEN, lesXP, groeifase, GROEI, GROEINAMEN, DAGDOEL } from './srs.js';
 import { bouwLes, bouwHerhaling, LESSEN_PER_EENHEID, schud } from './les.js';
 import { plant, vlam, icoon } from './figuur.js';
+import { isoTuin, volgendBouwwerk } from './isotuin.js';
 import { geluid, zetGeluid } from './geluid.js';
 import { zaaiDemo } from './demo.js';
 import { controleerLeerpad, leesTekst, naarKaartjes, naarLeerpad, slugVan } from './leerpad.js';
@@ -129,15 +130,23 @@ function tuin() {
   tab = 'tuin';
   const reeks = streak(S.dagen, vandaag()), vandaagKlaar = !!S.dagen[vandaag()]?.klaar;
   const h = teHerhalen().length;
+  const dorst = new Set(teHerhalen().map((k) => k.id));
+  const gebouwd = onderwerpen().reduce((n, o) => n + o.eenheden.filter((_, i) => eenheidKlaar(o, i)).length, 0);
+  const volgende = volgendBouwwerk(gebouwd);
+  const veld = isoTuin({
+    bedden: onderwerpen().map((o) => ({ slug: o.slug, naam: o.naam, niveau: niveau(idsVan(o), S.staten), dorst: idsVan(o).some((id) => dorst.has(id)) })),
+    gebouwd, maskot: fase(), maskotLabel: GROEINAMEN[fase()],
+  });
   scherm(`
     ${OPEN ? `<button class="pad-knop" id="paden" aria-label="Leerpad: ${esc(S.data?.titel)}. Wissel van leerpad">${esc(S.data?.titel)}${icoon.terug}</button>` : ''}
     <div class="kop-rij">
       <h1>Je moestuin</h1>
       <span class="teller ${vandaagKlaar ? 'aan' : ''}" aria-label="${reeks} dagen op rij">${vlam(vandaagKlaar)}${reeks}</span>
     </div>
-    <div class="held">
-      <div class="maskot"><button id="maskot" aria-label="Tik op je wortel">${plant(fase(), { staat: 'idle', label: GROEINAMEN[fase()] })}</button></div>
-      <p class="ballon" id="ballon" aria-live="polite">${esc(zin())}</p>
+    <div class="tuinveld">
+      ${veld.svg}
+      <p class="ballon boven" id="ballon" aria-live="polite" style="--pijl:${(veld.maskotX * 100).toFixed(1)}%">${esc(zin())}</p>
+      <p class="klein bouwregel">${volgende ? `Rond een eenheid af (3 lessen) en je bouwt ${esc(volgende.naam)}.` : 'Je tuin is af. Laat nu de wortels goud worden.'}</p>
     </div>
     <div class="dagdoel">
       <div class="kop-rij"><span class="klein"><b>Dagdoel</b></span><span class="klein">${Math.min(vandaagXP(), S.dagdoel)} / ${S.dagdoel} XP</span></div>
@@ -158,6 +167,11 @@ function tuin() {
       : `<p class="klein">${kaartjes().length} inzichten · bijgewerkt ${esc((S.data?.gemaakt ?? '').slice(0, 10))}</p>`}`, { tabs: true });
   $$('#paden, #paden2').forEach((b) => (b.onclick = () => leerpaden()));
   $$('.bed').forEach((b) => (b.onclick = () => onderwerp(b.dataset.o)));
+  $$('.iso-bed').forEach((b) => {
+    b.onclick = () => onderwerp(b.dataset.o);
+    b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onderwerp(b.dataset.o); } };
+  });
+  $('#maskot').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#maskot').onclick(); } };
   $('#herhaal')?.addEventListener('click', () => start({ soort: 'herhaling' }));
   $('#maskot').onclick = () => {
     const svg = $('#maskot svg'); svg.dataset.staat = ''; void svg.getBoundingClientRect(); svg.dataset.staat = 'spring';
