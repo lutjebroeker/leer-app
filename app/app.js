@@ -1,7 +1,7 @@
 import { verwerkLes, streak, dagString, niveau, naarVolgend, NIVEAUNAMEN, lesXP, groeifase, GROEI, GROEINAMEN, DAGDOEL } from './srs.js';
 import { bouwLes, bouwHerhaling, LESSEN_PER_EENHEID, schud } from './les.js';
 import { plant, vlam, icoon } from './figuur.js';
-import { isoTuin, volgendBouwwerk } from './isotuin.js';
+import { bouwwerk, stand, stenenVan, tint, MAX_STENEN } from './bouwwerk.js';
 import { geluid, zetGeluid } from './geluid.js';
 import { zaaiDemo } from './demo.js';
 import { controleerLeerpad, leesTekst, naarKaartjes, naarLeerpad, slugVan } from './leerpad.js';
@@ -26,7 +26,7 @@ const padSleutel = (id) => `leer.open.${id}`;
 const SLEUTEL = OPEN ? (bieb.actief ? padSleutel(bieb.actief) : null) : 'leer.v2';
 const VOORBEELDEN = [
   { id: 'italiaans-voor-op-reis', bestand: 'voorbeelden/italiaans-voor-op-reis.json', titel: 'Italiaans voor op reis', wat: 'Groeten, bestellen, de weg vragen en rondkomen. Begin bij nul.' },
-  { id: 'slim-werken-met-ai', bestand: 'voorbeelden/slim-werken-met-ai.json', titel: 'Slim werken met AI', wat: 'Met al een paar dagen voortgang, zodat je ziet hoe de tuin groeit.', zaai: true },
+  { id: 'slim-werken-met-ai', bestand: 'voorbeelden/slim-werken-met-ai.json', titel: 'Slim werken met AI', wat: 'Met al een paar dagen voortgang, zodat je ziet hoe het bouwwerk groeit.', zaai: true },
 ];
 const basis = () => ({ pw: '', data: null, staten: {}, dagen: {}, eenheden: {}, xp: 0, dagdoel: DAGDOEL, geluid: true, langste: 0 });
 function laad() {
@@ -92,7 +92,7 @@ function scherm(html, { tabs = false, klasse = '' } = {}) {
   if (klasse !== 'feest') document.querySelector('.confetti')?.remove();
   $app.innerHTML = `<section class="scherm ${tabs ? 'met-tabs' : ''} ${klasse}">${html}</section>${tabs ? `
     <nav class="tabs" aria-label="Hoofdmenu">
-      <button data-tab="tuin" ${tab === 'tuin' ? 'aria-current="page"' : ''}>${icoon.tuin}Tuin</button>
+      <button data-tab="tuin" ${tab === 'tuin' ? 'aria-current="page"' : ''}>${icoon.bouw}Bouwen</button>
       <button data-tab="profiel" ${tab === 'profiel' ? 'aria-current="page"' : ''}>${icoon.profiel}Profiel</button>
     </nav>` : ''}`;
   $$('[data-tab]').forEach((b) => (b.onclick = () => { tab = b.dataset.tab; tab === 'tuin' ? tuin() : profiel(); }));
@@ -126,60 +126,53 @@ function zin() {
 }
 const fase = () => groeifase(S.xp);
 
+// Stenen van een groep inzichten samen.
+const stenen = (ids) => ids.reduce((n, id) => n + stenenVan(S.staten[id]), 0);
+let bewaarStand = 0;
+
 function tuin() {
   tab = 'tuin';
   const reeks = streak(S.dagen, vandaag()), vandaagKlaar = !!S.dagen[vandaag()]?.klaar;
   const h = teHerhalen().length;
-  const dorst = new Set(teHerhalen().map((k) => k.id));
-  const gebouwd = onderwerpen().reduce((n, o) => n + o.eenheden.filter((_, i) => eenheidKlaar(o, i)).length, 0);
-  const volgende = volgendBouwwerk(gebouwd);
-  const veld = isoTuin({
-    bedden: onderwerpen().map((o) => ({ slug: o.slug, naam: o.naam, niveau: niveau(idsVan(o), S.staten), dorst: idsVan(o).some((id) => dorst.has(id)) })),
-    gebouwd, maskot: fase(), maskotLabel: GROEINAMEN[fase()],
-  });
+  const os = onderwerpen();
+  const alle = os.flatMap(idsVan);
+  // Wat er sinds het vorige bezoek bij kwam, valt erin. De eerste keer valt alles erin.
+  const werk = bouwwerk({ groepen: os.map((o) => ({ slug: o.slug, naam: o.naam, ids: idsVan(o) })), staten: S.staten, vandaag: vandaag(), vorig: S.stenen ?? {} });
   scherm(`
     ${OPEN ? `<button class="pad-knop" id="paden" aria-label="Leerpad: ${esc(S.data?.titel)}. Wissel van leerpad">${esc(S.data?.titel)}${icoon.terug}</button>` : ''}
     <div class="kop-rij">
-      <h1>Je moestuin</h1>
+      <h1>Je bouwwerk</h1>
       <span class="teller ${vandaagKlaar ? 'aan' : ''}" aria-label="${reeks} dagen op rij">${vlam(vandaagKlaar)}${reeks}</span>
     </div>
-    <div class="tuinveld">
-      ${veld.svg}
-      <p class="ballon boven" id="ballon" aria-live="polite" style="--pijl:${(veld.maskotX * 100).toFixed(1)}%">${esc(zin())}</p>
-      <p class="klein bouwregel">${volgende ? `Rond een eenheid af (3 lessen) en je bouwt ${esc(volgende.naam)}.` : 'Je tuin is af. Laat nu de wortels goud worden.'}</p>
+    <div class="bouwveld">
+      ${werk.svg}
+      <p class="stand"><b>${werk.totaal}</b><span>van ${werk.max} stenen vrijgespeeld</span></p>
+      <p class="coach" aria-live="polite">${esc(zin())}</p>
     </div>
+    ${h ? `<button class="herhaal" id="herhaal">${icoon.herhaal}<span><b>Zet ${h} ${h === 1 ? 'steen' : 'stenen'} vast</b><span class="klein">${h} ${h === 1 ? 'inzicht is' : 'inzichten zijn'} aan de beurt</span></span></button>` : ''}
     <div class="dagdoel">
       <div class="kop-rij"><span class="klein"><b>Dagdoel</b></span><span class="klein">${Math.min(vandaagXP(), S.dagdoel)} / ${S.dagdoel} XP</span></div>
-      ${balk(vandaagXP() / S.dagdoel, vandaagXP() >= S.dagdoel ? 'groen' : '')}
+      ${balk(vandaagXP() / S.dagdoel, '')}
     </div>
-    ${h ? `<button class="herhaal" id="herhaal">${icoon.herhaal}<span><b>Herhalen</b><span class="klein">${h} ${h === 1 ? 'inzicht is' : 'inzichten zijn'} aan de beurt</span></span></button>` : ''}
     <ul class="bedden" aria-label="Onderwerpen">
-      ${onderwerpen().map((o) => {
+      ${os.map((o, oi) => {
         const ids = idsVan(o), n = niveau(ids, S.staten), af = o.eenheden.filter((_, i) => eenheidKlaar(o, i)).length;
-        return `<li><button class="bed" data-o="${o.slug}">
-          <span class="vak">${plant(n, { gezicht: true, staat: 'stil', label: NIVEAUNAMEN[n] })}</span>
-          <span><h3>${esc(o.naam)}</h3><p class="niveau">${NIVEAUNAMEN[n]}${sterren(n)}<span class="sr"> niveau ${n} van 5</span> · ${af}/${o.eenheden.length} eenheden</p>${balk(n >= 5 ? 1 : naarVolgend(ids, S.staten), n >= 5 ? 'goud' : 'groen')}</span>
+        return `<li><button class="bed" data-o="${o.slug}" style="--tint:${tint(oi)}">
+          <span class="vak" aria-hidden="true">${n}</span>
+          <span><h3>${esc(o.naam)}</h3><p class="niveau">${NIVEAUNAMEN[n]}<span class="sr"> niveau ${n} van 5</span> · ${stenen(ids)} van ${ids.length * MAX_STENEN} stenen · ${af}/${o.eenheden.length} eenheden</p>${balk(n >= 5 ? 1 : naarVolgend(ids, S.staten), '')}</span>
           <span class="pijl">${icoon.terug}</span></button></li>`;
       }).join('')}
     </ul>
     ${OPEN ? `${S.data?.gemaaktDoorAI ? `<p class="ai-regel klein">${icoon.ster}<span>Dit leerpad is door AI geschreven zonder bron. Klopt iets niet, controleer het dan ergens anders.</span></p>` : ''}
       <p class="demo-regel klein">${kaartjes().length} inzichten · <button class="tekstknop" id="paden2">Ander leerpad of zelf importeren</button></p>`
       : `<p class="klein">${kaartjes().length} inzichten · bijgewerkt ${esc((S.data?.gemaakt ?? '').slice(0, 10))}</p>`}`, { tabs: true });
+  if (werk.nieuw) geluid.tik();
+  // Pas na de val onthouden, zodat een nieuwe weergave (na het ophalen) de val niet afbreekt.
+  clearTimeout(bewaarStand);
+  bewaarStand = setTimeout(() => { S.stenen = stand(alle, S.staten); bewaar(); }, 2500);
   $$('#paden, #paden2').forEach((b) => (b.onclick = () => leerpaden()));
   $$('.bed').forEach((b) => (b.onclick = () => onderwerp(b.dataset.o)));
-  $$('.iso-bed').forEach((b) => {
-    b.onclick = () => onderwerp(b.dataset.o);
-    b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onderwerp(b.dataset.o); } };
-  });
-  $('#maskot').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#maskot').onclick(); } };
   $('#herhaal')?.addEventListener('click', () => start({ soort: 'herhaling' }));
-  $('#maskot').onclick = () => {
-    const svg = $('#maskot svg'); svg.dataset.staat = ''; void svg.getBoundingClientRect(); svg.dataset.staat = 'spring';
-    geluid.tik();
-    const opties = [zin(), `Je bent een ${GROEINAMEN[fase()].toLowerCase()}. ${fase() < 5 ? `Nog ${GROEI[fase() + 1] - S.xp} XP tot ${GROEINAMEN[fase() + 1].toLowerCase()}.` : 'Verder groeien kan niet.'}`, `Langste reeks tot nu toe: ${S.langste} ${S.langste === 1 ? 'dag' : 'dagen'}.`];
-    const b = $('#ballon'); b.textContent = opties[(opties.indexOf(b.textContent) + 1) % opties.length];
-    setTimeout(() => { if (svg.isConnected) svg.dataset.staat = 'idle'; }, 650);
-  };
 }
 
 // ================= onderwerp =================
@@ -219,7 +212,7 @@ function onderwerp(slug, weergave = 'pad') {
     }).join('')}</ul>`;
 
   scherm(`
-    <div class="kop-rij"><button class="ikoon-knop" id="terug" aria-label="Terug naar de tuin">${icoon.terug}</button><span class="klein">${NIVEAUNAMEN[n]}${sterren(n)}</span></div>
+    <div class="kop-rij"><button class="ikoon-knop" id="terug" aria-label="Terug naar je bouwwerk">${icoon.terug}</button><span class="klein">${NIVEAUNAMEN[n]}${sterren(n)}</span></div>
     <div class="onderwerp-kop"><h1>${esc(o.naam)}</h1>${balk(n >= 5 ? 1 : naarVolgend(ids, S.staten), 'groen')}
       <p class="klein">${n >= 5 ? 'Gemasterd. Herhalen houdt het zo.' : `Op weg naar ${NIVEAUNAMEN[n + 1].toLowerCase()}`}</p></div>
     <div class="wissel" role="group" aria-label="Weergave">
@@ -423,11 +416,13 @@ function toonFeedback(goed, uitleg, id) {
 function feest() {
   const d = vandaag();
   const xp = lesXP(L.resultaten);
+  const lesIds = [...new Set(L.resultaten.map((r) => r.id).filter(Boolean))];
+  const voor = stenen(lesIds);
   S.staten = verwerkLes(S.staten, L.resultaten, d);
+  const erbij = stenen(lesIds) - voor;
   const dag = (S.dagen[d] ??= { xp: 0, lessen: 0, klaar: false });
   const doelVoor = dag.xp >= S.dagdoel;
   dag.xp += xp.totaal; dag.lessen++; dag.klaar = true;
-  const faseVoor = fase();
   S.xp += xp.totaal;
   if (L.bron.soort === 'eenheid') { const key = `${L.bron.slug}:${L.bron.i}`; S.eenheden[key] = Math.min(LESSEN_PER_EENHEID, (S.eenheden[key] ?? 0) + 1); }
   const reeks = streak(S.dagen, d); S.langste = Math.max(S.langste, reeks);
@@ -435,12 +430,12 @@ function feest() {
   const eerste = L.resultaten.filter((r) => r.poging === 1 && r.type !== 'open');
   const score = eerste.length ? Math.round((eerste.filter((r) => r.goed).length / eerste.length) * 100) : 100;
   const sec = Math.round((Date.now() - L.start) / 1000);
-  const groeide = fase() > faseVoor, doelNu = !doelVoor && dag.xp >= S.dagdoel, streakOp = reeks > L.streakVoor;
+  const doelNu = !doelVoor && dag.xp >= S.dagdoel, streakOp = reeks > L.streakVoor;
   const bron = L.bron; L = null;
   scherm(`
     ${plant(fase(), { staat: 'blij' })}
     <h1>${xp.perfect ? 'Foutloos' : 'Les klaar'}</h1>
-    ${groeide ? `<p><b>Je wortel groeide.</b> Je bent nu een ${GROEINAMEN[fase()].toLowerCase()}.</p>` : ''}
+    ${erbij > 0 ? `<p><b>+${erbij} ${erbij === 1 ? 'steen' : 'stenen'} vrijgespeeld.</b> Ze vallen zo op je bouwwerk.</p>` : ''}
     <div class="uitslag">
       <div><small>XP</small><b>+${xp.totaal}</b></div>
       <div><small>SCORE</small><b>${score}%</b></div>
@@ -515,6 +510,12 @@ function download(naam, inhoud) {
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+// Een klein bouwwerk als voorbeeld op het welkomscherm.
+const voorbeeldBouw = () => {
+  const ids = Array.from({ length: 9 }, (_, i) => `v${i}`), iv = [30, 14, 30, 7, 3, 14, 0, 7, 3];
+  return bouwwerk({ groepen: [{ slug: 'v', naam: 'Voorbeeld', ids }], staten: Object.fromEntries(ids.map((id, i) => [id, { interval: iv[i], due: '9999-12-31' }])) }).svg.replace('class="bouwwerk"', 'class="bouwwerk welkom-bouw"');
+};
+
 function leerpaden(melding = '') {
   const eerste = !bieb.actief;
   const mijn = bieb.paden;
@@ -524,11 +525,11 @@ function leerpaden(melding = '') {
       ${p.soort === 'import' ? `<button class="tekstknop" data-weg="${esc(p.id)}" aria-label="${esc(p.titel)} verwijderen">Verwijderen</button>` : ''}</li>`;
   const voorbeeld = (v) => `<li><button class="pad-kies voorbeeld" data-voorbeeld="${esc(v.id)}"><b>${esc(v.titel)}</b><span class="klein">${esc(v.wat)}</span></button></li>`;
   scherm(`
-    ${eerste ? `<div class="midden welkom">${plant(4, { staat: 'blij', label: 'Wortel' })}
+    ${eerste ? `<div class="midden welkom">${voorbeeldBouw()}
       <h1>Kennis die blijft hangen</h1>
-      <p>Elk onderwerp is een bed in je moestuin. Hoe langer je iets onthoudt, hoe verder de plant groeit.</p>
+      <p>Elk inzicht is een stapel stenen. Hoe langer je iets onthoudt, hoe hoger je bouwwerk wordt.</p>
       <p class="klein">Kies een voorbeeld, of importeer een leerpad dat je zelf met AI gemaakt hebt. Een les duurt een paar minuten.</p></div>`
-      : `<div class="kop-rij"><button class="ikoon-knop" id="terug" aria-label="Terug naar de tuin">${icoon.terug}</button></div><h1>Leerpaden</h1>`}
+      : `<div class="kop-rij"><button class="ikoon-knop" id="terug" aria-label="Terug naar je bouwwerk">${icoon.terug}</button></div><h1>Leerpaden</h1>`}
     ${melding ? `<p class="fout-tekst" role="alert">${esc(melding)}</p>` : ''}
     ${mijn.length ? `<h2 class="gids-kop">Jouw leerpaden</h2><ul class="pad-lijst">${mijn.map(rij).join('')}</ul>` : ''}
     ${nieuweVoorbeelden.length ? `<h2 class="gids-kop">Voorbeelden</h2><ul class="pad-lijst">${nieuweVoorbeelden.map(voorbeeld).join('')}</ul>` : ''}
@@ -598,7 +599,7 @@ function controleer() {
   uit.innerHTML = `<div class="tekst-vlak goed-vlak">
     <h2>${esc(data.titel)}</h2>
     <p>${data.onderwerpen.length} ${data.onderwerpen.length === 1 ? 'onderwerp' : 'onderwerpen'} · ${data.kaarten.length} inzichten</p>
-    ${data.gemaaktDoorAI ? '<p class="klein">Door AI geschreven zonder bron. De app laat dat zien in je tuin.</p>' : ''}
+    ${data.gemaaktDoorAI ? '<p class="klein">Door AI geschreven zonder bron. De app laat dat zien op je startscherm.</p>' : ''}
     ${bestaat ? '<p class="klein">Je hebt al een leerpad met deze naam. Dit vervangt de inhoud; wat je al kende, blijft staan.</p>' : ''}
     ${waarschuwingen.length ? `<details class="uitklap"><summary>${waarschuwingen.length} opmerking${waarschuwingen.length === 1 ? '' : 'en'}</summary><ul>${waarschuwingen.map((w) => `<li class="klein">${esc(w)}</li>`).join('')}</ul></details>` : ''}
     <button class="knop hoofd" id="begin">${bestaat ? 'Vervang en ga verder' : 'Begin met dit leerpad'}</button></div>`;

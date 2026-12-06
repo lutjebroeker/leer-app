@@ -61,6 +61,7 @@ export const vlam = (aan = true) => `<svg class="vlam ${aan ? 'aan' : ''}" viewB
   <path d="M12 13c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1.5-2.5.2 1 .8 1.5 1.5 1.5 0-1.5-.5-2.5 0-4z" fill="var(--vlam-hart)"/></svg>`;
 
 export const icoon = {
+  bouw: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18v8H3zM6 11V8h4v3M14 11V8h4v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   tuin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20c0-4 2-7 5-8M17 20c0-3-1.5-5-4-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12c-1-4 1-7 5-8 0 4-2 7-5 8zM12 12C10 9 7 8 4 9c1 3 4 4 8 3z" fill="currentColor"/></svg>',
   profiel: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   sluit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',

@@ -1,19 +1,21 @@
-@font-face { font-family: "Young Serif"; src: url("fonts/young-serif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
 :root {
-  --papier: #f4efe6; --kaart: #fffdf8; --inkt: #1c1a17; --zacht: #645d53; --lijn: #ddd4c4;
-  --wortel: #e8590c; --wortel-zacht: #fbe3d3; --blad: #2f6b3a; --blad-licht: #4f9a5a; --aarde: #8a5a3b; --zaad: #d9b98c;
+  --merk: #ff4a1c; --papier: #ffffff; --kaart: #ffffff; --inkt: #141416; --zacht: #5d5d63; --lijn: #e6e6e3;
+  --wortel: var(--merk); --wortel-zacht: color-mix(in srgb, var(--merk) 12%, #fff);
+  --plaat: #ecebe6; --plaat-links: #d9d7cf; --plaat-rechts: #c9c6bc; --plaat-nop: #dcdad2; --blad: #2f6b3a; --blad-licht: #4f9a5a; --aarde: #8a5a3b; --zaad: #d9b98c;
   --goud: #c9940a; --goud-licht: #f5d36b; --fout: #b3261e; --goed-vlak: #dcecd3; --fout-vlak: #f8ddd8;
   --vlam-hart: #f6b54a; --plant-lijn: #1c1a17; --rand: 2px solid var(--inkt);
   --gras: #a9cf8a; --gras-donker: #98c27a; --aarde-donker: #6f4630; --hout: #c98f5a; --hout-donker: #9c6a3e; --steen: #cfc6b6;
   --water: #7cc0e0; --glas: #cfe8ef; --glas-licht: #e9f6f8; --schuur: #c4574a; --schuur-donker: #9c3f35; --dak: #5b4a3f; --dak-donker: #45382f; --bloem: #d86fa8;
-  --kop: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --kop: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --uit: cubic-bezier(.16, 1, .3, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --papier: #16140f; --kaart: #211e18; --inkt: #f1eadd; --zacht: #b0a796; --lijn: #3b352c;
-    --wortel: #ff7a33; --wortel-zacht: #3a2417; --blad: #6fbf7e; --blad-licht: #93d79d; --aarde: #6e4a33; --zaad: #b89a70;
+    --merk: #ff6a3d; --papier: #111113; --kaart: #1c1c1f; --inkt: #f2f2ef; --zacht: #a6a6ad; --lijn: #2e2e33;
+    --wortel: var(--merk); --wortel-zacht: color-mix(in srgb, var(--merk) 18%, #111113);
+    --plaat: #2a2a2e; --plaat-links: #222226; --plaat-rechts: #1b1b1e; --plaat-nop: #333338; --blad: #6fbf7e; --blad-licht: #93d79d; --aarde: #6e4a33; --zaad: #b89a70;
     --goed-vlak: #1f3322; --fout-vlak: #3a1e1b; --fout: #ff8a80;
     --gras: #4d6b3c; --gras-donker: #435f34; --aarde-donker: #4f3424; --hout: #9a6b44; --hout-donker: #74502f; --steen: #8a8273;
     --water: #3f8fb5; --glas: #6f8f98; --glas-licht: #86a6ae; --schuur: #9c4a40; --schuur-donker: #7a362e; --dak: #3e332b; --dak-donker: #2e2620; --bloem: #c25c94;
@@ -22,7 +24,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--papier); color: var(--inkt); }
 body { font: 17px/1.5 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
-h1, h2, h3 { font-family: var(--kop); font-weight: 400; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--kop); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
 h1 { font-size: 1.9rem; letter-spacing: -.01em; } h2 { font-size: 1.35rem; } h3 { font-size: 1.1rem; }
 p { margin: 0; text-wrap: pretty; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
@@ -69,17 +71,21 @@ svg { display: block; }
 @keyframes knipper { 0%, 94%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
 @keyframes glinster { 0%,100% { opacity: .3; transform: scale(.9) } 50% { opacity: 1; transform: scale(1.05) } }
 
-/* ---------- tuin (thuis) ---------- */
-.tuinveld { display: grid; gap: .6rem; }
-.isotuin { width: 100%; height: auto; overflow: visible; }
-.iso-bed, #maskot { cursor: pointer; outline: none; }
-.iso-bed:focus-visible, #maskot:focus-visible { filter: drop-shadow(0 0 3px var(--wortel)) drop-shadow(0 0 3px var(--wortel)); }
-.iso-bed .druppel { animation: dobber 1.6s ease-in-out infinite; }
-.iso-bouw { animation: in .5s var(--uit) both; }
-.bouwplek.volgende { animation: knipperplek 2.4s ease-in-out infinite; }
-@keyframes knipperplek { 50% { opacity: .15; } }
-.ballon.boven::before { left: calc(var(--pijl, 50%) - 7px); top: -9px; border-left: var(--rand); border-top: var(--rand); border-bottom: 0; }
-.bouwregel { text-align: center; }
+/* ---------- bouwwerk (thuis) ---------- */
+.bouwveld { display: grid; gap: .9rem; }
+.bouwwerk { width: 100%; height: auto; max-height: 46vh; overflow: visible; }
+.bouwwerk .nieuw { animation: steenval .42s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(min(var(--i), 40) * 45ms + .15s); }
+@keyframes steenval { from { transform: translateY(-36px); opacity: 0; } }
+.bouwwerk .los { animation: wiebel 2.4s ease-in-out infinite; }
+@keyframes wiebel { 50% { transform: translateY(-8px); } }
+.stand { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.stand b { font: 800 clamp(3rem, 15vw, 4.2rem)/.9 var(--kop); letter-spacing: -.05em; }
+.stand span { color: var(--zacht); font-weight: 600; }
+.coach { color: var(--zacht); margin-top: -.4rem; }
+.mini { display: flex; gap: 3px; }
+.mini i { width: .55rem; height: .55rem; border-radius: 2px; background: var(--lijn); }
+.mini i.aan { background: var(--tint); }
+@media (prefers-reduced-motion: reduce) { .bouwwerk .nieuw, .bouwwerk .los { animation: none; } }
 .kop-rij { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
 .teller { display: inline-flex; align-items: center; gap: .3rem; font-weight: 800; font-size: 1.05rem; color: var(--zacht); }
 .teller.aan { color: var(--wortel); }
@@ -93,15 +99,15 @@ svg { display: block; }
 .balk { height: .85rem; border-radius: 99px; background: var(--lijn); overflow: hidden; }
 .balk > i { display: block; height: 100%; border-radius: inherit; background: var(--wortel); transition: width .6s var(--uit); }
 .balk.groen > i { background: var(--blad); } .balk.goud > i { background: var(--goud); }
-.herhaal { display: flex; align-items: center; gap: .9rem; padding: .9rem 1rem; border: var(--rand); border-radius: 1rem; background: var(--wortel-zacht); text-align: left; width: 100%; box-shadow: 0 4px 0 var(--inkt); }
-.herhaal:active { transform: translateY(4px); box-shadow: none; }
-.herhaal svg { width: 2rem; height: 2rem; flex: none; color: var(--wortel); }
+.herhaal { display: flex; align-items: center; gap: .9rem; padding: .95rem 1.1rem; border-radius: 1rem; background: var(--inkt); color: var(--papier); text-align: left; width: 100%; }
+.herhaal .klein { color: inherit; opacity: .75; }
+.herhaal:active { transform: scale(.98); }
+.herhaal svg { width: 1.8rem; height: 1.8rem; flex: none; color: var(--merk); }
 .herhaal b { display: block; }
 .bedden { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
-.bed { display: grid; grid-template-columns: 4.25rem 1fr auto; gap: .9rem; align-items: center; width: 100%; padding: .65rem .25rem; text-align: left; border-bottom: 1px solid var(--lijn); }
+.bed { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .9rem; align-items: center; width: 100%; padding: .65rem .25rem; text-align: left; border-bottom: 1px solid var(--lijn); }
 .bed:last-child { border-bottom: 0; }
-.bed .vak { width: 4.25rem; height: 4.25rem; border-radius: .9rem; background: linear-gradient(to top, var(--aarde) 0 26%, transparent 26%); border: var(--rand); overflow: hidden; display: grid; place-items: end center; }
-.bed .vak .plant { width: 3.9rem; margin-bottom: -.3rem; }
+.bed .vak { width: 2.6rem; height: 2.6rem; border-radius: .6rem; background: var(--tint); box-shadow: inset 0 -5px 0 rgb(0 0 0 / .18); display: grid; place-items: center; color: #fff; font: 800 1rem/1 var(--kop); }
 .bed h3 { font-size: 1.05rem; }
 .bed .niveau { font-size: .82rem; color: var(--zacht); margin: .1rem 0 .35rem; }
 .bed .balk { height: .5rem; }
@@ -265,3 +271,4 @@ textarea { font: .85rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; wid
 .fout-lijst { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; font-size: .92rem; overflow-wrap: anywhere; }
 /* lange woorden zonder spaties (webadressen, code in een geïmporteerd leerpad) mogen het scherm niet breder maken */
 .scherm :is(h1, h2, h3, p, li, summary, .optie, .woord, .gat, .pad-kies, .pad-knop) { overflow-wrap: anywhere; }
+.welkom-bouw { max-width: 15rem; margin: 0 auto; }
