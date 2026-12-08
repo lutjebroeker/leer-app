@@ -1,6 +1,6 @@
 # Leer
 
-Leer is een gratis leer-app in de stijl van Duolingo, maar dan voor je eigen kennis. Je doet korte lessen en krijgt herhaling op het moment dat je iets bijna vergeten bent. Elk onderwerp is een bed in je moestuin, en de plant groeit pas als je iets na dagen en weken nog weet.
+Leer is een gratis leer-app in de stijl van Duolingo, maar dan voor je eigen kennis. Je doet korte lessen en krijgt herhaling op het moment dat je iets bijna vergeten bent. Elk inzicht is een stapel stenen, en er komt pas een steen bij als je iets na dagen en weken nog weet.
 
 **Probeer hem:** https://leer.jellespek.nl
 
@@ -38,7 +38,7 @@ Er is geen bouwstap: het zijn statische bestanden.
 Wat waar staat:
 
 - `index.html`, `site.css`: de uitlegpagina.
-- `app/`: de app zelf (gewone JavaScript-modules). `app/leerpad.js` controleert en zet om, `app/srs.js` doet de herhaling en de beheersingsniveaus, `app/les.js` stelt de lessen samen, `app/figuur.js` tekent de planten.
+- `app/`: de app zelf (gewone JavaScript-modules). `app/leerpad.js` controleert en zet om, `app/srs.js` doet de herhaling en de beheersingsniveaus, `app/les.js` stelt de lessen samen, `app/bouwwerk.js` tekent het bouwwerk van stenen.
 - `app/voorbeelden/`: de voorbeeld-leerpaden.
 - `skills/leerpad-maken/`: de skill (SKILL.md, formaat, controlescript).
 - `.claude-plugin/`: de plugin en de marketplace voor Claude Code.

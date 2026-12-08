@@ -77,5 +77,17 @@ export function bouwwerk({ groepen = [], staten = {}, vandaag = '', vorig = null
   };
 }
 
+// Eén stapel van n stenen op een tegel, voor uitleg (niveaus) en kleine plaatjes.
+export function stapel(n, { label = '', kleur = 'var(--merk)' } = {}) {
+  const x = W + 4, y = MAX_STENEN * BH + H + 8, hoog = y + H + 10;
+  let s = poly([[x, y - H - 2], [x + W + 2, y], [x, y + H + 2], [x - W - 2, y]], 'var(--plaat)')
+    + poly([[x - W - 2, y], [x, y + H + 2], [x, y + H + 7], [x - W - 2, y + 5]], 'var(--plaat-links)')
+    + poly([[x, y + H + 2], [x + W + 2, y], [x + W + 2, y + 5], [x, y + H + 7]], 'var(--plaat-rechts)');
+  if (!n) s += `<ellipse cx="${x}" cy="${y}" rx="${W * 0.36}" ry="${H * 0.36}" fill="var(--plaat-nop)"/>`;
+  for (let i = 0; i < n; i++) s += `<g class="steen" style="--i:${i}">${steen(x, y - i * BH, kleur, { nop: i === n - 1 })}</g>`;
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  return `<svg class="stapel" viewBox="0 0 ${2 * W + 8} ${hoog}" role="img" aria-label="${esc(label || `${n} van de ${MAX_STENEN} stenen`)}">${s}</svg>`;
+}
+
 // Stenen per inzicht nu, om bij het volgende bezoek te zien wat er bij kwam.
 export const stand = (ids, staten) => Object.fromEntries(ids.map((id) => [id, stenenVan(staten[id])]));

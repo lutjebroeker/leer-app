@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leer · gratis leer-app voor je eigen kennis</title>
 <meta name="description" content="Gratis leer-app in Duolingo-stijl voor je eigen kennis. Maak met AI een leerpad van je notities, een cursus of een onderwerp, en leer het in een paar minuten per dag. Open source.">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Leer · gratis leer-app voor je eigen kennis">
 <meta property="og:description" content="Maak met AI een leerpad van je notities, een cursus of een onderwerp, en leer het in een paar minuten per dag. Gratis en open source.">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="app/icon.svg">
 <link rel="apple-touch-icon" href="app/icon-180.png">
-<link rel="preload" href="app/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -42,8 +42,8 @@
   </section>
 
   <section class="s-groei" aria-labelledby="groei-kop">
-    <h2 id="groei-kop">Elk onderwerp is een bed in je moestuin</h2>
-    <p class="s-breed">Een plant groeit alleen als je iets na dagen en weken nog weet. Vaak openen of veel lessen doen telt niet mee, onthouden wel.</p>
+    <h2 id="groei-kop">Wat je onthoudt, bouwt zichzelf op</h2>
+    <p class="s-breed">Elk inzicht is een stapel stenen. Er komt alleen een steen bij als je iets na dagen en weken nog weet. Vaak openen of veel lessen doen telt niet mee, onthouden wel.</p>
     <ol class="s-fasen" id="fases"></ol>
   </section>
 
@@ -100,7 +100,7 @@
   </section>
 
   <section class="s-slot" aria-labelledby="slot-kop">
-    <div class="s-slot-plant" id="slot-plant"></div>
+    <div class="s-slot-plant" id="slot-bouw"></div>
     <h2 id="slot-kop">Begin met een voorbeeld</h2>
     <p>Italiaans voor op reis, of slim werken met AI. Een les duurt een paar minuten.</p>
     <div class="s-knoppen s-midden">
@@ -113,12 +113,13 @@
 <footer><p class="klein">Leer is gemaakt door Jelle Spek · <a href="https://jellespek.nl">jellespek.nl</a> · <a href="https://github.com/lutjebroeker/leer-app">GitHub</a> · MIT-licentie</p></footer>
 
 <script type="module">
-  import { plant } from './app/figuur.js';
+  import { stapel, bouwwerk } from './app/bouwwerk.js';
   import { NIVEAUNAMEN as namen } from './app/srs.js';
   const uitleg = ['Nog niets geoefend', 'Alles een keer gezien', 'Na 3 dagen nog geweten', 'Na een week nog geweten', 'Na twee weken nog geweten', 'Na een maand nog geweten'];
   document.getElementById('fases').innerHTML = namen.map((n, i) =>
-    `<li style="--i:${i}">${plant(i, { staat: 'stil', label: n })}<b>${n}</b><span>${uitleg[i]}</span></li>`).join('');
-  document.getElementById('slot-plant').innerHTML = plant(5, { staat: 'idle', label: 'Gouden wortel' });
+    `<li style="--i:${i}">${stapel(i, { label: n })}<b>${n}</b><span>${uitleg[i]}</span></li>`).join('');
+  const ids = Array.from({ length: 9 }, (_, i) => `v${i}`), iv = [30, 14, 30, 7, 3, 14, 0, 7, 3];
+  document.getElementById('slot-bouw').innerHTML = bouwwerk({ groepen: [{ slug: 'v', naam: 'Voorbeeld', ids }], staten: Object.fromEntries(ids.map((id, i) => [id, { interval: iv[i], due: '9999-12-31' }])) }).svg;
   const rij = document.getElementById('fases');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     rij.classList.add('wacht');

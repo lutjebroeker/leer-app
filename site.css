@@ -1,4 +1,4 @@
-/* Uitlegpagina boven de demo. Leent tokens, letter, knoppen en de getekende planten van de app. */
+/* Uitlegpagina boven de demo. Leent tokens, letter, knoppen en de getekende stenen van de app. */
 @import url("app/style.css");
 
 body { line-height: 1.55; }
@@ -15,7 +15,7 @@ h3 { font-size: 1.25rem; margin-bottom: .45rem; }
 .knop { width: auto; text-decoration: none; padding-inline: 1.4rem; }
 .s-klein-knop { min-height: 2.6rem; padding: .35rem 1rem; font-size: .95rem; box-shadow: 0 3px 0 var(--inkt); }
 .knop:hover { background: var(--wortel-zacht); }
-.knop.hoofd:hover { background: #f07a35; }
+.knop.hoofd:hover { background: color-mix(in srgb, var(--merk) 85%, #fff); }
 .knop:active { transform: translateY(4px); box-shadow: 0 0 0 var(--inkt); }
 
 /* ---- held ---- */
@@ -36,12 +36,12 @@ h3 { font-size: 1.25rem; margin-bottom: .45rem; }
 .s-breed { font-size: 1.15rem; max-width: 40rem; margin-top: 1rem; color: var(--zacht); }
 .s-fasen { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem 1rem; }
 .s-fasen li { display: grid; justify-items: center; text-align: center; gap: .2rem; }
-.s-fasen .plant { width: clamp(4.5rem, 11vw, 7rem); margin-bottom: .5rem; }
-.s-fasen b { font-family: var(--kop); font-weight: 400; font-size: 1.1rem; }
+.s-fasen .stapel { width: clamp(3.2rem, 8vw, 4.6rem); height: auto; margin-bottom: .5rem; }
+.s-fasen b { font-family: var(--kop); font-weight: 800; font-size: 1.05rem; }
 .s-fasen span { font-size: .9rem; color: var(--zacht); max-width: 11rem; }
 @media (min-width: 760px) { .s-fasen { grid-template-columns: repeat(6, 1fr); } }
-.s-fasen.wacht .plant { opacity: 0; transform: translateY(18%) scale(.7); }
-.s-fasen.groeit .plant { opacity: 1; transform: none;
+.s-fasen.wacht .stapel { opacity: 0; transform: translateY(-18%); }
+.s-fasen.groeit .stapel { opacity: 1; transform: none;
   transition: opacity .5s var(--uit), transform .9s var(--uit); transition-delay: calc(var(--i) * 110ms); }
 
 /* ---- werkwijze ---- */
@@ -64,12 +64,13 @@ h3 { font-size: 1.25rem; margin-bottom: .45rem; }
 .s-slot { display: grid; justify-items: center; text-align: center; gap: 1rem; }
 .s-slot h2 { margin-inline: auto; }
 .s-slot p { max-width: 36rem; font-size: 1.1rem; color: var(--zacht); }
-.s-slot-plant { width: 7.5rem; }
+.s-slot-plant { width: 11rem; }
+.s-slot-plant svg { width: 100%; height: auto; }
 
 footer { padding-block: 2rem 3rem; border-top: 1px solid var(--lijn); }
 footer a { color: var(--wortel); font-weight: 600; }
 
-@media (prefers-reduced-motion: reduce) { .s-fasen .plant { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .s-fasen .stapel { transition: none !important; } }
 
 /* ---- eigen leerpad maken ---- */
 .s-routes > div { display: grid; align-content: start; gap: .8rem; }

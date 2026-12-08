@@ -1,6 +1,6 @@
-import { verwerkLes, streak, dagString, niveau, naarVolgend, NIVEAUNAMEN, lesXP, groeifase, GROEI, GROEINAMEN, DAGDOEL } from './srs.js';
+import { verwerkLes, streak, dagString, niveau, naarVolgend, NIVEAUNAMEN, lesXP, DAGDOEL } from './srs.js';
 import { bouwLes, bouwHerhaling, LESSEN_PER_EENHEID, schud } from './les.js';
-import { plant, vlam, icoon } from './figuur.js';
+import { vlam, icoon } from './figuur.js';
 import { bouwwerk, stand, stenenVan, tint, MAX_STENEN } from './bouwwerk.js';
 import { geluid, zetGeluid } from './geluid.js';
 import { zaaiDemo } from './demo.js';
@@ -103,7 +103,7 @@ const balk = (fractie, kl = '') => `<div class="balk ${kl}" role="presentation">
 
 // ================= inloggen =================
 function login(melding = '') {
-  scherm(`<div class="midden">${plant(3, { staat: 'idle' })}<h1>Leer</h1>
+  scherm(`<div class="midden">${voorbeeldBouw()}<h1>Leer</h1>
     <p class="klein">Vul je wachtwoord in om je kaartjes op te halen.</p>
     <form id="f" style="width:100%;display:grid;gap:.8rem">
       <input id="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord" aria-label="Wachtwoord" required>
@@ -124,7 +124,6 @@ function zin() {
   if (rest > 0) return `Nog ${rest} XP tot je dagdoel.`;
   return `Dagdoel gehaald. Alles wat je nu nog doet is extra.`;
 }
-const fase = () => groeifase(S.xp);
 
 // Stenen van een groep inzichten samen.
 const stenen = (ids) => ids.reduce((n, id) => n + stenenVan(S.staten[id]), 0);
@@ -417,7 +416,7 @@ function feest() {
   const d = vandaag();
   const xp = lesXP(L.resultaten);
   const lesIds = [...new Set(L.resultaten.map((r) => r.id).filter(Boolean))];
-  const voor = stenen(lesIds);
+  const voor = stenen(lesIds), voorStand = stand(lesIds, S.staten);
   S.staten = verwerkLes(S.staten, L.resultaten, d);
   const erbij = stenen(lesIds) - voor;
   const dag = (S.dagen[d] ??= { xp: 0, lessen: 0, klaar: false });
@@ -433,7 +432,7 @@ function feest() {
   const doelNu = !doelVoor && dag.xp >= S.dagdoel, streakOp = reeks > L.streakVoor;
   const bron = L.bron; L = null;
   scherm(`
-    ${plant(fase(), { staat: 'blij' })}
+    ${lesIds.length ? bouwwerk({ groepen: [{ slug: 'les', naam: 'Deze les', ids: lesIds }], staten: S.staten, vorig: voorStand }).svg.replace('class="bouwwerk"', 'class="bouwwerk les-bouw"') : ''}
     <h1>${xp.perfect ? 'Foutloos' : 'Les klaar'}</h1>
     ${erbij > 0 ? `<p><b>+${erbij} ${erbij === 1 ? 'steen' : 'stenen'} vrijgespeeld.</b> Ze vallen zo op je bouwwerk.</p>` : ''}
     <div class="uitslag">
@@ -452,7 +451,7 @@ function feest() {
 
 function confetti(n) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const kleuren = ['var(--wortel)', 'var(--blad)', 'var(--goud-licht)', 'var(--blad-licht)', 'var(--aarde)'];
+  const kleuren = ['var(--merk)', 'color-mix(in srgb, var(--merk) 55%, #fff)', 'color-mix(in srgb, var(--merk) 70%, #1b1b1f)', 'var(--inkt)', 'var(--plaat-rechts)'];
   const laag = document.createElement('div'); laag.className = 'confetti'; laag.setAttribute('aria-hidden', 'true');
   laag.innerHTML = Array.from({ length: n }, () => `<i style="left:${Math.random() * 100}%;background:${kleuren[Math.floor(Math.random() * kleuren.length)]};--x:${(Math.random() - .5) * 160}px;--r:${Math.random() * 900 - 450}deg;--d:${1.6 + Math.random() * 1.6}s;animation-delay:${Math.random() * .3}s"></i>`).join('');
   document.body.appendChild(laag); setTimeout(() => laag.remove(), 3800);
@@ -461,14 +460,16 @@ function confetti(n) {
 // ================= profiel =================
 function profiel() {
   tab = 'profiel';
-  const f = fase(), reeks = streak(S.dagen, vandaag());
+  const reeks = streak(S.dagen, vandaag());
+  const alle = onderwerpen().flatMap(idsVan), totaal = stenen(alle), max = alle.length * MAX_STENEN;
   const gemasterd = onderwerpen().filter((o) => niveau(idsVan(o), S.staten) >= 5).length;
   const vast = kaartjes().filter((k) => S.staten[k.id]?.interval >= 7).length;
   scherm(`
     <h1>Profiel</h1>
-    <div class="groei">${plant(f, { staat: 'idle', label: GROEINAMEN[f] })}<h2>${GROEINAMEN[f]}</h2>
-      <div class="fases" aria-label="Fase ${f + 1} van 6">${GROEINAMEN.map((_, i) => `<span class="${i <= f ? 'aan' : ''}"></span>`).join('')}</div>
-      <p class="klein">${f < 5 ? `${S.xp} XP · nog ${GROEI[f + 1] - S.xp} tot ${GROEINAMEN[f + 1].toLowerCase()}` : `${S.xp} XP · volgroeid`}</p></div>
+    <div class="groei">
+      <p class="stand"><b>${totaal}</b><span>van ${max} stenen vrijgespeeld</span></p>
+      ${balk(max ? totaal / max : 0, '')}
+      <p class="klein">${S.xp} XP in totaal · een steen komt erbij als je een inzicht na 3, 7, 14 en 30 dagen nog weet</p></div>
     <div class="cijfers">
       <div><b>${reeks}</b><span class="klein">dagen op rij</span></div>
       <div><b>${S.langste}</b><span class="klein">langste reeks</span></div>
