@@ -4,28 +4,22 @@
   "beschrijving": "Opdrachten geven, AI in je werkdag, kritisch en veilig blijven, en blijven leren.",
   "gemaaktDoorAI": false,
   "docent": {
-    "naam": "Marit",
-    "rol": "voorbeelddocent",
-    "uiterlijk": {
-      "huid": "#e3ab85",
-      "haar": "#5a2f1d",
-      "jas": "#22577a",
-      "kapsel": "lang"
-    },
+    "naam": "Blokkie",
+    "rol": "je coach",
     "zinnen": {
       "goed": [
-        "Precies.",
-        "Ja, die zit goed.",
-        "Klopt. Zo doe ik het zelf ook."
+        "Yes! Die staat als een huis.",
+        "Raak! Stapelen maar.",
+        "Klopt helemaal. Steentje erbij."
       ],
       "fout": [
-        "Bijna iedereen trapt hier een keer in.",
+        "Oei, wiebelige steen. Die zetten we recht.",
         "Nog niet. Neem er even de tijd voor.",
-        "Deze gaat vaker mis."
+        "Bijna! Hier struikelt iedereen een keer."
       ],
       "klaar": [
-        "Mooi. Probeer er vandaag één van uit op je eigen werk.",
-        "Goed gewerkt. Morgen pakken we de draad weer op."
+        "Lekker gestapeld! Probeer er vandaag één van uit op je eigen werk.",
+        "Goed gewerkt. Morgen bouwen we verder."
       ]
     }
   },

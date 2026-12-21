@@ -23,7 +23,7 @@ De docent stelt in de app de vragen en reageert op antwoorden. Bedoeld voor de m
 |---|---|---|
 | `naam` | ja | max. 40 tekens |
 | `rol` | nee | max. 40 tekens, bijvoorbeeld "je docent" |
-| `uiterlijk` | nee | `{ "huid", "haar", "jas": kleuren als "#22577a", "kapsel": "lang", "kort" of "kaal", "bril": true/false }` voor de getekende figuur |
+| `uiterlijk` | nee | `{ "huid", "haar", "jas": kleuren als "#22577a", "kapsel": "lang", "kort" of "kaal", "bril": true/false }` voor een getekend persoon. Laat `uiterlijk` en `foto` weg, dan is de docent Blokkie: een cartoonsteen in de kleur van `merk` |
 | `foto` | nee | een vierkante foto in plaats van de tekening: `data:image/jpeg;base64,...` (ook png of webp), max. 200.000 tekens, dus ongeveer 300 bij 300 pixels |
 | `zinnen` | nee | `{ "welkom": [...], "goed": [...], "fout": [...], "klaar": [...] }`: 1 tot 20 zinnen per lijst, max. 120 tekens per zin. Zonder eigen zinnen gebruikt de app standaardzinnen. |
 

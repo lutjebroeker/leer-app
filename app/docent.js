@@ -1,6 +1,8 @@
-// De docent: de maker van het leerpad als coach in de les. Het borstbeeld is een getekende figuur met drie
-// stemmingen, of een foto uit het leerpad. Zonder DOM: geeft strings terug, zodat het getest kan worden.
+// De docent: de maker van het leerpad als coach in de les. Standaard is dat het
+// karakter uit karakter.js; met een uiterlijk een getekend persoon, met een foto die foto. Zonder DOM: geeft strings terug, zodat het getest kan worden.
 // Wat in een docent-object mag staan, controleert controleerDocent in leerpad.js.
+import { karakter } from './karakter.js';
+
 export const STANDAARD = { huid: '#e3ab85', haar: '#5a2f1d', jas: '#22577a', kapsel: 'lang', bril: false };
 
 // Wat de docent zegt als het leerpad geen eigen zinnen heeft.
@@ -23,6 +25,7 @@ const licht = (k, p) => `color-mix(in srgb, ${k} ${p}%, #fff)`;
 // 'fout') en style.css beweegt ernaartoe; leven.js laat de docent knipperen, rondkijken en praten.
 export function borstbeeld(docent, stemming = 'rust') {
   if (docent?.foto) return `<span class="docent-kop foto ${stemming}"><img src="${esc(docent.foto)}" alt=""></span>`;
+  if (!docent?.uiterlijk) return karakter(stemming);
   const { huid, haar, jas, kapsel, bril } = { ...STANDAARD, ...docent?.uiterlijk };
   const schaduw = donker(huid, 85), lijn = donker(haar, 70), mouw = donker(jas, 90);
   const achter = kapsel === 'lang' ? `<path d="M42 66 Q38 22 80 20 Q124 20 120 68 Q119 98 126 118 Q108 130 96 118 H60 Q48 130 34 118 Q42 98 42 66Z" fill="${haar}"/>` : '';

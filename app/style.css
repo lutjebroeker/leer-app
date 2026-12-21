@@ -297,6 +297,29 @@ textarea { font: .85rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; wid
 .docent-kop.goed .onderarm { animation: duim .4s var(--uit) .55s 2; } @keyframes duim { 45% { transform: translateY(-8px) rotate(-4deg); } }
 .docent-kop .duim, .docent-kop.goed .vlak-hand { display: none; } .docent-kop.goed .duim { display: inline; }
 .docent-kop.fout .links { animation: armin .55s var(--uit) .1s both; }
+/* karakter: Blokkie, een levende steen in de merkkleur */
+.docent-kop.karakter svg { overflow: visible; border-radius: 0; animation: none; }
+.karakter .spring { transform-origin: 84px 158px; } .karakter .lijf { transform-origin: 84px 141px; animation: blok-adem 1.9s ease-in-out infinite; }
+@keyframes blok-adem { 50% { transform: scale(1.025, .965); } }
+.karakter.praat .lijf { animation: blok-praat .46s ease-in-out infinite; } @keyframes blok-praat { 25% { transform: scale(1.02, .97) rotate(-1.4deg); } 75% { transform: scale(.985, 1.025) rotate(1.4deg); } }
+.karakter .gezicht { transform: translate(calc(var(--kx) * 1.3), calc(var(--ky) * 1.1)); transition: transform .3s var(--uit); }
+.karakter .pupil { transform: translate(calc(var(--kx) * 2), calc(var(--ky) * 2)); }
+.karakter .oog.toe, .karakter.dicht:not(.goed) .oog.open { display: none; } .karakter.dicht:not(.goed) .oog.toe { display: inline; } .docent-kop.karakter.dicht .oog.open { transform: none; }
+.karakter .nop { transform-origin: 82px 40px; animation: nop 1.9s ease-in-out .12s infinite; } @keyframes nop { 50% { transform: translateY(2.5px); } }
+.karakter .arm-l { transform-origin: 38px 98px; animation: slinger 1.9s ease-in-out infinite; } .karakter .arm-r { transform-origin: 130px 98px; animation: slinger 1.9s ease-in-out infinite reverse; } @keyframes slinger { 50% { transform: rotate(7deg); } }
+.karakter .arm-zwaai { transform-origin: 130px 96px; animation: blok-zwaai .3s ease-in-out .35s 9 alternate both; } @keyframes blok-zwaai { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+.karakter.zwaai .spring { animation: blok-hup .5s var(--uit) .1s; } @keyframes blok-hup { 20% { transform: scale(1.1, .86); } 55% { transform: translateY(-12px) scale(.95, 1.06); } 85% { transform: scale(1.06, .93); } }
+.karakter.goed .spring { animation: blok-juich .62s cubic-bezier(.3, .1, .4, 1) .1s 3; } @keyframes blok-juich { 0%, 100% { transform: none; } 16% { transform: scale(1.14, .8); } 50% { transform: translateY(-20px) scale(.93, 1.09); } 82% { transform: scale(1.1, .87); } }
+.karakter.goed .nop { animation: nop-op .62s ease-out .16s 3; } @keyframes nop-op { 55% { transform: translateY(-15px) rotate(9deg); } 85% { transform: translateY(2px); } }
+.karakter.goed .grond { transform-origin: 84px 161px; animation: grond .62s ease-in-out .1s 3; } @keyframes grond { 50% { transform: scale(.68); } }
+.karakter .arm-juich { animation: juich .31s ease-in-out .1s 6 alternate; } .karakter .arm-juich.l { transform-origin: 38px 94px; } .karakter .arm-juich.r { transform-origin: 130px 94px; } @keyframes juich { to { transform: rotate(9deg); } }
+.karakter .ster { transform-box: fill-box; transform-origin: center; animation: ster .6s cubic-bezier(.3, 1.6, .5, 1) .3s both; } .karakter .s1 { animation-delay: .45s; } .karakter .s2 { animation-delay: .6s; } @keyframes ster { from { transform: scale(0) rotate(-90deg); } }
+.docent-kop.karakter.fout .spring { transform: rotate(-3deg); animation: blok-bal .5s ease-out .1s; } @keyframes blok-bal { 0% { transform: none; } 30% { transform: translateX(-6px) rotate(-6deg); } 60% { transform: translateX(4px) rotate(1deg); } }
+.karakter.fout .nop { transform: translateY(5px) rotate(-7deg); animation: none; }
+.docent-kop.karakter.fout .brauw.l { transform: translateY(2px) rotate(-20deg); } .docent-kop.karakter.fout .brauw.r { transform: translateY(2px) rotate(20deg); }
+.karakter .arm-denk { transform-origin: 36px 104px; animation: tik-kin .5s ease-in-out .7s 4 alternate; } @keyframes tik-kin { to { transform: translateY(-3px); } }
+.karakter .zweet { animation: zweet 1.5s ease-in .4s 2 both; } @keyframes zweet { 0% { transform: translateY(-6px); opacity: 0; } 25% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(20px); opacity: 0; } }
+.docent.los .docent-kop.karakter { margin: -.55rem 0; }
 /* foto: geen mimiek, wel beweging */
 .docent-kop.foto { width: 5.6rem; height: 5.6rem; border-radius: 50%; overflow: hidden; justify-self: center; animation: adem 3.4s ease-in-out infinite; } .docent-kop.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .docent-kop.foto.praat { animation: praatknik .62s ease-in-out infinite; } .docent-kop.foto.goed { box-shadow: 0 0 0 3px var(--blad); } .docent-kop.foto.fout { box-shadow: 0 0 0 3px var(--fout); }
