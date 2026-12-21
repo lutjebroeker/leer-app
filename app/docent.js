@@ -5,6 +5,7 @@ export const STANDAARD = { huid: '#e3ab85', haar: '#5a2f1d', jas: '#22577a', kap
 
 // Wat de docent zegt als het leerpad geen eigen zinnen heeft.
 export const ZINNEN = {
+  welkom: ['Welkom. Een paar minuten per dag is genoeg.'],
   goed: ['Precies.', 'Klopt, die zit goed.', 'Ja, dat is hem.', 'Sterk gedaan.'],
   fout: ['Nog niet. Kijk even mee.', 'Deze gaat vaker mis. Lees hem rustig na.', 'Bijna iedereen struikelt hier een keer.'],
   klaar: ['Mooi, weer een les verder.', 'Goed gewerkt. Morgen pakken we de draad weer op.'],

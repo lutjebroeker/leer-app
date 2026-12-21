@@ -1,7 +1,7 @@
 @font-face { font-family: "Archivo"; src: url("fonts/archivo-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
 :root {
-  --merk: #ff4a1c; --papier: #ffffff; --kaart: #ffffff; --inkt: #141416; --zacht: #5d5d63; --lijn: #e6e6e3;
+  --merk: #ff4a1c; --op-merk: #1c1a17; --papier: #ffffff; --kaart: #ffffff; --inkt: #141416; --zacht: #5d5d63; --lijn: #e6e6e3;
   --wortel: var(--merk); --wortel-zacht: color-mix(in srgb, var(--merk) 12%, #fff);
   --plaat: #ecebe6; --plaat-links: #d9d7cf; --plaat-rechts: #c9c6bc; --plaat-nop: #dcdad2; --blad: #2f6b3a; --blad-licht: #4f9a5a; --aarde: #8a5a3b; --zaad: #d9b98c;
   --goud: #c9940a; --goud-licht: #f5d36b; --fout: #b3261e; --goed-vlak: #dcecd3; --fout-vlak: #f8ddd8;
@@ -42,7 +42,7 @@ svg { display: block; }
 /* ---------- knoppen ---------- */
 .knop { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 3.3rem; padding: .7rem 1rem; border: var(--rand); border-radius: .9rem; background: var(--kaart); font-weight: 700; letter-spacing: .01em; box-shadow: 0 4px 0 var(--inkt); transition: transform .08s, box-shadow .08s, background .15s; }
 .knop:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--inkt); }
-.knop.hoofd { background: var(--wortel); color: #1c1a17; }
+.knop.hoofd { background: var(--wortel); color: var(--op-merk); }
 .knop.groen { background: var(--blad); color: #fff; }
 .knop.rood { background: var(--fout); color: #fff; }
 @media (prefers-color-scheme: dark) { .knop.groen, .knop.rood { color: #14110d; } }
@@ -127,7 +127,7 @@ svg { display: block; }
 .steen { width: 4.6rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center; border: var(--rand); background: var(--kaart); box-shadow: 0 6px 0 var(--inkt); color: var(--zacht); transition: transform .1s; }
 .steen svg { width: 1.8rem; height: 1.8rem; }
 .steen.af { background: var(--goud-licht); color: #5a3f00; }
-.steen.nu { background: var(--wortel); color: #1c1a17; transform: scale(1.08); }
+.steen.nu { background: var(--wortel); color: var(--op-merk); transform: scale(1.08); }
 .steen.nu:active { transform: translateY(6px) scale(1.08); box-shadow: none; }
 .steen.dicht { background: var(--lijn); border-color: var(--lijn); box-shadow: 0 6px 0 var(--zacht); }
 .steen-rij .klein { font-weight: 600; }
@@ -200,7 +200,7 @@ svg { display: block; }
 .uitslag { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; width: 100%; }
 .uitslag div { border: var(--rand); border-radius: .9rem; overflow: hidden; background: var(--kaart); }
 .uitslag small { display: block; padding: .3rem; font-weight: 800; font-size: .72rem; letter-spacing: .04em; color: #fff; background: var(--wortel); }
-.uitslag small { background: var(--inkt); color: var(--papier); } .uitslag div:first-child small { background: var(--merk); color: #fff; }
+.uitslag small { background: var(--inkt); color: var(--papier); } .uitslag div:first-child small { background: var(--merk); color: var(--op-merk); }
 .uitslag b { display: block; padding: .55rem 0 .65rem; font-size: 1.35rem; font-family: var(--kop); font-weight: 800; }
 .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
 .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: val var(--d) cubic-bezier(.3,.6,.5,1) forwards; }
@@ -283,3 +283,8 @@ textarea { font: .85rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; wid
 .feedback .zegt h2 { font-size: 1.05rem; gap: .35rem; } .feedback .zegt h2 svg { width: 1.3rem; height: 1.3rem; }
 .feedback.goed .zegt h2 svg path, .feedback.fout .zegt h2 svg path { stroke: var(--kaart); }
 .docent.los { grid-template-columns: 3.4rem minmax(0, 1fr); gap: .75rem; } .docent.los .docent-kop { width: 3.4rem; height: 3.4rem; } .docent.los .coach { margin: 0; font-size: .98rem; line-height: 1.4; }
+
+/* ---------- merk en cursuslink ---------- */
+.merk-regel { display: flex; align-items: center; gap: .55rem; margin-bottom: -.5rem; color: var(--wortel); font-size: 1.05rem; }
+.merk-regel img { width: 2rem; height: 2rem; object-fit: contain; border-radius: .4rem; }
+.welkom .docent-kop { width: 9rem; height: 9rem; box-shadow: none; }

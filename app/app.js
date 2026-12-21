@@ -3,6 +3,7 @@ import { bouwLes, bouwHerhaling, LESSEN_PER_EENHEID, schud } from './les.js';
 import { vlam, icoon } from './figuur.js';
 import { bouwwerk, stand, stenenVan, tint, MAX_STENEN } from './bouwwerk.js';
 import { borstbeeld, zeg } from './docent.js';
+import { merkStijl } from './merk.js';
 import { geluid, zetGeluid } from './geluid.js';
 import { zaaiDemo } from './demo.js';
 import { controleerLeerpad, leesTekst, naarKaartjes, naarLeerpad, slugVan } from './leerpad.js';
@@ -18,20 +19,24 @@ const $$ = (sel) => [...$app.querySelectorAll(sel)];
 // heeft een eigen sleutel leer.open.<id> met inhoud én voortgang; leer.open is de lijst. Raakt leer.v2 nooit aan.
 // Zonder modus is dit Jelles eigen app: inhoud via /api/cards met wachtwoord, opslag in leer.v2.
 const OPEN = document.documentElement.dataset.modus === 'open';
+// Cursusmodus (cursus/index.html): de link van een cursusmaker, met een geheime code. Eén leerpad via
+// /api/cursus, geen wachtwoord en geen lijst leerpaden. Voortgang in leer.cursus.<code>.
+const CURSUS = document.documentElement.dataset.modus === 'cursus' ? new URLSearchParams(location.search).get('c') ?? '' : null;
+const VAULT = !OPEN && CURSUS === null; // Jelles eigen app
 const SITE = '../'; // de uitlegpagina boven de open app
 const leesJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const BIEB = 'leer.open';
 const bieb = OPEN ? { actief: null, paden: [], ...leesJSON(BIEB) } : null;
 const bewaarBieb = () => localStorage.setItem(BIEB, JSON.stringify(bieb));
 const padSleutel = (id) => `leer.open.${id}`;
-const SLEUTEL = OPEN ? (bieb.actief ? padSleutel(bieb.actief) : null) : 'leer.v2';
+const SLEUTEL = CURSUS !== null ? (CURSUS ? `leer.cursus.${CURSUS}` : null) : OPEN ? (bieb.actief ? padSleutel(bieb.actief) : null) : 'leer.v2';
 const VOORBEELDEN = [
   { id: 'italiaans-voor-op-reis', bestand: 'voorbeelden/italiaans-voor-op-reis.json', titel: 'Italiaans voor op reis', wat: 'Groeten, bestellen, de weg vragen en rondkomen. Begin bij nul.' },
   { id: 'slim-werken-met-ai', bestand: 'voorbeelden/slim-werken-met-ai.json', titel: 'Slim werken met AI', wat: 'Met al een paar dagen voortgang, zodat je ziet hoe het bouwwerk groeit.', zaai: true },
 ];
 const basis = () => ({ pw: '', data: null, staten: {}, dagen: {}, eenheden: {}, xp: 0, dagdoel: DAGDOEL, geluid: true, langste: 0 });
 function laad() {
-  if (OPEN) return (SLEUTEL && leesJSON(SLEUTEL)) || basis();
+  if (!VAULT) return (SLEUTEL && leesJSON(SLEUTEL)) || basis();
   const v2 = leesJSON(SLEUTEL);
   if (v2) return v2;
   const v1 = leesJSON('leer.v1'); // eerste versie: wachtwoord, herhaalstanden en dagen meenemen
@@ -58,7 +63,7 @@ function bewaarPad({ id, data, soort, zaai = false }) {
 }
 const wissel = (id) => { bieb.actief = id; bewaarBieb(); location.reload(); };
 
-const VOOR_JOU = OPEN ? 'In de praktijk.' : 'Voor jou.';
+const VOOR_JOU = !VAULT ? 'In de praktijk.' : 'Voor jou.';
 const kaartjes = () => S.data?.kaarten ?? [];
 const kaart = (id) => kaartjes().find((k) => k.id === id);
 const onderwerpen = () => (S.data?.onderwerpen ?? []).filter((o) => o.eenheden.length);
@@ -67,6 +72,7 @@ const vandaag = () => dagString();
 const vandaagXP = () => S.dagen[vandaag()]?.xp ?? 0;
 const teHerhalen = () => kaartjes().filter((k) => k.oef && S.staten[k.id] && S.staten[k.id].due <= vandaag());
 const docent = () => S.data?.docent ?? null;
+const merk = () => S.data?.merk ?? null;
 const eenheidKlaar = (o, i) => (S.eenheden[`${o.slug}:${i}`] ?? 0) >= LESSEN_PER_EENHEID;
 const eenheidOpen = (o, i) => i === 0 || eenheidKlaar(o, i - 1);
 
@@ -82,6 +88,12 @@ async function haal() {
     S.data = await haalVoorbeeld(v);
     return bewaar();
   }
+  if (CURSUS !== null) {
+    const r = await fetch('/api/cursus', { headers: { 'x-cursus': CURSUS }, cache: 'no-store' });
+    if (r.status === 404) throw Object.assign(new Error('onbekend'), { code: 404 });
+    if (!r.ok) throw new Error('server ' + r.status);
+    S.data = naarKaartjes(await r.json()); return bewaar();
+  }
   const r = await fetch('/api/cards', { headers: { 'x-wachtwoord': S.pw }, cache: 'no-store' });
   if (r.status === 401) throw Object.assign(new Error('wachtwoord'), { code: 401 });
   if (!r.ok) throw new Error('server ' + r.status);
@@ -90,7 +102,19 @@ async function haal() {
 
 // ================= schil =================
 let tab = 'tuin';
+let merkNu = null;
+function zetMerk() {
+  if (CURSUS !== null && S.data) { document.title = S.data.titel; document.querySelector('meta[name="apple-mobile-web-app-title"]').content = merk()?.naam ?? S.data.titel; }
+  const kleur = merk()?.kleur ?? '';
+  if (kleur === merkNu) return;
+  merkNu = kleur;
+  let st = document.getElementById('merk');
+  if (!st) { st = document.createElement('style'); st.id = 'merk'; document.head.append(st); }
+  st.textContent = kleur ? merkStijl(kleur) : '';
+}
+const merkRegel = () => (merk() ? `<p class="merk-regel">${merk().logo ? `<img src="${esc(merk().logo)}" alt="">` : ''}<b>${esc(merk().naam)}</b></p>` : '');
 function scherm(html, { tabs = false, klasse = '' } = {}) {
+  zetMerk();
   if (klasse !== 'feest') document.querySelector('.confetti')?.remove();
   $app.innerHTML = `<section class="scherm ${tabs ? 'met-tabs' : ''} ${klasse}">${html}</section>${tabs ? `
     <nav class="tabs" aria-label="Hoofdmenu">
@@ -140,15 +164,24 @@ const vraagKop = (soort, opdracht = '') => {
 const stenen = (ids) => ids.reduce((n, id) => n + stenenVan(S.staten[id]), 0);
 let bewaarStand = 0;
 
+// De eerstvolgende les: de eerste open eenheid die nog niet af is, bij voorkeur in een onderwerp waar je al bezig bent.
+function volgendeLes() {
+  const open = onderwerpen().map((o) => ({ o, i: o.eenheden.findIndex((_, i) => !eenheidKlaar(o, i)) })).filter((x) => x.i >= 0);
+  const x = open.find(({ o }) => o.eenheden.some((_, i) => S.eenheden[`${o.slug}:${i}`])) ?? open[0];
+  return x && { slug: x.o.slug, naam: x.o.naam, i: x.i, nr: x.i * LESSEN_PER_EENHEID + (S.eenheden[`${x.o.slug}:${x.i}`] ?? 0) + 1 };
+}
+
 function tuin() {
   tab = 'tuin';
   const reeks = streak(S.dagen, vandaag()), vandaagKlaar = !!S.dagen[vandaag()]?.klaar;
-  const h = teHerhalen().length;
+  const h = teHerhalen().length, v = h ? null : volgendeLes();
   const os = onderwerpen();
   const alle = os.flatMap(idsVan);
   // Wat er sinds het vorige bezoek bij kwam, valt erin. De eerste keer valt alles erin.
   const werk = bouwwerk({ groepen: os.map((o) => ({ slug: o.slug, naam: o.naam, ids: idsVan(o) })), staten: S.staten, vandaag: vandaag(), vorig: S.stenen ?? {} });
   scherm(`
+    ${merkRegel()}
+    ${CURSUS !== null ? `<p class="klein"><b>${esc(S.data?.titel)}</b></p>` : ''}
     ${OPEN ? `<button class="pad-knop" id="paden" aria-label="Leerpad: ${esc(S.data?.titel)}. Wissel van leerpad">${esc(S.data?.titel)}${icoon.terug}</button>` : ''}
     <div class="kop-rij">
       <h1>Je bouwwerk</h1>
@@ -160,6 +193,7 @@ function tuin() {
       ${docent() ? `<div class="docent los">${borstbeeld(docent())}<p class="coach" aria-live="polite">${esc(zin())}</p></div>` : `<p class="coach" aria-live="polite">${esc(zin())}</p>`}
     </div>
     ${h ? `<button class="herhaal" id="herhaal">${icoon.herhaal}<span><b>Zet ${h} ${h === 1 ? 'steen' : 'stenen'} vast</b><span class="klein">${h} ${h === 1 ? 'inzicht is' : 'inzichten zijn'} aan de beurt</span></span></button>` : ''}
+    ${v ? `<button class="herhaal" id="volgende">${icoon.ster}<span><b>Start les ${v.nr}</b><span class="klein">${esc(v.naam)}</span></span></button>` : ''}
     <div class="dagdoel">
       <div class="kop-rij"><span class="klein"><b>Dagdoel</b></span><span class="klein">${Math.min(vandaagXP(), S.dagdoel)} / ${S.dagdoel} XP</span></div>
       ${balk(vandaagXP() / S.dagdoel, '')}
@@ -175,7 +209,7 @@ function tuin() {
     </ul>
     ${OPEN ? `${S.data?.gemaaktDoorAI ? `<p class="ai-regel klein">${icoon.ster}<span>Dit leerpad is door AI geschreven zonder bron. Klopt iets niet, controleer het dan ergens anders.</span></p>` : ''}
       <p class="demo-regel klein">${kaartjes().length} inzichten · <button class="tekstknop" id="paden2">Ander leerpad of zelf importeren</button></p>`
-      : `<p class="klein">${kaartjes().length} inzichten · bijgewerkt ${esc((S.data?.gemaakt ?? '').slice(0, 10))}</p>`}`, { tabs: true });
+      : CURSUS !== null ? '' : `<p class="klein">${kaartjes().length} inzichten · bijgewerkt ${esc((S.data?.gemaakt ?? '').slice(0, 10))}</p>`}`, { tabs: true });
   if (werk.nieuw) geluid.tik();
   // Pas na de val onthouden, zodat een nieuwe weergave (na het ophalen) de val niet afbreekt.
   clearTimeout(bewaarStand);
@@ -183,6 +217,7 @@ function tuin() {
   $$('#paden, #paden2').forEach((b) => (b.onclick = () => leerpaden()));
   $$('.bed').forEach((b) => (b.onclick = () => onderwerp(b.dataset.o)));
   $('#herhaal')?.addEventListener('click', () => start({ soort: 'herhaling' }));
+  $('#volgende')?.addEventListener('click', () => start({ soort: 'eenheid', slug: v.slug, i: v.i }));
 }
 
 // ================= onderwerp =================
@@ -287,7 +322,7 @@ function rNieuw(x) {
       <h1>${esc(x.titel)}</h1>
       ${docent() ? spreekt(`<p class="kort">${esc(x.kort)}</p>`) : `<p class="kort">${esc(x.kort)}</p>`}
       <div class="tekst-vlak lees-antwoord"><p>${esc(x.kern)}</p></div>
-      ${x.toepassing ? `<details class="uitklap"><summary>${OPEN ? 'In de praktijk' : 'Wat dit voor jou betekent'}</summary><p>${esc(x.toepassing)}</p></details>` : ''}
+      ${x.toepassing ? `<details class="uitklap"><summary>${!VAULT ? 'In de praktijk' : 'Wat dit voor jou betekent'}</summary><p>${esc(x.toepassing)}</p></details>` : ''}
       ${x.bron ? `<p class="klein">Bron: ${esc(x.bron)}</p>` : ''}
     </div>${voet('Begrepen', false)}`;
 }
@@ -497,15 +532,18 @@ function profiel() {
       ${OPEN ? `<div class="instelling"><span>Leerpad</span><button class="tekstknop" id="paden" style="padding:0">Wisselen of importeren</button></div>
         <div class="instelling"><span>Als bestand</span><button class="tekstknop" id="bewaar-bestand" style="padding:0">Downloaden om te delen</button></div>
         <div class="instelling"><span>Voortgang</span><button class="tekstknop" id="opnieuw" style="padding:0">Opnieuw beginnen</button></div>`
+        : CURSUS !== null ? `<div class="instelling"><span>Voortgang</span><button class="tekstknop" id="opnieuw" style="padding:0">Opnieuw beginnen</button></div>`
         : `<div class="instelling"><span>Inzichten</span><button class="tekstknop" id="ververs" style="padding:0">Verversen</button></div>`}
     </div>
     ${OPEN ? `<p class="klein"><a href="${SITE}">Over Leer</a> · alles staat alleen in deze browser</p>`
-      : `<p class="klein">Bijgewerkt ${esc((S.data?.gemaakt ?? '').slice(0, 10))} · ${kaartjes().length} inzichten</p>`}`, { tabs: true });
+      : CURSUS !== null ? '<p class="klein">Je voortgang staat alleen op dit toestel.</p>' : `<p class="klein">Bijgewerkt ${esc((S.data?.gemaakt ?? '').slice(0, 10))} · ${kaartjes().length} inzichten</p>`}`, { tabs: true });
   $$('[data-d]').forEach((b) => (b.onclick = () => { S.dagdoel = Number(b.dataset.d); bewaar(); profiel(); }));
   $('#geluid').onclick = () => { S.geluid = !S.geluid; zetGeluid(S.geluid); bewaar(); profiel(); if (S.geluid) geluid.tik(); };
   if (OPEN) {
     $('#paden').onclick = () => leerpaden();
     $('#bewaar-bestand').onclick = () => download(`${slugVan(S.data.titel)}.leerpad.json`, JSON.stringify(naarLeerpad(S.data), null, 2));
+  }
+  if (!VAULT) {
     // Twee keer tikken in plaats van een confirm()-venster. Alleen de voortgang gaat weg, het leerpad blijft.
     $('#opnieuw').onclick = (e) => {
       if (e.target.dataset.zeker) { const { data, geluid: g, dagdoel } = S; localStorage.setItem(SLEUTEL, JSON.stringify({ ...basis(), data, geluid: g, dagdoel, welkom: true })); return location.reload(); }
@@ -627,8 +665,31 @@ function controleer() {
   uit.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// ================= cursuslink =================
+function welkomCursus() {
+  const d = S.data, lijst = d.docent?.zinnen?.welkom;
+  const lessen = onderwerpen().reduce((n, o) => n + o.eenheden.length * LESSEN_PER_EENHEID, 0);
+  scherm(`${merkRegel()}
+    <div class="midden welkom">
+      ${d.docent ? borstbeeld(d.docent, 'goed') : voorbeeldBouw()}
+      <h1>${esc(d.titel)}</h1>
+      ${d.docent ? `<p class="klein">Met ${esc(d.docent.naam)}${d.docent.rol ? `, ${esc(d.docent.rol)}` : ''}</p>` : ''}
+      <p>${esc(lijst?.length ? zeg(d.docent, 'welkom') : d.beschrijving || 'Korte lessen, zodat je onthoudt wat je geleerd hebt.')}</p>
+      <p class="klein">${kaartjes().length} inzichten in ${lessen} korte lessen. Wat je dreigt te vergeten, komt vanzelf terug.</p>
+      ${IOS_BROWSER ? '<p class="tip klein">Zet deze pagina eerst op je beginscherm (deel-knop, "Zet op beginscherm") en begin daar. Je voortgang in Safari gaat niet mee.</p>' : ''}
+      <div class="welkom-knoppen"><button class="knop hoofd" id="begin-les">Begin met les 1</button><button class="tekstknop" id="kijk">Eerst rondkijken</button></div>
+    </div>`, { klasse: 'eerste' });
+  const verder = (f) => () => { S.welkom = true; bewaar(); f(); };
+  $('#begin-les').onclick = verder(() => start({ soort: 'eenheid', slug: onderwerpen()[0].slug, i: 0 }));
+  $('#kijk').onclick = verder(tuin);
+}
+function geenCursus(tekst, opnieuw) {
+  scherm(`<div class="midden">${voorbeeldBouw()}<h1>${opnieuw ? 'Geen verbinding' : 'Deze link werkt niet'}</h1><p>${tekst}</p>${opnieuw ? '<button class="knop hoofd" id="nog-eens">Probeer opnieuw</button>' : ''}</div>`);
+  if (opnieuw) $('#nog-eens').onclick = () => location.reload();
+}
+
 // ================= start =================
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register(CURSUS !== null ? '../sw.js' : 'sw.js').catch(() => {});
 (async function opstart() {
   if (OPEN) {
     if (bieb.actief && !S.data?.onderwerpen) { // lijst wijst naar een pad dat er niet meer is
@@ -638,6 +699,17 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
     if (!bieb.actief) return leerpaden();
     tuin();
     return haal().then(() => { if (!L && tab === 'tuin' && $('.bedden')) tuin(); }).catch(() => {});
+  }
+  if (CURSUS !== null) {
+    const weg = () => geenCursus('Controleer of je de hele link hebt, of vraag een nieuwe aan je docent.');
+    if (!CURSUS) return weg();
+    const eerst = !S.data?.onderwerpen;
+    if (!eerst) S.welkom ? tuin() : welkomCursus();
+    try { await haal(); }
+    catch (e) { if (e.code === 404) { L = null; return weg(); } return eerst ? geenCursus('De cursus kon niet geladen worden.', true) : undefined; }
+    if (eerst) return welkomCursus();
+    if (!L && tab === 'tuin' && $('.bedden')) tuin();
+    return;
   }
   if (!S.pw) return login();
   if (!S.data?.onderwerpen) { try { await haal(); } catch (e) { return e.code === 401 ? login('Vul je wachtwoord opnieuw in.') : login('Geen verbinding. Probeer het zo opnieuw.'); } }

@@ -11,6 +11,7 @@ Eén JSON-bestand per leerpad, in UTF-8, met de extensie `.leerpad.json`. Het be
 | `beschrijving` | nee | één of twee zinnen |
 | `bron` | nee | waar de inhoud vandaan komt, bijvoorbeeld "Eigen notities" of de titel van een boek. Geldt voor elk inzicht zonder eigen `bron`. |
 | `gemaaktDoorAI` | nee | `true` als er geen bron is en de inhoud uit algemene kennis komt. Standaard `false`. |
+| `merk` | nee | `{ "naam": max. 40 tekens, "kleur": "#22577a", "logo": ingesloten plaatje, zelfde regels als `docent.foto` }`. De app neemt de kleur overal over en maakt hem zo nodig iets donkerder of lichter, zodat tekst leesbaar blijft. |
 | `docent` | nee | wie de lessen geeft, zie hieronder. Zonder `docent` toont de app geen figuur. |
 | `onderwerpen` | ja | lijst van 1 tot 30 onderwerpen, in de volgorde waarin je ze wilt leren |
 
@@ -24,7 +25,7 @@ De docent stelt in de app de vragen en reageert op antwoorden. Bedoeld voor de m
 | `rol` | nee | max. 40 tekens, bijvoorbeeld "je docent" |
 | `uiterlijk` | nee | `{ "huid", "haar", "jas": kleuren als "#22577a", "kapsel": "lang", "kort" of "kaal", "bril": true/false }` voor de getekende figuur |
 | `foto` | nee | een vierkante foto in plaats van de tekening: `data:image/jpeg;base64,...` (ook png of webp), max. 200.000 tekens, dus ongeveer 300 bij 300 pixels |
-| `zinnen` | nee | `{ "goed": [...], "fout": [...], "klaar": [...] }`: 1 tot 20 zinnen per lijst, max. 120 tekens per zin. Zonder eigen zinnen gebruikt de app standaardzinnen. |
+| `zinnen` | nee | `{ "welkom": [...], "goed": [...], "fout": [...], "klaar": [...] }`: 1 tot 20 zinnen per lijst, max. 120 tekens per zin. Zonder eigen zinnen gebruikt de app standaardzinnen. |
 
 Geef je inzichten een eigen `bron`, zoals "les 3, minuut 12", dan verwijst de docent bij een fout antwoord naar die plek.
 
