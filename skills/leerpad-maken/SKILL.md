@@ -6,7 +6,7 @@ license: MIT
 
 # Een leerpad maken voor Leer
 
-Leer (https://leer.jellespek.nl) is een gratis leer-app in Duolingo-stijl: korte lessen, herhaling op het juiste moment, een bouwwerk dat groeit als je iets onthoudt. Jij maakt het bestand dat iemand daar importeert. Het formaat staat in `formaat.md` naast dit bestand. Lees dat eerst helemaal.
+Leer (https://leer.jellespek.nl) is een gratis leer-app: korte lessen en herhaling op het juiste moment. Mot, een pluizige mot, eet woorden uit de cursuszinnen (`invullen.zin`) die je dreigt te vergeten, en de lezer typt ze terug. Die zinnen staan groot in beeld, dus maak ze op zichzelf leesbaar en het weggelaten woord het kernwoord: liefst één woord, hooguit drie. Jij maakt het bestand dat iemand daar importeert. Het formaat staat in `formaat.md` naast dit bestand. Lees dat eerst helemaal.
 
 ## 1. Wat is de bron
 
@@ -41,7 +41,9 @@ Schrijf in de taal van de gebruiker, of van de bron als die anders is en de gebr
 
 **Talen leren.** Een inzicht is een zin of een kleine groep woorden met dezelfde functie ("Groeten: buongiorno tot de middag, buonasera daarna"). In `kern` staat de vorm, de betekenis en wanneer je hem gebruikt. Een titel mag dan de vorm "Quanto costa: hoeveel kost het" hebben. Test in de oefeningen herkennen en kiezen: welke zin zeg je hier, wat betekent dit, welk woord ontbreekt. Gebruik alleen vormen die je zeker weet, en geen streektaal of zeldzame uitzonderingen.
 
-**Docent.** Maakt iemand het leerpad van een eigen cursus of training, vraag dan of die als docent in de app wil staan, of liever het cartoonkarakter Blokkie als coach heeft. Vul `docent` in met naam en eigen zinnen in de toon van de cursus, en alleen bij een eigen docent ook `uiterlijk` of `foto`. Vul ook `merk` in met de naam en kleur van de cursus. Zet dan ook per inzicht de les in `bron`. Zet nooit een echt persoon als docent neer zonder dat die dat wil. In andere gevallen laat je `docent` weg.
+**Leerdoel.** Leid uit de notities of het gesprek af waar iemand de kennis voor nodig heeft, en vul `doel` in: een concreet moment of resultaat ("een salarisgesprek voeren"), de onderwerpen die daarvoor nodig zijn en een datum of aantal weken. Staat het in de notities, noem dan de plek in `doel.bron`. Laat het doel tegelijk met de indeling zien. Vind je niets, vraag er dan één keer naar, en laat `doel` weg als er geen antwoord komt. Verzin geen doel.
+
+**Docent.** Maakt iemand het leerpad van een eigen cursus of training, vraag dan of die als docent in de app wil staan. Vul `docent` in met naam en eigen zinnen in de toon van de cursus, en als die in beeld wil ook `foto` of `uiterlijk`. Vul ook `merk` in met de naam en kleur van de cursus. Zet dan ook per inzicht de les in `bron`. Zet nooit een echt persoon als docent neer zonder dat die dat wil. In andere gevallen laat je `docent` weg.
 
 ## 4. Controleren
 

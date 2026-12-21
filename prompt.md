@@ -17,6 +17,7 @@ Vorm (alle velden zijn verplicht tenzij er "mag" staat):
   "beschrijving": "<mag: één zin>",
   "bron": "<mag: waar de inhoud vandaan komt>",
   "gemaaktDoorAI": <true als er geen bron is, anders false>,
+  "doel": <mag: { "waarvoor": "<wat ik met de kennis ga doen, max. 160 tekens>", "onderwerpen": ["<naam van een onderwerp hieronder, letterlijk>"], "weken": <1 tot 26> }, afgeleid uit mijn bron; weet je het niet, vraag het dan bij stap 1>,
   "docent": <mag, alleen als ik zelf de docent ben: { "naam": "<mijn naam>", "rol": "je docent", "zinnen": { "goed": ["<reactie op goed antwoord>"], "fout": ["<reactie op fout antwoord>"], "klaar": ["<zin na de les>"] } }, anders weglaten>,
   "onderwerpen": [
     {

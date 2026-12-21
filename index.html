@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leer · gratis leer-app voor je eigen kennis</title>
-<meta name="description" content="Gratis leer-app in Duolingo-stijl voor je eigen kennis. Maak met AI een leerpad van je notities, een cursus of een onderwerp, en leer het in een paar minuten per dag. Open source.">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Gratis leer-app voor je eigen kennis. Mot eet wat je vergeet, jij haalt het terug. Maak met AI een leerpad van je notities, een cursus of een onderwerp, en leer het in een paar minuten per dag. Open source.">
+<meta name="theme-color" content="#ffc52e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Leer · gratis leer-app voor je eigen kennis">
 <meta property="og:description" content="Maak met AI een leerpad van je notities, een cursus of een onderwerp, en leer het in een paar minuten per dag. Gratis en open source.">
@@ -14,22 +14,22 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="app/icon.svg">
+<link rel="icon" href="app/icon-180.png">
 <link rel="apple-touch-icon" href="app/icon-180.png">
 <link rel="preload" href="app/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="s-boven">
-  <a class="s-merk" href="./"><img src="app/icon.svg" alt="" width="28" height="28">Leer</a>
+  <a class="s-merk" href="./"><img src="app/icon-180.png" alt="" width="28" height="28">Leer</a>
   <a class="knop s-klein-knop" href="app/">Open de app</a>
 </header>
 
 <main>
   <section class="s-held">
     <div class="s-held-tekst">
-      <h1>Wat je leest, blijft&nbsp;hangen.</h1>
-      <p class="s-lead">Leer is een gratis leer-app in de stijl van Duolingo, voor wat jij wilt onthouden. Maak met AI een leerpad van je notities, een cursus of een onderwerp. De app vraagt je terug wat je weet, net voordat je het vergeet.</p>
+      <h1>Mot eet wat je&nbsp;vergeet.</h1>
+      <p class="s-lead">Leer is een gratis app voor wat jij wilt onthouden. Maak met AI een leerpad van je notities, een cursus of een onderwerp. Uit elke zin verdwijnt een woord, net voordat je het vergeet. Jij haalt het terug.</p>
       <div class="s-knoppen">
         <a class="knop hoofd" href="app/">Probeer een voorbeeld</a>
         <a class="knop" href="#maken">Maak je eigen leerpad</a>
@@ -42,9 +42,13 @@
   </section>
 
   <section class="s-groei" aria-labelledby="groei-kop">
-    <h2 id="groei-kop">Wat je onthoudt, bouwt zichzelf op</h2>
-    <p class="s-breed">Elk inzicht is een stapel stenen. Er komt alleen een steen bij als je iets na dagen en weken nog weet. Vaak openen of veel lessen doen telt niet mee, onthouden wel.</p>
-    <ol class="s-fasen" id="fases"></ol>
+    <h2 id="groei-kop">Zo blijft het hangen</h2>
+    <p class="s-breed">Geen punten, geen reeks die je moet redden. Je ziet je eigen zinnen, en wat eruit weg is. Een paar minuten per dag, en dan zegt de app dat je klaar bent.</p>
+    <ol class="s-fasen">
+      <li><p class="cursuszin">Je onthoudt meer als je jezelf <mark>overhoort</mark>.</p><b>Je leert een zin</b><span>Met de uitleg en de bron erbij.</span></li>
+      <li><p class="cursuszin">Je onthoudt meer als je jezelf <span class="hap" role="img" aria-label="ontbrekend woord">&#8199;&#8199;&#8199;&#8199;&#8199;&#8199;&#8199;&#8199;</span>.</p><b>Mot eet het woord op</b><span>Na een dag, dan na drie, en steeds later als je het goed hebt.</span></li>
+      <li><p class="cursuszin">Je onthoudt meer als je jezelf <span class="lap">overhoort</span>.</p><b>Jij haalt het terug</b><span>Uit je hoofd, niet uit een rijtje. Dat werkt beter dan teruglezen.</span></li>
+    </ol>
   </section>
 
   <section class="s-werk" id="maken" aria-labelledby="werk-kop">
@@ -95,12 +99,12 @@
     <div class="s-stappen">
       <div><h3>Open source</h3><p>De code staat op GitHub onder de MIT-licentie. Je mag hem gebruiken, aanpassen en zelf online zetten.</p><p><a href="https://github.com/lutjebroeker/leer-app">Naar de code</a></p></div>
       <div><h3>Jouw kennis blijft van jou</h3><p>Er is geen account en geen server. Je leerpaden en voortgang staan alleen in je eigen browser. Bewaar je leerpad als bestand, dan kun je het ook delen.</p></div>
-      <div><h3>Gemaakt om zelf te leren</h3><p>Ik leer Italiaans met Duolingo en merkte hoe goed korte lessen met herhaling werken. Voor de rest van wat ik leer had ik dat niet, dus heb ik het gebouwd.</p></div>
+      <div><h3>Gemaakt om zelf te leren</h3><p>Ik leer Italiaans met een app en merkte hoe goed korte lessen met herhaling werken. Voor de rest van wat ik leer had ik dat niet, dus heb ik het gebouwd.</p></div>
     </div>
   </section>
 
   <section class="s-slot" aria-labelledby="slot-kop">
-    <div class="s-slot-plant" id="slot-bouw"></div>
+    <div class="s-slot-plant" id="slot-mot"></div>
     <h2 id="slot-kop">Begin met een voorbeeld</h2>
     <p>Italiaans voor op reis, of slim werken met AI. Een les duurt een paar minuten.</p>
     <div class="s-knoppen s-midden">
@@ -113,18 +117,8 @@
 <footer><p class="klein">Leer is gemaakt door Jelle Spek · <a href="https://jellespek.nl">jellespek.nl</a> · <a href="https://github.com/lutjebroeker/leer-app">GitHub</a> · MIT-licentie</p></footer>
 
 <script type="module">
-  import { stapel, bouwwerk } from './app/bouwwerk.js';
-  import { NIVEAUNAMEN as namen } from './app/srs.js';
-  const uitleg = ['Nog niets geoefend', 'Alles een keer gezien', 'Na 3 dagen nog geweten', 'Na een week nog geweten', 'Na twee weken nog geweten', 'Na een maand nog geweten'];
-  document.getElementById('fases').innerHTML = namen.map((n, i) =>
-    `<li style="--i:${i}">${stapel(i, { label: n })}<b>${n}</b><span>${uitleg[i]}</span></li>`).join('');
-  const ids = Array.from({ length: 9 }, (_, i) => `v${i}`), iv = [30, 14, 30, 7, 3, 14, 0, 7, 3];
-  document.getElementById('slot-bouw').innerHTML = bouwwerk({ groepen: [{ slug: 'v', naam: 'Voorbeeld', ids }], staten: Object.fromEntries(ids.map((id, i) => [id, { interval: iv[i], due: '9999-12-31' }])) }).svg;
-  const rij = document.getElementById('fases');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    rij.classList.add('wacht');
-    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { rij.classList.add('groeit'); o.disconnect(); } }, { threshold: .15 }).observe(rij);
-  }
+  import { mot } from './app/mot.js';
+  document.getElementById('slot-mot').innerHTML = mot('betrapt');
   const kopieer = async (knop, tekst) => {
     const oud = knop.textContent;
     try { await navigator.clipboard.writeText(tekst); knop.textContent = 'Gekopieerd'; } catch { knop.textContent = 'Lukt niet, selecteer zelf'; }

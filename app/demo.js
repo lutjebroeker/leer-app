@@ -1,5 +1,5 @@
-// Voorgezaaide voortgang voor de demo, zodat een bezoeker meteen een tuin in verschillende fases ziet.
-// Geen DOM, zodat het testbaar is. Beheersing vraagt dagen tot weken; dat kan een bezoeker niet afwachten.
+// Voorgezaaide voortgang voor de demo, zodat een bezoeker meteen ziet wat Mot al opgegeten heeft.
+// Geen DOM, zodat het testbaar is. Vergeten kost dagen tot weken; dat kan een bezoeker niet afwachten.
 import { plusDagen } from './srs.js';
 import { LESSEN_PER_EENHEID as LESSEN } from './les.js';
 
@@ -22,9 +22,8 @@ export function zaaiDemo(onderwerpen, vandaag) {
     });
     p.lessen.forEach((n, e) => { if (e < o.eenheden.length) eenheden[`${o.slug}:${e}`] = n; });
   });
-  const xpPerDag = [40, 30, 50, 30, 40, 30];
-  xpPerDag.forEach((xp, d) => { dagen[plusDagen(vandaag, -(d + 1))] = { xp, lessen: Math.round(xp / 15), klaar: true }; });
-  return { staten, eenheden, dagen, xp: 260, langste: xpPerDag.length }; // 260 XP = groeifase 2
+  for (let d = 1; d <= 6; d++) dagen[plusDagen(vandaag, -d)] = { lessen: 2, klaar: true };
+  return { staten, eenheden, dagen };
 }
 
 // Het eerste onderwerp waar nog niets in gedaan is: daar begint de eerste les.

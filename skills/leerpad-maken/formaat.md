@@ -11,19 +11,31 @@ Eén JSON-bestand per leerpad, in UTF-8, met de extensie `.leerpad.json`. Het be
 | `beschrijving` | nee | één of twee zinnen |
 | `bron` | nee | waar de inhoud vandaan komt, bijvoorbeeld "Eigen notities" of de titel van een boek. Geldt voor elk inzicht zonder eigen `bron`. |
 | `gemaaktDoorAI` | nee | `true` als er geen bron is en de inhoud uit algemene kennis komt. Standaard `false`. |
-| `merk` | nee | `{ "naam": max. 40 tekens, "kleur": "#22577a", "logo": ingesloten plaatje, zelfde regels als `docent.foto` }`. De app neemt de kleur overal over en maakt hem zo nodig iets donkerder of lichter, zodat tekst leesbaar blijft. |
-| `docent` | nee | wie de lessen geeft, zie hieronder. Zonder `docent` toont de app geen figuur. |
+| `merk` | nee | `{ "naam": max. 40 tekens, "kleur": "#22577a", "logo": ingesloten plaatje, zelfde regels als `docent.foto` }`. De kleur wordt de achtergrond van de hele app. De app kiest zelf donkere of witte tekst en schuift de kleur zo nodig iets op, zodat alles leesbaar blijft. |
+| `doel` | nee | het leerdoel dat de app voorstelt, zie hieronder |
+| `docent` | nee | wie de lessen geeft, zie hieronder. Zonder `docent` legt niemand op naam uit; Mot is er altijd. |
 | `onderwerpen` | ja | lijst van 1 tot 30 onderwerpen, in de volgorde waarin je ze wilt leren |
+
+## Het leerdoel (mag weg)
+
+De app stelt dit doel voor na de eerste les. De gebruiker bevestigt het, past het aan of slaat het over. Daarna rekent de app uit hoeveel nieuwe inzichten er per dag nodig zijn.
+
+| Veld | Verplicht | Regel |
+|---|---|---|
+| `doel.waarvoor` | ja | max. 160 tekens: wat iemand met de kennis gaat doen, niet wat die gaat leren |
+| `doel.onderwerpen` | nee | lijst met namen van onderwerpen uit dit leerpad, letterlijk. Zonder deze lijst kiest de app |
+| `doel.datum` of `doel.weken` | nee | een datum als "2027-01-31", of een aantal weken van 1 tot 26 vanaf de start |
+| `doel.bron` | nee | max. 160 tekens: waar je dit doel uit afleidt, bijvoorbeeld "je jaarplan, punt 2" |
 
 ## De docent (mag weg)
 
-De docent stelt in de app de vragen en reageert op antwoorden. Bedoeld voor de maker van een cursus.
+De docent heet je welkom en legt uit na elk antwoord. Bedoeld voor de maker van een cursus.
 
 | veld | verplicht | wat |
 |---|---|---|
 | `naam` | ja | max. 40 tekens |
 | `rol` | nee | max. 40 tekens, bijvoorbeeld "je docent" |
-| `uiterlijk` | nee | `{ "huid", "haar", "jas": kleuren als "#22577a", "kapsel": "lang", "kort" of "kaal", "bril": true/false }` voor een getekend persoon. Laat `uiterlijk` en `foto` weg, dan is de docent Blokkie: een cartoonsteen in de kleur van `merk` |
+| `uiterlijk` | nee | `{ "huid", "haar", "jas": kleuren als "#22577a", "kapsel": "lang", "kort" of "kaal", "bril": true/false }` voor een getekend persoon. Zonder `uiterlijk` en `foto` staat er alleen de eerste letter van de naam |
 | `foto` | nee | een vierkante foto in plaats van de tekening: `data:image/jpeg;base64,...` (ook png of webp), max. 200.000 tekens, dus ongeveer 300 bij 300 pixels |
 | `zinnen` | nee | `{ "welkom": [...], "goed": [...], "fout": [...], "klaar": [...] }`: 1 tot 20 zinnen per lijst, max. 120 tekens per zin. Zonder eigen zinnen gebruikt de app standaardzinnen. |
 

@@ -69,8 +69,25 @@ export function controleerMerk(m) {
   if (m.logo !== undefined && !plaatje(m.logo)) f.push(`"merk.logo" moet een ingesloten png, jpeg of webp zijn (data:image/...;base64,...) van maximaal ${MAX_FOTO / 1000}.000 tekens`);
   return f;
 }
+// Het leerdoel (optioneel): waar je het voor gaat gebruiken, met welke onderwerpen, en wanneer het moet zitten.
+// De app stelt het voor; de gebruiker bevestigt of past aan. `namen` zijn de onderwerpen in het leerpad.
+const isDatum = (x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x)) && new Date(x).toISOString().startsWith(x);
+export function controleerDoel(d, namen) {
+  if (!isObject(d)) return ['"doel" moet een object zijn met minstens "waarvoor"'];
+  const f = [];
+  if (!kortGenoeg(d.waarvoor, 160)) f.push('"doel.waarvoor" ontbreekt of is langer dan 160 tekens');
+  if (d.bron !== undefined && !kortGenoeg(d.bron, 160)) f.push('"doel.bron" moet tekst zijn van maximaal 160 tekens');
+  if (d.datum !== undefined && !isDatum(d.datum)) f.push('"doel.datum" moet een datum zijn als "2027-01-31"');
+  if (d.weken !== undefined && !(Number.isInteger(d.weken) && d.weken >= 1 && d.weken <= 26)) f.push('"doel.weken" moet een heel getal van 1 tot 26 zijn');
+  if (d.onderwerpen !== undefined) {
+    if (!Array.isArray(d.onderwerpen) || !d.onderwerpen.length) f.push('"doel.onderwerpen" moet een lijst met onderwerpnamen zijn');
+    else for (const n of d.onderwerpen) if (!namen.includes(n)) f.push(`"doel.onderwerpen" noemt "${String(n).slice(0, 60)}", maar zo heet geen onderwerp in dit leerpad`);
+  }
+  return f;
+}
 // Alleen de bekende velden, zodat er niets onbekends in de opslag of een download belandt.
 const kies = (o, velden) => Object.fromEntries(velden.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+const schoonDoel = (d) => kies(d, ['waarvoor', 'onderwerpen', 'datum', 'weken', 'bron']);
 const schoneDocent = (d) => ({
   ...kies(d, ['naam', 'rol', 'foto']),
   ...(d.uiterlijk ? { uiterlijk: kies(d.uiterlijk, ['huid', 'haar', 'jas', 'kapsel', 'bril']) } : {}),
@@ -115,6 +132,7 @@ export function controleerLeerpad(p) {
       for (const f of controleerOefeningen(z)) fouten.push(`${waar}: ${f}`);
     });
   });
+  if (p.doel !== undefined) fouten.push(...controleerDoel(p.doel, namen));
   if (!uniek(namen)) fouten.push('Twee onderwerpen hebben dezelfde naam');
   if (totaal > MAX.inzichten) fouten.push(`Te veel inzichten: ${totaal}, maximaal ${MAX.inzichten}. Splits het in meerdere leerpaden.`);
   return { fouten, waarschuwingen };
@@ -153,7 +171,7 @@ export function naarKaartjes(p, gemaakt = new Date().toISOString()) {
   // twee onderwerpnamen die dezelfde slug geven ("AI!" en "AI?") krijgen een nummer
   const gezien = new Set();
   for (const o of onderwerpen) { let s = o.slug, n = 2; while (gezien.has(s)) s = `${o.slug}-${n++}`; o.slug = s; gezien.add(s); }
-  return { gemaakt, titel: p.titel.trim(), beschrijving: p.beschrijving?.trim?.() ?? '', gemaaktDoorAI: p.gemaaktDoorAI === true, ...(p.merk ? { merk: kies(p.merk, ['naam', 'kleur', 'logo']) } : {}), ...(p.docent ? { docent: schoneDocent(p.docent) } : {}), onderwerpen, kaarten };
+  return { gemaakt, titel: p.titel.trim(), beschrijving: p.beschrijving?.trim?.() ?? '', gemaaktDoorAI: p.gemaaktDoorAI === true, ...(p.merk ? { merk: kies(p.merk, ['naam', 'kleur', 'logo']) } : {}), ...(p.docent ? { docent: schoneDocent(p.docent) } : {}), ...(p.doel ? { doel: schoonDoel(p.doel) } : {}), onderwerpen, kaarten };
 }
 
 // Terug naar het leerpad-formaat, om een pad als bestand te bewaren en te delen.
@@ -164,7 +182,7 @@ export function naarLeerpad(d) {
   return {
     formaat: FORMAAT, titel: d.titel ?? 'Leerpad', ...(d.beschrijving ? { beschrijving: d.beschrijving } : {}),
     ...(bron ? { bron } : {}), gemaaktDoorAI: d.gemaaktDoorAI === true,
-    ...(d.merk ? { merk: d.merk } : {}), ...(d.docent ? { docent: d.docent } : {}),
+    ...(d.merk ? { merk: d.merk } : {}), ...(d.docent ? { docent: d.docent } : {}), ...(d.doel ? { doel: d.doel } : {}),
     onderwerpen: d.onderwerpen.filter((o) => o.eenheden.length).map((o) => ({
       naam: o.naam, ...(o.intro ? { intro: o.intro } : {}), ...(o.kern?.length ? { kern: o.kern } : {}),
       inzichten: o.eenheden.flat().map((id) => kaart.get(id)).filter((k) => k?.oef).map((k) => ({

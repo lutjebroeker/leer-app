@@ -38,13 +38,6 @@ export function kiesVandaag(kaarten, staten, vandaag, limiet = DAGLIMIET) {
   return [...teLaat, ...nieuw].slice(0, limiet).map((k) => k.id);
 }
 
-export function streak(dagen, vandaag) {
-  let dag = dagen[vandaag]?.klaar ? vandaag : plusDagen(vandaag, -1);
-  let n = 0;
-  while (dagen[dag]?.klaar) { n++; dag = plusDagen(dag, -1); }
-  return n;
-}
-
 export function sterkte(kaarten, staten) {
   let nieuw = 0, lerend = 0, vast = 0;
   for (const k of kaarten) {
@@ -54,36 +47,20 @@ export function sterkte(kaarten, staten) {
   return { nieuw, lerend, vast };
 }
 
-// ---- beheersing ----
-// Niveau 0..5 per groep kaartjes, alleen op vastgehouden kennis (interval), niet op hoe vaak je de app opende.
-// Niveau L is bereikt als minstens 80% van de kaartjes de drempel haalt.
-export const DREMPELS = [null, 0, 3, 7, 14, 30]; // 1 = allemaal gezien, 5 = gemasterd (30+ dagen)
-export const NIVEAUNAMEN = ['Nog niet begonnen', 'Gezien', 'Aan het leren', 'Blijft hangen', 'Stevig', 'Gemasterd'];
-export function niveau(ids, staten) {
-  if (!ids.length) return 0;
-  let n = 0;
-  for (let L = 1; L <= 5; L++) {
-    const ok = ids.filter((id) => staten[id] && staten[id].interval >= DREMPELS[L]).length;
-    if (ok / ids.length >= 0.8) n = L; else break;
-  }
+// ---- wat Mot met een inzicht gedaan heeft ----
+// 'nieuw' (nooit geoefend), 'weg' (aan de beurt), 'knaag' (de laatste 40% van het interval loopt) of 'heel'.
+export function stand(staat, vandaag) {
+  if (!staat) return 'nieuw';
+  if (staat.due <= vandaag) return 'weg';
+  return staat.interval >= 3 && plusDagen(vandaag, Math.floor(staat.interval * 0.4)) >= staat.due ? 'knaag' : 'heel';
+}
+export function telStanden(ids, staten, vandaag) {
+  const n = { nieuw: 0, weg: 0, knaag: 0, heel: 0 };
+  for (const id of ids) n[stand(staten[id], vandaag)]++;
   return n;
 }
-// 0..1 voortgang richting het volgende niveau (voor de ring/balk).
-export function naarVolgend(ids, staten) {
-  const L = niveau(ids, staten);
-  if (L >= 5 || !ids.length) return 1;
-  const ok = ids.filter((id) => staten[id] && staten[id].interval >= DREMPELS[L + 1]).length;
-  return Math.min(1, ok / ids.length / 0.8);
-}
+export const dagenTot = (datum, vandaag) => Math.round((new Date(`${datum}T12:00`) - new Date(`${vandaag}T12:00`)) / 864e5);
 
-// ---- XP en dagdoel ----
-export const DAGDOEL = 30;
-export function lesXP(resultaten) {
-  const eerste = resultaten.filter((r) => r.poging === 1);
-  const goed = eerste.filter((r) => r.goed).length;
-  const perfect = eerste.length > 0 && goed === eerste.length;
-  return { basis: 10, goed, bonus: perfect ? 5 : 0, totaal: 10 + goed + (perfect ? 5 : 0), perfect };
-}
 // Cijfer per kaart na een les, alleen uit eerste pogingen (een herkansing komt nadat het antwoord al getoond is).
 // Open vraag telt als eigen oordeel. 2 = alle eerste pogingen goed, 1 = gemengd, 0 = alle eerste pogingen fout.
 export function cijferPerKaart(resultaten) {
@@ -110,8 +87,3 @@ export function verwerkLes(staten, resultaten, vandaag) {
   }
   return nieuw;
 }
-
-// ---- figuur: groeit met totaal XP ----
-export const GROEI = [0, 60, 200, 500, 1000, 2000];
-export const GROEINAMEN = ['Zaadje', 'Kiemplant', 'Jonge wortel', 'Wortel', 'Grote wortel', 'Gouden wortel'];
-export const groeifase = (xp) => GROEI.filter((g) => xp >= g).length - 1;

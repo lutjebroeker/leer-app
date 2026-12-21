@@ -26,6 +26,7 @@ function klaar() {
 export const geluid = {
   goed() { if (klaar()) { toon(660, 0, 0.12, { type: 'triangle' }); toon(990, 0.08, 0.22, { type: 'triangle' }); } },
   fout() { if (klaar()) { toon(196, 0, 0.18, { type: 'square', volume: 0.06 }); toon(147, 0.1, 0.25, { type: 'square', volume: 0.06 }); } },
+  hap() { if (klaar()) [0, 0.16, 0.42, 0.58].forEach((s, i) => toon(i % 2 ? 150 : 210, s, 0.07, { type: 'sawtooth', volume: 0.05 })); },
   tik() { if (klaar()) toon(880, 0, 0.05, { volume: 0.06 }); },
   klaar() { if (klaar()) [523, 659, 784, 1047].forEach((f, i) => toon(f, i * 0.09, 0.35, { type: 'triangle', volume: 0.15 })); },
 };

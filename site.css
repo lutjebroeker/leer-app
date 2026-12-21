@@ -1,4 +1,4 @@
-/* Uitlegpagina boven de demo. Leent tokens, letter, knoppen en de getekende stenen van de app. */
+/* Uitlegpagina boven de demo. Leent kleuren, letter, knoppen, zinnen en Mot van de app. */
 @import url("app/style.css");
 
 body { line-height: 1.55; }
@@ -13,10 +13,9 @@ h3 { font-size: 1.25rem; margin-bottom: .45rem; }
 .s-merk { display: flex; align-items: center; gap: .55rem; font-family: var(--kop); font-size: 1.35rem; text-decoration: none; }
 .s-merk img { border-radius: .45rem; }
 .knop { width: auto; text-decoration: none; padding-inline: 1.4rem; }
-.s-klein-knop { min-height: 2.6rem; padding: .35rem 1rem; font-size: .95rem; box-shadow: 0 3px 0 var(--inkt); }
-.knop:hover { background: var(--wortel-zacht); }
-.knop.hoofd:hover { background: color-mix(in srgb, var(--merk) 85%, #fff); }
-.knop:active { transform: translateY(4px); box-shadow: 0 0 0 var(--inkt); }
+.s-klein-knop { min-height: 2.6rem; padding: .35rem 1rem; font-size: .95rem; }
+.knop:hover { background: color-mix(in srgb, var(--inkt) 9%, transparent); }
+.knop.hoofd:hover { background: color-mix(in srgb, var(--inkt) 86%, var(--vloer)); }
 
 /* ---- held ---- */
 .s-held { display: grid; gap: 3rem; align-items: center; padding-top: clamp(1.5rem, 5vw, 4rem); }
@@ -27,22 +26,16 @@ h3 { font-size: 1.25rem; margin-bottom: .45rem; }
 .s-telefoon { display: none; }
 @media (min-width: 900px) {
   .s-held { grid-template-columns: 1fr auto; }
-  .s-telefoon { display: block; width: 384px; height: 780px; padding: 10px; border: var(--rand); border-radius: 3rem; background: var(--inkt);
+  .s-telefoon { display: block; width: 384px; height: 780px; padding: 10px; border-radius: 3rem; background: var(--inkt);
     box-shadow: 0 30px 60px -28px rgb(28 26 23 / .55), 0 8px 18px -10px rgb(28 26 23 / .3); }
-  .s-telefoon iframe { width: 100%; height: 100%; border: 0; border-radius: 2.35rem; background: var(--papier); display: block; }
+  .s-telefoon iframe { width: 100%; height: 100%; border: 0; border-radius: 2.35rem; background: var(--vloer); display: block; }
 }
 
-/* ---- groei ---- */
+/* ---- zo werkt het ---- */
 .s-breed { font-size: 1.15rem; max-width: 40rem; margin-top: 1rem; color: var(--zacht); }
-.s-fasen { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem 1rem; }
-.s-fasen li { display: grid; justify-items: center; text-align: center; gap: .2rem; }
-.s-fasen .stapel { width: clamp(3.2rem, 8vw, 4.6rem); height: auto; margin-bottom: .5rem; }
-.s-fasen b { font-family: var(--kop); font-weight: 800; font-size: 1.05rem; }
-.s-fasen span { font-size: .9rem; color: var(--zacht); max-width: 11rem; }
-@media (min-width: 760px) { .s-fasen { grid-template-columns: repeat(6, 1fr); } }
-.s-fasen.wacht .stapel { opacity: 0; transform: translateY(-18%); }
-.s-fasen.groeit .stapel { opacity: 1; transform: none;
-  transition: opacity .5s var(--uit), transform .9s var(--uit); transition-delay: calc(var(--i) * 110ms); }
+.s-fasen { list-style: none; padding: 0; margin: 2.6rem 0 0; display: grid; gap: 2.6rem; }
+.s-fasen li { display: grid; gap: .3rem; align-content: start; } .s-fasen .cursuszin { font-size: 1.75rem; margin-bottom: .7rem; } .s-fasen b { font: 800 1.15rem var(--kop); } .s-fasen span:not(.hap, .lap) { color: var(--zacht); }
+@media (min-width: 860px) { .s-fasen { grid-template-columns: repeat(3, 1fr); gap: 2.4rem; } }
 
 /* ---- werkwijze ---- */
 .s-stappen { display: grid; gap: 2rem; margin-top: 2.6rem; }
@@ -53,8 +46,7 @@ h3 { font-size: 1.25rem; margin-bottom: .45rem; }
 /* ---- voor wie ---- */
 .s-twee { display: grid; gap: 1.4rem; margin-top: 2.6rem; }
 @media (min-width: 760px) { .s-twee { grid-template-columns: 1fr 1fr; } }
-.s-doel { padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 1.4rem; background: var(--wortel-zacht); }
-.s-doel + .s-doel { background: var(--goed-vlak); }
+.s-doel { padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 1.4rem; background: #fff; --inkt: #1d1023; --zacht: #63566a; color: #1d1023; }
 .s-doel h3 { font-size: 1.6rem; }
 .s-doel ul { margin: 1.2rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
 .s-doel li { display: flex; gap: .6rem; align-items: baseline; }
@@ -64,16 +56,13 @@ h3 { font-size: 1.25rem; margin-bottom: .45rem; }
 .s-slot { display: grid; justify-items: center; text-align: center; gap: 1rem; }
 .s-slot h2 { margin-inline: auto; }
 .s-slot p { max-width: 36rem; font-size: 1.1rem; color: var(--zacht); }
-.s-slot-plant { width: 11rem; }
-.s-slot-plant svg { width: 100%; height: auto; }
+.s-slot-plant .mot { width: min(20rem, 80vw); }
 
 footer { padding-block: 2rem 3rem; border-top: 1px solid var(--lijn); }
-footer a { color: var(--wortel); font-weight: 600; }
-
-@media (prefers-reduced-motion: reduce) { .s-fasen .stapel { transition: none !important; } }
+footer a { color: inherit; font-weight: 600; }
 
 /* ---- eigen leerpad maken ---- */
 .s-routes > div { display: grid; align-content: start; gap: .8rem; }
 .s-routes .knop { justify-self: start; }
-.s-code { margin: 0; padding: .8rem 1rem; border-radius: .8rem; background: var(--inkt); color: var(--papier); font: .8rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.s-code { margin: 0; padding: .8rem 1rem; border-radius: .8rem; background: var(--inkt); color: #fff; font: .8rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 #maken .s-breed + .s-stappen + .s-breed { margin-top: 2.6rem; }

@@ -1,7 +1,6 @@
-// De docent: de maker van het leerpad als coach in de les. Standaard is dat het
-// karakter uit karakter.js; met een uiterlijk een getekend persoon, met een foto die foto. Zonder DOM: geeft strings terug, zodat het getest kan worden.
+// De docent: de maker van het leerpad, die uitlegt wat je miste. In beeld met een eigen foto, of getekend met
+// `uiterlijk`; anders alleen met een letter. Mot (mot.js) is het karakter. Zonder DOM: geeft strings terug.
 // Wat in een docent-object mag staan, controleert controleerDocent in leerpad.js.
-import { karakter } from './karakter.js';
 
 export const STANDAARD = { huid: '#e3ab85', haar: '#5a2f1d', jas: '#22577a', kapsel: 'lang', bril: false };
 
@@ -25,7 +24,7 @@ const licht = (k, p) => `color-mix(in srgb, ${k} ${p}%, #fff)`;
 // 'fout') en style.css beweegt ernaartoe; leven.js laat de docent knipperen, rondkijken en praten.
 export function borstbeeld(docent, stemming = 'rust') {
   if (docent?.foto) return `<span class="docent-kop foto ${stemming}"><img src="${esc(docent.foto)}" alt=""></span>`;
-  if (!docent?.uiterlijk) return karakter(stemming);
+  if (!docent?.uiterlijk) return `<span class="docent-kop letter" aria-hidden="true">${esc(String(docent?.naam ?? '').trim()[0] ?? '')}</span>`;
   const { huid, haar, jas, kapsel, bril } = { ...STANDAARD, ...docent?.uiterlijk };
   const schaduw = donker(huid, 85), lijn = donker(haar, 70), mouw = donker(jas, 90);
   const achter = kapsel === 'lang' ? `<path d="M42 66 Q38 22 80 20 Q124 20 120 68 Q119 98 126 118 Q108 130 96 118 H60 Q48 130 34 118 Q42 98 42 66Z" fill="${haar}"/>` : '';
