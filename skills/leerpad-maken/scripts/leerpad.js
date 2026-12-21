@@ -34,6 +34,38 @@ export function controleerOefeningen(o) {
   return f;
 }
 
+// De docent (optioneel): wie de lessen geeft. Uiterlijk en foto komen in de opmaak terecht, dus daar mag
+// alleen een vaste vorm in: hexkleuren, een kapsel uit de lijst, en een ingesloten png, jpeg of webp.
+export const KAPSELS = ['lang', 'kort', 'kaal'];
+const ZIN_SOORTEN = ['goed', 'fout', 'klaar'];
+const MAX_FOTO = 200_000; // tekens; de foto staat in localStorage, samen met het leerpad
+const isObject = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+export function controleerDocent(d) {
+  if (!isObject(d)) return ['"docent" moet een object zijn met minstens een "naam"'];
+  const f = [];
+  if (!kortGenoeg(d.naam, 40)) f.push('"docent.naam" ontbreekt of is langer dan 40 tekens');
+  if (d.rol !== undefined && !kortGenoeg(d.rol, 40)) f.push('"docent.rol" moet tekst zijn van maximaal 40 tekens');
+  if (d.foto !== undefined && (typeof d.foto !== 'string' || d.foto.length > MAX_FOTO || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(d.foto))) f.push(`"docent.foto" moet een ingesloten png, jpeg of webp zijn (data:image/...;base64,...) van maximaal ${MAX_FOTO / 1000}.000 tekens`);
+  const u = d.uiterlijk;
+  if (u !== undefined && !isObject(u)) f.push('"docent.uiterlijk" moet een object zijn');
+  else if (u) {
+    for (const k of ['huid', 'haar', 'jas']) if (u[k] !== undefined && !(typeof u[k] === 'string' && /^#[0-9a-f]{6}$/i.test(u[k]))) f.push(`"docent.uiterlijk.${k}" moet een kleur zijn als "#22577a"`);
+    if (u.kapsel !== undefined && !KAPSELS.includes(u.kapsel)) f.push(`"docent.uiterlijk.kapsel" moet een van deze zijn: ${KAPSELS.join(', ')}`);
+    if (u.bril !== undefined && typeof u.bril !== 'boolean') f.push('"docent.uiterlijk.bril" moet true of false zijn');
+  }
+  const z = d.zinnen;
+  if (z !== undefined && !isObject(z)) f.push('"docent.zinnen" moet een object zijn met "goed", "fout" en/of "klaar"');
+  else if (z) for (const k of ZIN_SOORTEN) if (z[k] !== undefined && (!Array.isArray(z[k]) || !z[k].length || z[k].length > 20 || z[k].some((x) => !kortGenoeg(x, 120)))) f.push(`"docent.zinnen.${k}" moet een lijst van 1 tot 20 zinnen zijn, elk maximaal 120 tekens`);
+  return f;
+}
+// Alleen de bekende velden, zodat er niets onbekends in de opslag of een download belandt.
+const kies = (o, velden) => Object.fromEntries(velden.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+const schoneDocent = (d) => ({
+  ...kies(d, ['naam', 'rol', 'foto']),
+  ...(d.uiterlijk ? { uiterlijk: kies(d.uiterlijk, ['huid', 'haar', 'jas', 'kapsel', 'bril']) } : {}),
+  ...(d.zinnen ? { zinnen: kies(d.zinnen, ZIN_SOORTEN) } : {}),
+});
+
 const plek = (oi, o, ii, z) => `Onderwerp ${oi + 1}${tekst(o?.naam) ? ` "${o.naam.slice(0, 40)}"` : ''}${ii === undefined ? '' : `, inzicht ${ii + 1}${tekst(z?.titel) ? ` "${z.titel.slice(0, 50)}"` : ''}`}`;
 
 // Controleert een leerpad. Geeft { fouten: [...], waarschuwingen: [...] }.
@@ -44,6 +76,7 @@ export function controleerLeerpad(p) {
   if (!kortGenoeg(p.titel, LIMIET.titel)) fouten.push(`"titel" van het leerpad ontbreekt of is langer dan ${LIMIET.titel} tekens`);
   if (p.gemaaktDoorAI !== undefined && typeof p.gemaaktDoorAI !== 'boolean') fouten.push('"gemaaktDoorAI" moet true of false zijn');
   for (const veld of ['beschrijving', 'bron']) if (p[veld] !== undefined && !kortGenoeg(p[veld], LIMIET.kern)) fouten.push(`"${veld}" van het leerpad moet tekst zijn`);
+  if (p.docent !== undefined) fouten.push(...controleerDocent(p.docent));
   const ow = p.onderwerpen;
   if (!Array.isArray(ow) || !ow.length) { fouten.push('"onderwerpen" ontbreekt of is leeg'); return { fouten, waarschuwingen }; }
   if (ow.length > MAX.onderwerpen) fouten.push(`Te veel onderwerpen: ${ow.length}, maximaal ${MAX.onderwerpen}`);
@@ -108,7 +141,7 @@ export function naarKaartjes(p, gemaakt = new Date().toISOString()) {
   // twee onderwerpnamen die dezelfde slug geven ("AI!" en "AI?") krijgen een nummer
   const gezien = new Set();
   for (const o of onderwerpen) { let s = o.slug, n = 2; while (gezien.has(s)) s = `${o.slug}-${n++}`; o.slug = s; gezien.add(s); }
-  return { gemaakt, titel: p.titel.trim(), beschrijving: p.beschrijving?.trim?.() ?? '', gemaaktDoorAI: p.gemaaktDoorAI === true, onderwerpen, kaarten };
+  return { gemaakt, titel: p.titel.trim(), beschrijving: p.beschrijving?.trim?.() ?? '', gemaaktDoorAI: p.gemaaktDoorAI === true, ...(p.docent ? { docent: schoneDocent(p.docent) } : {}), onderwerpen, kaarten };
 }
 
 // Terug naar het leerpad-formaat, om een pad als bestand te bewaren en te delen.
@@ -119,6 +152,7 @@ export function naarLeerpad(d) {
   return {
     formaat: FORMAAT, titel: d.titel ?? 'Leerpad', ...(d.beschrijving ? { beschrijving: d.beschrijving } : {}),
     ...(bron ? { bron } : {}), gemaaktDoorAI: d.gemaaktDoorAI === true,
+    ...(d.docent ? { docent: d.docent } : {}),
     onderwerpen: d.onderwerpen.filter((o) => o.eenheden.length).map((o) => ({
       naam: o.naam, ...(o.intro ? { intro: o.intro } : {}), ...(o.kern?.length ? { kern: o.kern } : {}),
       inzichten: o.eenheden.flat().map((id) => kaart.get(id)).filter((k) => k?.oef).map((k) => ({

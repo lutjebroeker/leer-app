@@ -2,6 +2,7 @@ import { verwerkLes, streak, dagString, niveau, naarVolgend, NIVEAUNAMEN, lesXP,
 import { bouwLes, bouwHerhaling, LESSEN_PER_EENHEID, schud } from './les.js';
 import { vlam, icoon } from './figuur.js';
 import { bouwwerk, stand, stenenVan, tint, MAX_STENEN } from './bouwwerk.js';
+import { borstbeeld, zeg } from './docent.js';
 import { geluid, zetGeluid } from './geluid.js';
 import { zaaiDemo } from './demo.js';
 import { controleerLeerpad, leesTekst, naarKaartjes, naarLeerpad, slugVan } from './leerpad.js';
@@ -65,6 +66,7 @@ const idsVan = (o) => o.eenheden.flat();
 const vandaag = () => dagString();
 const vandaagXP = () => S.dagen[vandaag()]?.xp ?? 0;
 const teHerhalen = () => kaartjes().filter((k) => k.oef && S.staten[k.id] && S.staten[k.id].due <= vandaag());
+const docent = () => S.data?.docent ?? null;
 const eenheidKlaar = (o, i) => (S.eenheden[`${o.slug}:${i}`] ?? 0) >= LESSEN_PER_EENHEID;
 const eenheidOpen = (o, i) => i === 0 || eenheidKlaar(o, i - 1);
 
@@ -125,6 +127,15 @@ function zin() {
   return `Dagdoel gehaald. Alles wat je nu nog doet is extra.`;
 }
 
+// De docent met een tekstballon. `inhoud` is al veilige HTML.
+const spreekt = (inhoud, stemming = 'rust', kop = `<small>${esc(docent().naam)}${docent().rol ? `, ${esc(docent().rol)}` : ''}</small>`) => `<div class="docent">${borstbeeld(docent(), stemming)}
+  <div class="zegt">${kop}${inhoud}</div></div>`;
+// De kop van een oefening: met docent stelt die de vraag, anders staat hij los in het scherm.
+const vraagKop = (soort, opdracht = '') => {
+  const p = `<p class="soort">${soort}</p>${opdracht ? `<p class="opdracht">${esc(opdracht)}</p>` : ''}`;
+  return docent() ? spreekt(p) : p;
+};
+
 // Stenen van een groep inzichten samen.
 const stenen = (ids) => ids.reduce((n, id) => n + stenenVan(S.staten[id]), 0);
 let bewaarStand = 0;
@@ -146,7 +157,7 @@ function tuin() {
     <div class="bouwveld">
       ${werk.svg}
       <p class="stand"><b>${werk.totaal}</b><span>van ${werk.max} stenen vrijgespeeld</span></p>
-      <p class="coach" aria-live="polite">${esc(zin())}</p>
+      ${docent() ? `<div class="docent los">${borstbeeld(docent())}<p class="coach" aria-live="polite">${esc(zin())}</p></div>` : `<p class="coach" aria-live="polite">${esc(zin())}</p>`}
     </div>
     ${h ? `<button class="herhaal" id="herhaal">${icoon.herhaal}<span><b>Zet ${h} ${h === 1 ? 'steen' : 'stenen'} vast</b><span class="klein">${h} ${h === 1 ? 'inzicht is' : 'inzichten zijn'} aan de beurt</span></span></button>` : ''}
     <div class="dagdoel">
@@ -274,7 +285,7 @@ function rNieuw(x) {
   return `<p class="soort nieuw">${icoon.ster.replace('<svg', '<svg style="width:1.1rem;height:1.1rem"')}Nieuw inzicht</p>
     <div class="nieuw-kaart">
       <h1>${esc(x.titel)}</h1>
-      <p class="kort">${esc(x.kort)}</p>
+      ${docent() ? spreekt(`<p class="kort">${esc(x.kort)}</p>`) : `<p class="kort">${esc(x.kort)}</p>`}
       <div class="tekst-vlak lees-antwoord"><p>${esc(x.kern)}</p></div>
       ${x.toepassing ? `<details class="uitklap"><summary>${OPEN ? 'In de praktijk' : 'Wat dit voor jou betekent'}</summary><p>${esc(x.toepassing)}</p></details>` : ''}
       ${x.bron ? `<p class="klein">Bron: ${esc(x.bron)}</p>` : ''}
@@ -282,27 +293,27 @@ function rNieuw(x) {
 }
 function rKeuze(x) {
   const kop = x.type === 'situatie'
-    ? `<p class="soort">Welk inzicht past hier?</p><div class="tekst-vlak"><p>${esc(x.situatie)}</p></div>`
-    : `<p class="soort">Kies het goede antwoord</p><p class="opdracht">${esc(x.vraag)}</p>`;
+    ? `${vraagKop('Welk inzicht past hier?')}<div class="tekst-vlak"><p>${esc(x.situatie)}</p></div>`
+    : vraagKop('Kies het goede antwoord', x.vraag);
   return `${kop}<div class="opties">${x.opties.map((o, i) => `<button class="optie" data-i="${i}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>${voet()}`;
 }
 function rStelling(x) {
-  return `<p class="soort">Waar of niet waar?</p><p class="opdracht">${esc(x.tekst)}</p>
+  return `${vraagKop('Waar of niet waar?', x.tekst)}
     <div class="opties twee"><button class="optie" data-i="1" aria-pressed="false">Waar</button><button class="optie" data-i="0" aria-pressed="false">Niet waar</button></div>${voet()}`;
 }
 function rInvullen(x) {
   const [voor, na] = x.zin.split('___');
-  return `<p class="soort">Vul het ontbrekende woord in</p>
+  return `${vraagKop('Vul het ontbrekende woord in')}
     <p class="invul-zin">${esc(voor)}<button class="gat" id="gat" aria-label="Leeg vak">&nbsp;</button>${esc(na)}</p>
     <div class="woorden">${x.keuzes.map((w, i) => `<button class="woord" data-i="${i}" aria-pressed="false">${esc(w)}</button>`).join('')}</div>${voet()}`;
 }
 function rKoppel(x) {
-  return `<p class="soort">Koppel elk inzicht aan wat het betekent</p>
+  return `${vraagKop('Koppel elk inzicht aan wat het betekent')}
     <div class="koppel"><div class="kolom links">${x.links.map((p) => `<button class="optie" data-kant="l" data-id="${esc(p.id)}" aria-pressed="false">${esc(p.tekst)}</button>`).join('')}</div>
     <div class="kolom">${x.rechts.map((p) => `<button class="optie" data-kant="r" data-id="${esc(p.id)}" aria-pressed="false">${esc(p.tekst)}</button>`).join('')}</div></div>`;
 }
 function rOpen(x) {
-  return `<p class="soort">Zeg het eerst hardop of in je hoofd</p><p class="opdracht">${esc(x.vraag)}</p>
+  return `${vraagKop('Zeg het eerst hardop of in je hoofd', x.vraag)}
     <div id="antwoord"></div>${voet('Toon antwoord', false)}`;
 }
 
@@ -395,12 +406,15 @@ function oordeel(x, goed, uitleg) {
   toonFeedback(goed, uitleg, x.id);
 }
 
+// Een eigen bron per inzicht ("Les 3") is de plek in de cursus. Is de bron overal gelijk, dan zegt hij niets.
+const lesplek = (k) => (k?.bron && kaartjes().some((y) => y.bron !== k.bron) ? k.bron : '');
 const LOF = ['Goed zo', 'Klopt', 'Precies', 'Sterk', 'Helemaal goed'];
 function toonFeedback(goed, uitleg, id) {
   goed ? geluid.goed() : geluid.fout();
   const k = id ? kaart(id) : null;
+  const kop = (t) => `<h2>${goed ? icoon.vink : icoon.sluit}${t}</h2>`;
   const html = `<div class="feedback ${goed ? 'goed' : 'fout'}" role="status">
-    <h2>${goed ? icoon.vink : icoon.sluit}${goed ? LOF[Math.floor(Math.random() * LOF.length)] : 'Nog niet'}</h2>
+    ${docent() ? spreekt(`<p>${esc(zeg(docent(), goed ? 'goed' : 'fout'))}${!goed && lesplek(k) ? ` Kijk het terug in <b>${esc(lesplek(k))}</b>.` : ''}</p>`, goed ? 'goed' : 'fout', kop(goed ? 'Goed' : 'Niet goed')) : kop(goed ? LOF[Math.floor(Math.random() * LOF.length)] : 'Nog niet')}
     ${uitleg ? `<p>${uitleg}</p>` : ''}
     ${!goed && k ? `<details class="uitklap"><summary>Lees het inzicht: ${esc(k.titel.split(/,| — /)[0])}</summary><p>${esc(k.kern)}</p>${k.bron ? `<p class="bronregel">Bron: ${esc(k.bron)}</p>` : ''}</details>` : ''}
     ${!goed && id ? '<p class="bronregel">Deze vraag komt aan het eind nog een keer.</p>' : ''}
@@ -434,12 +448,13 @@ function feest() {
   scherm(`
     ${lesIds.length ? bouwwerk({ groepen: [{ slug: 'les', naam: 'Deze les', ids: lesIds }], staten: S.staten, vorig: voorStand }).svg.replace('class="bouwwerk"', 'class="bouwwerk les-bouw"') : ''}
     <h1>${xp.perfect ? 'Foutloos' : 'Les klaar'}</h1>
-    ${erbij > 0 ? `<p><b>+${erbij} ${erbij === 1 ? 'steen' : 'stenen'} vrijgespeeld.</b> Ze vallen zo op je bouwwerk.</p>` : ''}
+    ${erbij > 0 && !docent() ? `<p><b>+${erbij} ${erbij === 1 ? 'steen' : 'stenen'} vrijgespeeld.</b> Ze vallen zo op je bouwwerk.</p>` : ''}
     <div class="uitslag">
       <div><small>XP</small><b>+${xp.totaal}</b></div>
       <div><small>SCORE</small><b>${score}%</b></div>
       <div><small>TIJD</small><b>${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</b></div>
     </div>
+    ${docent() ? spreekt(`<p>${erbij > 0 ? `<b>+${erbij} ${erbij === 1 ? 'steen' : 'stenen'}.</b> ` : ''}${esc(zeg(docent(), 'klaar'))}</p>`, 'goed') : ''}
     ${streakOp ? `<p class="streak-plus">${vlam(true)}${reeks} ${reeks === 1 ? 'dag' : 'dagen'} op rij</p>` : ''}
     ${doelNu ? '<p><b>Dagdoel gehaald.</b></p>' : `<p class="klein">${Math.min(dag.xp, S.dagdoel)} / ${S.dagdoel} XP vandaag</p>`}
     <div style="width:100%;margin-top:auto;display:grid;gap:.5rem">
@@ -600,6 +615,7 @@ function controleer() {
   uit.innerHTML = `<div class="tekst-vlak goed-vlak">
     <h2>${esc(data.titel)}</h2>
     <p>${data.onderwerpen.length} ${data.onderwerpen.length === 1 ? 'onderwerp' : 'onderwerpen'} · ${data.kaarten.length} inzichten</p>
+    ${data.docent ? `<p class="klein">Met ${esc(data.docent.naam)} als docent.</p>` : ''}
     ${data.gemaaktDoorAI ? '<p class="klein">Door AI geschreven zonder bron. De app laat dat zien op je startscherm.</p>' : ''}
     ${bestaat ? '<p class="klein">Je hebt al een leerpad met deze naam. Dit vervangt de inhoud; wat je al kende, blijft staan.</p>' : ''}
     ${waarschuwingen.length ? `<details class="uitklap"><summary>${waarschuwingen.length} opmerking${waarschuwingen.length === 1 ? '' : 'en'}</summary><ul>${waarschuwingen.map((w) => `<li class="klein">${esc(w)}</li>`).join('')}</ul></details>` : ''}

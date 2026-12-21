@@ -6,7 +6,7 @@ license: MIT
 
 # Een leerpad maken voor Leer
 
-Leer (https://leer.jellespek.nl) is een gratis leer-app in Duolingo-stijl: korte lessen, herhaling op het juiste moment, een moestuin die groeit als je iets onthoudt. Jij maakt het bestand dat iemand daar importeert. Het formaat staat in `formaat.md` naast dit bestand. Lees dat eerst helemaal.
+Leer (https://leer.jellespek.nl) is een gratis leer-app in Duolingo-stijl: korte lessen, herhaling op het juiste moment, een bouwwerk dat groeit als je iets onthoudt. Jij maakt het bestand dat iemand daar importeert. Het formaat staat in `formaat.md` naast dit bestand. Lees dat eerst helemaal.
 
 ## 1. Wat is de bron
 
@@ -40,6 +40,8 @@ Schrijf in de taal van de gebruiker, of van de bron als die anders is en de gebr
 **Feiten.** In situaties en meerkeuzevragen mag je gewone, verzonnen details gebruiken (een collega, een winkel, een rapport). Over het onderwerp zelf verzin je niets. Uit een bron: verzin niets wat er niet in staat, geen getallen, namen of bronnen. Een getal uit de bron mag; een ander getal mag alleen als fout antwoord. Zonder bron: schrijf alleen wat algemeen aanvaard is en wat je zeker weet. Laat percentages, jaartallen, namen van onderzoekers en productdetails die verouderen weg. Twijfel je, laat het inzicht dan weg. Verschilt iets per taal of versie (software, regels per land), kies dan die van de gebruiker en zeg welke je aanneemt. Een onderwerp met een paar trefwoorden ("Excel: formules, sneltoetsen") telt als onderwerp zonder bron.
 
 **Talen leren.** Een inzicht is een zin of een kleine groep woorden met dezelfde functie ("Groeten: buongiorno tot de middag, buonasera daarna"). In `kern` staat de vorm, de betekenis en wanneer je hem gebruikt. Een titel mag dan de vorm "Quanto costa: hoeveel kost het" hebben. Test in de oefeningen herkennen en kiezen: welke zin zeg je hier, wat betekent dit, welk woord ontbreekt. Gebruik alleen vormen die je zeker weet, en geen streektaal of zeldzame uitzonderingen.
+
+**Docent.** Maakt iemand het leerpad van een eigen cursus of training, vraag dan of die als docent in de app wil staan. Zo ja, vul `docent` in met naam, uiterlijk of foto, en eigen zinnen in de toon van de cursus. Zet dan ook per inzicht de les in `bron`. Zet nooit een echt persoon als docent neer zonder dat die dat wil. In andere gevallen laat je `docent` weg.
 
 ## 4. Controleren
 

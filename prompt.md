@@ -17,6 +17,7 @@ Vorm (alle velden zijn verplicht tenzij er "mag" staat):
   "beschrijving": "<mag: één zin>",
   "bron": "<mag: waar de inhoud vandaan komt>",
   "gemaaktDoorAI": <true als er geen bron is, anders false>,
+  "docent": <mag, alleen als ik zelf de docent ben: { "naam": "<mijn naam>", "rol": "je docent", "zinnen": { "goed": ["<reactie op goed antwoord>"], "fout": ["<reactie op fout antwoord>"], "klaar": ["<zin na de les>"] } }, anders weglaten>,
   "onderwerpen": [
     {
       "naam": "<max. 60 tekens, uniek>",
