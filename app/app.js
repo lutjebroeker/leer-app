@@ -3,6 +3,7 @@ import { bouwLes, bouwHerhaling, LESSEN_PER_EENHEID, schud } from './les.js';
 import { vlam, icoon } from './figuur.js';
 import { bouwwerk, stand, stenenVan, tint, MAX_STENEN } from './bouwwerk.js';
 import { borstbeeld, zeg } from './docent.js';
+import { leef } from './leven.js';
 import { merkStijl } from './merk.js';
 import { geluid, zetGeluid } from './geluid.js';
 import { zaaiDemo } from './demo.js';
@@ -122,6 +123,7 @@ function scherm(html, { tabs = false, klasse = '' } = {}) {
       <button data-tab="profiel" ${tab === 'profiel' ? 'aria-current="page"' : ''}>${icoon.profiel}Profiel</button>
     </nav>` : ''}`;
   $$('[data-tab]').forEach((b) => (b.onclick = () => { tab = b.dataset.tab; tab === 'tuin' ? tuin() : profiel(); }));
+  leef($app);
   window.scrollTo(0, 0);
 }
 const sterren = (n) => `<span class="sterren" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => icoon.ster.replace('<svg', `<svg class="${i <= n ? 'aan' : ''}"`)).join('')}</span>`;
@@ -190,7 +192,7 @@ function tuin() {
     <div class="bouwveld">
       ${werk.svg}
       <p class="stand"><b>${werk.totaal}</b><span>van ${werk.max} stenen vrijgespeeld</span></p>
-      ${docent() ? `<div class="docent los">${borstbeeld(docent())}<p class="coach" aria-live="polite">${esc(zin())}</p></div>` : `<p class="coach" aria-live="polite">${esc(zin())}</p>`}
+      ${docent() ? `<div class="docent los">${borstbeeld(docent(), 'zwaai')}<p class="coach" aria-live="polite">${esc(zin())}</p></div>` : `<p class="coach" aria-live="polite">${esc(zin())}</p>`}
     </div>
     ${h ? `<button class="herhaal" id="herhaal">${icoon.herhaal}<span><b>Zet ${h} ${h === 1 ? 'steen' : 'stenen'} vast</b><span class="klein">${h} ${h === 1 ? 'inzicht is' : 'inzichten zijn'} aan de beurt</span></span></button>` : ''}
     ${v ? `<button class="herhaal" id="volgende">${icoon.ster}<span><b>Start les ${v.nr}</b><span class="klein">${esc(v.naam)}</span></span></button>` : ''}
@@ -455,6 +457,10 @@ function toonFeedback(goed, uitleg, id) {
     ${!goed && id ? '<p class="bronregel">Deze vraag komt aan het eind nog een keer.</p>' : ''}
     <button class="knop ${goed ? 'groen' : 'rood'}" id="door">Door</button></div>`;
   const v = $('.les-voet'); if (v) v.outerHTML = html; else $('.scherm').insertAdjacentHTML('beforeend', html);
+  if (docent()) { // de docent verhuist van de vraag naar de reactie, zodat er steeds één in beeld is
+    $$('.scherm > .docent, .nieuw-kaart > .docent').forEach((d) => d.classList.add('weg'));
+    leef($('.feedback'));
+  }
   const c = $('.combo'); if (c) { c.className = `combo ${L.combo >= 3 ? 'aan' : ''}`; c.textContent = L.combo >= 3 ? `${L.combo} op rij` : ''; }
   $('#door').focus({ preventScroll: true });
   $('#door').onclick = () => { L.i++; toonItem(); };
@@ -489,7 +495,7 @@ function feest() {
       <div><small>SCORE</small><b>${score}%</b></div>
       <div><small>TIJD</small><b>${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</b></div>
     </div>
-    ${docent() ? spreekt(`<p>${erbij > 0 ? `<b>+${erbij} ${erbij === 1 ? 'steen' : 'stenen'}.</b> ` : ''}${esc(zeg(docent(), 'klaar'))}</p>`, 'goed') : ''}
+    ${docent() ? spreekt(`<p>${erbij > 0 ? `<b>+${erbij} ${erbij === 1 ? 'steen' : 'stenen'}.</b> ` : ''}${esc(zeg(docent(), 'klaar'))}</p>`, 'zwaai') : ''}
     ${streakOp ? `<p class="streak-plus">${vlam(true)}${reeks} ${reeks === 1 ? 'dag' : 'dagen'} op rij</p>` : ''}
     ${doelNu ? '<p><b>Dagdoel gehaald.</b></p>' : `<p class="klein">${Math.min(dag.xp, S.dagdoel)} / ${S.dagdoel} XP vandaag</p>`}
     <div style="width:100%;margin-top:auto;display:grid;gap:.5rem">
@@ -671,7 +677,7 @@ function welkomCursus() {
   const lessen = onderwerpen().reduce((n, o) => n + o.eenheden.length * LESSEN_PER_EENHEID, 0);
   scherm(`${merkRegel()}
     <div class="midden welkom">
-      ${d.docent ? borstbeeld(d.docent, 'goed') : voorbeeldBouw()}
+      ${d.docent ? borstbeeld(d.docent, 'zwaai') : voorbeeldBouw()}
       <h1>${esc(d.titel)}</h1>
       ${d.docent ? `<p class="klein">Met ${esc(d.docent.naam)}${d.docent.rol ? `, ${esc(d.docent.rol)}` : ''}</p>` : ''}
       <p>${esc(lijst?.length ? zeg(d.docent, 'welkom') : d.beschrijving || 'Korte lessen, zodat je onthoudt wat je geleerd hebt.')}</p>
