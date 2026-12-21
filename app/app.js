@@ -89,7 +89,7 @@ async function haal() {
     return bewaar();
   }
   if (CURSUS !== null) {
-    const r = await fetch('/api/cursus', { headers: { 'x-cursus': CURSUS }, cache: 'no-store' });
+    const r = await fetch(`/api/cursus?c=${encodeURIComponent(CURSUS)}`, { cache: 'no-store' });
     if (r.status === 404) throw Object.assign(new Error('onbekend'), { code: 404 });
     if (!r.ok) throw new Error('server ' + r.status);
     S.data = naarKaartjes(await r.json()); return bewaar();
