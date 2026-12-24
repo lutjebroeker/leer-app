@@ -3,17 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#ffc52e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Leer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="icon-180.png">
 <title>Leer</title>
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="srs.js">
+<link rel="modulepreload" href="les.js">
+<link rel="modulepreload" href="doel.js">
+<link rel="modulepreload" href="leerpad.js">
+<link rel="modulepreload" href="mot.js">
+<link rel="modulepreload" href="docent.js">
+<link rel="modulepreload" href="merk.js">
+<link rel="modulepreload" href="leven.js">
+<link rel="modulepreload" href="figuur.js">
+<link rel="modulepreload" href="geluid.js">
+<link rel="modulepreload" href="maak.js">
+<link rel="modulepreload" href="agenda.js">
+<link rel="modulepreload" href="demo.js">
 </head>
 <body>
-<main id="app" aria-live="polite"></main>
+<main id="app"><p class="laden">Even laden…</p></main>
+<noscript><p class="laden">Deze app heeft JavaScript nodig. Zet het aan in je browser, of open de pagina in Safari of Chrome.</p></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

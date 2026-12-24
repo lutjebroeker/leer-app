@@ -1,4 +1,4 @@
-Je maakt een leerpad voor de leer-app Leer (https://leer.jellespek.nl). Het resultaat is één JSON-bestand dat ik daar importeer.
+Je maakt een leerpad voor de leer-app Leer (https://leer-demo.vercel.app). Het resultaat is één JSON-bestand dat ik daar importeer.
 
 MIJN BRON: [plak hier je notities of tekst, of schrijf alleen het onderwerp, bijvoorbeeld "Italiaans voor op reis, beginner"]
 VOOR WIE EN HOE GROOT: [bijvoorbeeld "voor mezelf, beginner, 4 onderwerpen van 6 inzichten"]
@@ -17,6 +17,8 @@ Vorm (alle velden zijn verplicht tenzij er "mag" staat):
   "beschrijving": "<mag: één zin>",
   "bron": "<mag: waar de inhoud vandaan komt>",
   "gemaaktDoorAI": <true als er geen bron is, anders false>,
+  "doel": <mag: { "waarvoor": "<wat ik met de kennis ga doen, max. 160 tekens>", "onderwerpen": ["<naam van een onderwerp hieronder, letterlijk>"], "weken": <1 tot 26> }, afgeleid uit mijn bron; weet je het niet, vraag het dan bij stap 1>,
+  "docent": <mag, alleen als ik zelf de docent ben: { "naam": "<mijn naam>", "rol": "je docent", "zinnen": { "goed": ["<reactie op goed antwoord>"], "fout": ["<reactie op fout antwoord>"], "klaar": ["<zin na de les>"] } }, anders weglaten>,
   "onderwerpen": [
     {
       "naam": "<max. 60 tekens, uniek>",
@@ -28,6 +30,7 @@ Vorm (alle velden zijn verplicht tenzij er "mag" staat):
           "kort": "<de kern in één zin, max. 120 tekens>",
           "kern": "<2 tot 5 zinnen: wat is het, waarom, wat doe je ermee>",
           "inDePraktijk": "<mag: 1 tot 3 zinnen met een concrete toepassing>",
+          "doe": "<mag: één opdracht die ik vandaag kan doen>",
           "vraag": "<open vraag die je alleen beantwoordt als je de kern snapt>",
           "meerkeuze": { "vraag": "<vraag>", "opties": ["<JUIST antwoord>", "<fout>", "<fout>", "<fout>"], "uitleg": "<waarom het juiste klopt>" },
           "stellingen": [
@@ -35,6 +38,7 @@ Vorm (alle velden zijn verplicht tenzij er "mag" staat):
             { "tekst": "<onware stelling: een kernelement omgedraaid>", "waar": false, "uitleg": "<wat het wel is>" }
           ],
           "invullen": { "zin": "<zin met precies één ___>", "antwoord": "<wat op ___ hoort>", "afleiders": ["<fout>", "<fout>", "<fout>"] },
+          "zinnen": [{ "zin": "<mag: tweede zin met precies één ___>", "antwoord": "<ander woord dan hierboven>" }],
           "situatie": "<2 of 3 zinnen over een concreet moment waarop dit inzicht het antwoord is, zonder het inzicht te noemen of de belangrijke woorden uit de titel te gebruiken>"
         }
       ]
