@@ -12,17 +12,18 @@ export const plusDagen = (datum, n) => {
 
 // grade: 0 = fout, 1 = moeizaam, 2 = wist ik
 export function beoordeel(staat, grade, vandaag) {
-  let { reps = 0, interval = 0, ease = 2.5 } = staat ?? {};
+  let { reps = 0, interval = 0, ease = 2.5, keer = reps, mis = 0 } = staat ?? {}; // keer: hoe vaak gezien, ook na een fout. mis: hoe vaak fout sinds het zat
   if (grade === 0) {
-    reps = 0; interval = 1; ease = Math.max(1.3, ease - 0.2);
+    reps = 0; interval = 1; ease = Math.max(1.3, ease - 0.2); mis++;
   } else if (grade === 1) {
     reps = Math.max(1, reps); interval = Math.max(1, Math.round(Math.max(interval, 1) * 1.2)); ease = Math.max(1.3, ease - 0.05);
   } else {
     reps += 1;
     interval = reps === 1 ? 1 : reps === 2 ? 3 : Math.round(interval * ease);
     ease += 0.05;
+    if (interval >= 7) mis = 0;
   }
-  return { reps, interval, ease, due: plusDagen(vandaag, interval) };
+  return { reps, interval, ease, keer: keer + 1, ...(mis ? { mis } : {}), due: plusDagen(vandaag, interval) };
 }
 
 // Vaste, herhaalbare volgorde voor nieuwe kaartjes (geen willekeur bij elke herlaad).
@@ -62,7 +63,7 @@ export function telStanden(ids, staten, vandaag) {
 export const dagenTot = (datum, vandaag) => Math.round((new Date(`${datum}T12:00`) - new Date(`${vandaag}T12:00`)) / 864e5);
 
 // Cijfer per kaart na een les, alleen uit eerste pogingen (een herkansing komt nadat het antwoord al getoond is).
-// Open vraag telt als eigen oordeel. 2 = alle eerste pogingen goed, 1 = gemengd, 0 = alle eerste pogingen fout.
+// Open vraag telt als eigen oordeel, goed met een hint telt half. 2 = alle eerste pogingen goed, 1 = gemengd, 0 = alle eerste pogingen fout.
 export function cijferPerKaart(resultaten) {
   const per = {};
   for (const r of resultaten) if ((r.poging ?? 1) === 1) (per[r.id] ??= []).push(r);
@@ -70,7 +71,7 @@ export function cijferPerKaart(resultaten) {
   for (const [id, rs] of Object.entries(per)) {
     const open = rs.find((r) => r.type === 'open');
     if (open) { uit[id] = open.cijfer; continue; }
-    const fout = rs.some((r) => !r.goed), goed = rs.some((r) => r.goed);
+    const fout = rs.some((r) => !r.goed || r.hulp), goed = rs.some((r) => r.goed);
     uit[id] = !fout ? 2 : goed ? 1 : 0;
   }
   return uit;

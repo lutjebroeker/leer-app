@@ -6,7 +6,7 @@ license: MIT
 
 # Een leerpad maken voor Leer
 
-Leer (https://leer.jellespek.nl) is een gratis leer-app: korte lessen en herhaling op het juiste moment. Mot, een pluizige mot, eet woorden uit de cursuszinnen (`invullen.zin`) die je dreigt te vergeten, en de lezer typt ze terug. Die zinnen staan groot in beeld, dus maak ze op zichzelf leesbaar en het weggelaten woord het kernwoord: liefst één woord, hooguit drie. Jij maakt het bestand dat iemand daar importeert. Het formaat staat in `formaat.md` naast dit bestand. Lees dat eerst helemaal.
+Leer (https://leer-demo.vercel.app) is een gratis leer-app: korte lessen en herhaling op het juiste moment. Mot, een pluizige mot, eet woorden uit de cursuszinnen (`invullen.zin`) die je dreigt te vergeten, en de lezer typt ze terug. Die zinnen staan groot in beeld, dus maak ze op zichzelf leesbaar en het weggelaten woord het kernwoord: liefst één woord, hooguit drie. Jij maakt het bestand dat iemand daar importeert. Het formaat staat in `formaat.md` naast dit bestand. Lees dat eerst helemaal.
 
 ## 1. Wat is de bron
 
@@ -43,7 +43,7 @@ Schrijf in de taal van de gebruiker, of van de bron als die anders is en de gebr
 
 **Leerdoel.** Leid uit de notities of het gesprek af waar iemand de kennis voor nodig heeft, en vul `doel` in: een concreet moment of resultaat ("een salarisgesprek voeren"), de onderwerpen die daarvoor nodig zijn en een datum of aantal weken. Staat het in de notities, noem dan de plek in `doel.bron`. Laat het doel tegelijk met de indeling zien. Vind je niets, vraag er dan één keer naar, en laat `doel` weg als er geen antwoord komt. Verzin geen doel.
 
-**Docent.** Maakt iemand het leerpad van een eigen cursus of training, vraag dan of die als docent in de app wil staan. Vul `docent` in met naam en eigen zinnen in de toon van de cursus, en als die in beeld wil ook `foto` of `uiterlijk`. Vul ook `merk` in met de naam en kleur van de cursus. Zet dan ook per inzicht de les in `bron`. Zet nooit een echt persoon als docent neer zonder dat die dat wil. In andere gevallen laat je `docent` weg.
+**Docent.** Maakt iemand het leerpad van een eigen cursus of training, vraag dan of die als docent in de app wil staan. Vul `docent` in met naam en eigen zinnen in de toon van de cursus, en als die in beeld wil ook `foto`. Vul ook `merk` in met de naam en kleur van de cursus. Zet dan ook per inzicht de les in `bron`. Zet nooit een echt persoon als docent neer zonder dat die dat wil. In andere gevallen laat je `docent` weg.
 
 ## 4. Controleren
 
@@ -69,7 +69,7 @@ De app controleert het bestand bij het importeren ook. Bij een fout geeft hij ee
 
 - Lever één bestand op: `<korte-naam>.leerpad.json`. In Claude Code schrijf je het in de huidige map, in claude.ai maak je het als downloadbaar bestand. Plak de JSON niet in je antwoord als het bestand meer dan een paar inzichten bevat.
 - Vertel de gebruiker in drie regels hoe het verder gaat:
-  1. Open https://leer.jellespek.nl/app en kies "Importeer een leerpad".
+  1. Open https://leer-demo.vercel.app/app en kies "Importeer een leerpad".
   2. Kies het bestand, of plak de inhoud.
   3. Op een iPhone zet je de app eerst op het beginscherm en importeer je daarna in die app.
 - Noem hoeveel onderwerpen en inzichten het zijn. Bij `gemaaktDoorAI: true` zeg je dat de inhoud uit algemene kennis komt, en dat de gebruiker die moet controleren voor iets waar veel van afhangt.

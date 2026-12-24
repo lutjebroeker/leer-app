@@ -1,9 +1,10 @@
 // Het leerdoel: welke onderwerpen, tegen welke datum en waar je het voor gebruikt. Hier staat wat je er nu van
 // onthoudt en wat je vandaag moet doen om het te halen. Geen DOM, zodat het testbaar is.
-import { plusDagen, dagenTot } from './srs.js';
+import { plusDagen, dagenTot, beoordeel } from './srs.js';
 
 export const VAST = 7;        // een inzicht "zit" als je het een week of langer onthoudt
 export const AANLOOP = 5;     // dagen tussen leren en zitten: terughalen na 1 en na 3 dagen, plus een dag speling
+export const ACHTERSTAND = 8;  // zo veel woorden te laat: eerst terughalen, pas daarna iets nieuws
 export const MAX_NIEUW = 8;   // meer nieuwe inzichten op één dag blijven niet hangen
 
 const idsVoor = (slugs, onderwerpen) => onderwerpen.filter((o) => slugs.includes(o.slug)).flatMap((o) => o.eenheden.flat());
@@ -18,13 +19,34 @@ export function planVan(doel, onderwerpen, staten, vandaag, nieuwVandaag = []) {
   const gedaan = nieuwVandaag.filter((id) => ids.includes(id)).length;
   const nodig = Math.ceil((nieuwIds.length + gedaan) / Math.max(1, dagenOver - AANLOOP));
   const perDag = Math.min(MAX_NIEUW, nodig);
-  const nieuw = nieuwIds.slice(0, Math.max(0, perDag - gedaan));
+  const nieuw = weg.filter((id) => staten[id].due < vandaag).length >= ACHTERSTAND ? [] : nieuwIds.slice(0, Math.max(0, perDag - gedaan));
   return {
     totaal: ids.length, geleerd: ids.length - nieuwIds.length, vast, dagenOver, perDag, weg, nieuw,
     klaarVandaag: !weg.length && !nieuw.length,
     gehaald: ids.length > 0 && vast === ids.length, verlopen: dagenOver < 0,
     haalbaar: nodig <= MAX_NIEUW && (!nieuwIds.length || dagenOver >= AANLOOP),
   };
+}
+// Wat er de komende dagen aankomt als je elke dag doet wat er staat. Een schatting: ze gaat ervan uit dat je alles weet.
+export function vooruit(doel, onderwerpen, staten, vandaag, dagen = 7, vandaagKlaar = true) {
+  let st = { ...staten }; const uit = [];
+  for (let i = 0; i <= dagen; i++) {
+    const dag = plusDagen(vandaag, i), p = planVan(doel, onderwerpen, st, dag);
+    if (i > 0) uit.push({ dag, terug: p.weg.length, nieuw: p.nieuw.length });
+    if (i === 0 && vandaagKlaar) continue;
+    for (const id of [...p.weg, ...p.nieuw]) st[id] = beoordeel(st[id], 2, dag);
+  }
+  return uit;
+}
+// De dag waarop alles zit als je dit tempo houdt.
+export function klaarOp(doel, onderwerpen, staten, vandaag, max = 200) {
+  let st = { ...staten };
+  for (let i = 0; i <= max; i++) {
+    const dag = plusDagen(vandaag, i), p = planVan(doel, onderwerpen, st, dag);
+    if (p.gehaald) return dag;
+    for (const id of [...p.weg, ...p.nieuw]) st[id] = beoordeel(st[id], 2, dag);
+  }
+  return null;
 }
 // De eerste datum die wel lukt, met hooguit `perDag` nieuwe per dag.
 export const haalbareDatum = (nieuw, vandaag, perDag = MAX_NIEUW) => plusDagen(vandaag, Math.ceil(nieuw / perDag) + AANLOOP);

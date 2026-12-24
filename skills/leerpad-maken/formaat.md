@@ -8,10 +8,12 @@ Eén JSON-bestand per leerpad, in UTF-8, met de extensie `.leerpad.json`. Het be
 |---|---|---|
 | `formaat` | ja | altijd `"leer-leerpad/1"` |
 | `titel` | ja | naam van het leerpad, max. 100 tekens |
+| `taal` | nee | taalcode als "it-IT" bij een leerpad voor een vreemde taal; dan leest de app `uitspraak` voor |
 | `beschrijving` | nee | één of twee zinnen |
 | `bron` | nee | waar de inhoud vandaan komt, bijvoorbeeld "Eigen notities" of de titel van een boek. Geldt voor elk inzicht zonder eigen `bron`. |
 | `gemaaktDoorAI` | nee | `true` als er geen bron is en de inhoud uit algemene kennis komt. Standaard `false`. |
-| `merk` | nee | `{ "naam": max. 40 tekens, "kleur": "#22577a", "logo": ingesloten plaatje, zelfde regels als `docent.foto` }`. De kleur wordt de achtergrond van de hele app. De app kiest zelf donkere of witte tekst en schuift de kleur zo nodig iets op, zodat alles leesbaar blijft. |
+| `merk` | nee | `{ "naam": max. 40 tekens, "kleur": "#22577a", "logo": ingesloten plaatje, zelfde regels als `docent.foto`, "link": webadres met https://, "linkTekst": max. 40 tekens }`. De link staat bij Instellingen en groot in beeld als de cursist de cursus af heeft. De kleur wordt de achtergrond van de hele app. De app kiest zelf donkere of witte tekst en schuift de kleur zo nodig iets op, zodat alles leesbaar blijft. |
+| `mot` | nee | `false` haalt Mot, de mot die opeet wat je vergeet, uit de app. Doe dat bij onderwerpen waar een grap niet past. De docent legt dan alleen uit. |
 | `doel` | nee | het leerdoel dat de app voorstelt, zie hieronder |
 | `docent` | nee | wie de lessen geeft, zie hieronder. Zonder `docent` legt niemand op naam uit; Mot is er altijd. |
 | `onderwerpen` | ja | lijst van 1 tot 30 onderwerpen, in de volgorde waarin je ze wilt leren |
@@ -35,8 +37,7 @@ De docent heet je welkom en legt uit na elk antwoord. Bedoeld voor de maker van 
 |---|---|---|
 | `naam` | ja | max. 40 tekens |
 | `rol` | nee | max. 40 tekens, bijvoorbeeld "je docent" |
-| `uiterlijk` | nee | `{ "huid", "haar", "jas": kleuren als "#22577a", "kapsel": "lang", "kort" of "kaal", "bril": true/false }` voor een getekend persoon. Zonder `uiterlijk` en `foto` staat er alleen de eerste letter van de naam |
-| `foto` | nee | een vierkante foto in plaats van de tekening: `data:image/jpeg;base64,...` (ook png of webp), max. 200.000 tekens, dus ongeveer 300 bij 300 pixels |
+| `foto` | nee | een vierkante foto. Zonder foto staat de eerste letter van de naam er. `data:image/jpeg;base64,...` (ook png of webp), max. 200.000 tekens, dus ongeveer 300 bij 300 pixels |
 | `zinnen` | nee | `{ "welkom": [...], "goed": [...], "fout": [...], "klaar": [...] }`: 1 tot 20 zinnen per lijst, max. 120 tekens per zin. Zonder eigen zinnen gebruikt de app standaardzinnen. |
 
 Geef je inzichten een eigen `bron`, zoals "les 3, minuut 12", dan verwijst de docent bij een fout antwoord naar die plek.
@@ -58,11 +59,14 @@ Geef je inzichten een eigen `bron`, zoals "les 3, minuut 12", dan verwijst de do
 | `kort` | ja | de kern in één zin, max. 120 tekens, zonder de titel te begrijpen |
 | `kern` | ja | 2 tot 5 zinnen: wat is het, waarom klopt het, wat doe je ermee |
 | `inDePraktijk` | nee | 1 tot 3 zinnen: een concrete toepassing |
+| `uitspraak` | nee | alleen bij een vreemde taal, samen met `taal` op het leerpad: wat de app voorleest, in die taal en zonder Nederlands ertussen |
+| `doe` | nee, wel aangeraden | één opdracht die de lezer vandaag kan doen, in de gebiedende wijs. De app toont er één aan het eind van een les. |
 | `vraag` | ja | open vraag die je alleen kunt beantwoorden als je de kern snapt |
 | `bron` | nee | alleen als dit inzicht een andere bron heeft dan het leerpad, bijvoorbeeld een ander boek. Bij eigen notities is één `bron` op het leerpad genoeg. |
 | `meerkeuze` | ja | `{ "vraag", "opties": [4 teksten, de eerste is juist], "uitleg" }` |
 | `stellingen` | ja | minstens 2: `{ "tekst", "waar": true/false, "uitleg" }`, minstens één ware en één onware |
 | `invullen` | ja | `{ "zin" met precies één ___, "antwoord", "afleiders": [minstens 2] }` |
+| `zinnen` | nee, wel aangeraden | 1 of meer extra cursuszinnen: `[{ "zin" met precies één ___, "antwoord" }]`, elk met een ander weggelaten woord dan `invullen`. De app wisselt ze af bij het herhalen. |
 | `situatie` | ja | 2 of 3 zinnen, minstens 30 tekens, waarin dit inzicht het antwoord is |
 
 ## Voorbeeld met één onderwerp en één inzicht

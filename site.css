@@ -45,7 +45,8 @@ h3 { font-size: 1.25rem; margin-bottom: .45rem; }
 
 /* ---- voor wie ---- */
 .s-twee { display: grid; gap: 1.4rem; margin-top: 2.6rem; }
-@media (min-width: 760px) { .s-twee { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .s-twee { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); } }
+.s-doel { display: flex; flex-direction: column; } .s-doel > p:last-child { margin-top: auto; padding-top: 1.4rem; }
 .s-doel { padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: 1.4rem; background: #fff; --inkt: #1d1023; --zacht: #63566a; color: #1d1023; }
 .s-doel h3 { font-size: 1.6rem; }
 .s-doel ul { margin: 1.2rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; }

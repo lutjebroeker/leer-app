@@ -1,6 +1,7 @@
 {
   "formaat": "leer-leerpad/1",
   "titel": "Italiaans voor op reis",
+  "taal": "it-IT",
   "beschrijving": "De Italiaanse zinnen die je op reis het meest nodig hebt, voor wie bij nul begint.",
   "gemaaktDoorAI": true,
   "doel": {
@@ -57,7 +58,14 @@
               "arrivederci"
             ]
           },
-          "situatie": "Het is half negen 's ochtends en je stapt een kleine bakkerij binnen. De eigenaar kijkt op van de toonbank."
+          "situatie": "Het is half negen 's ochtends en je stapt een kleine bakkerij binnen. De eigenaar kijkt op van de toonbank.",
+          "zinnen": [
+            {
+              "zin": "Goedenavond, vanaf de late middag: ___.",
+              "antwoord": "buonasera"
+            }
+          ],
+          "uitspraak": "Buongiorno. Buonasera."
         },
         {
           "titel": "Ciao bij bekenden, salve bij iedereen",
@@ -82,7 +90,7 @@
               "uitleg": "Ciao betekent hoi en ook doei."
             },
             {
-              "tekst": "Salve is alleen bedoeld voor goede vrienden.",
+              "tekst": "Salve zeg je tegen goede vrienden, niet tegen een onbekende.",
               "waar": false,
               "uitleg": "Salve is juist neutraal en past ook bij onbekenden."
             }
@@ -96,7 +104,14 @@
               "scusi"
             ]
           },
-          "situatie": "Je oude studievriend uit Bologna staat op het perron op je te wachten. Je loopt op hem af en wilt hem losjes begroeten."
+          "situatie": "Je oude studievriend uit Bologna staat op het perron op je te wachten. Je loopt op hem af en wilt hem losjes begroeten.",
+          "zinnen": [
+            {
+              "zin": "Een neutrale groet voor iedereen: ___.",
+              "antwoord": "salve"
+            }
+          ],
+          "uitspraak": "Ciao, come stai? Salve."
         },
         {
           "titel": "Per favore betekent alsjeblieft",
@@ -135,7 +150,14 @@
               "arrivederci"
             ]
           },
-          "situatie": "Je staat aan de toonbank van een bakkerij en wijst naar een broodje. Je wilt het netjes bestellen en niet bot overkomen."
+          "situatie": "Je staat aan de toonbank van een bakkerij en wijst naar een broodje. Je wilt het netjes bestellen en niet bot overkomen.",
+          "zinnen": [
+            {
+              "zin": "Il conto, per ___.",
+              "antwoord": "favore"
+            }
+          ],
+          "uitspraak": "Un caffè, per favore."
         },
         {
           "titel": "Grazie is dank je, prego is graag gedaan",
@@ -174,7 +196,14 @@
               "arrivederci"
             ]
           },
-          "situatie": "Een ober zet net je bord pasta op tafel en schenkt water bij. Je wilt laten merken dat je dat waardeert."
+          "situatie": "Een ober zet net je bord pasta op tafel en schenkt water bij. Je wilt laten merken dat je dat waardeert.",
+          "zinnen": [
+            {
+              "zin": "Iemand bedankt jou. Je antwoordt: ___.",
+              "antwoord": "prego"
+            }
+          ],
+          "uitspraak": "Grazie. Prego."
         },
         {
           "titel": "Scusi om iemand aan te spreken of sorry te zeggen",
@@ -199,7 +228,7 @@
               "uitleg": "Het werkt als pardon, mag ik even iets vragen."
             },
             {
-              "tekst": "Scusi is de losse vorm die je alleen tegen vrienden zegt.",
+              "tekst": "Scusi is de losse vorm die je tegen vrienden zegt.",
               "waar": false,
               "uitleg": "Scusi is juist de beleefde vorm voor onbekenden."
             }
@@ -213,7 +242,14 @@
               "Arrivederci"
             ]
           },
-          "situatie": "In een volle bus stap je per ongeluk op de voet van een oudere dame. Je wilt meteen laten merken dat het je spijt."
+          "situatie": "In een volle bus stap je per ongeluk op de voet van een oudere dame. Je wilt meteen laten merken dat het je spijt.",
+          "zinnen": [
+            {
+              "zin": "Je loopt tegen iemand aan. Je zegt: ___!",
+              "antwoord": "scusi"
+            }
+          ],
+          "uitspraak": "Scusi, dov'è la stazione?"
         },
         {
           "titel": "Arrivederci bij het weggaan",
@@ -252,7 +288,14 @@
               "prego"
             ]
           },
-          "situatie": "Je hebt afgerekend bij de kapper en pakt je jas. Je loopt naar de deur en wilt netjes afscheid nemen."
+          "situatie": "Je hebt afgerekend bij de kapper en pakt je jas. Je loopt naar de deur en wilt netjes afscheid nemen.",
+          "zinnen": [
+            {
+              "zin": "Je verlaat de winkel: ___ e grazie.",
+              "antwoord": "arrivederci"
+            }
+          ],
+          "uitspraak": "Grazie e arrivederci."
         }
       ]
     },
@@ -305,7 +348,14 @@
               "bicchiere"
             ]
           },
-          "situatie": "Je loopt met je partner een trattoria binnen. De zaak is nog half leeg en een ober komt op jullie af met de menukaarten."
+          "situatie": "Je loopt met je partner een trattoria binnen. De zaak is nog half leeg en een ober komt op jullie af met de menukaarten.",
+          "zinnen": [
+            {
+              "zin": "Met z'n drieën vraag je: un tavolo per ___.",
+              "antwoord": "tre"
+            }
+          ],
+          "uitspraak": "Un tavolo per due, per favore."
         },
         {
           "titel": "Vorrei: ik zou graag willen",
@@ -344,7 +394,14 @@
               "Arrivederci"
             ]
           },
-          "situatie": "De ober staat met zijn blokje naast je en kijkt je afwachtend aan. Je weet al welke pasta je neemt en zoekt een beleefde manier om dat te zeggen."
+          "situatie": "De ober staat met zijn blokje naast je en kijkt je afwachtend aan. Je weet al welke pasta je neemt en zoekt een beleefde manier om dat te zeggen.",
+          "zinnen": [
+            {
+              "zin": "Buongiorno, ___ un gelato, per favore.",
+              "antwoord": "vorrei"
+            }
+          ],
+          "uitspraak": "Vorrei una pizza margherita, per favore."
         },
         {
           "titel": "Un caffè is een espresso",
@@ -383,7 +440,14 @@
               "conto"
             ]
           },
-          "situatie": "Het is half elf en je staat aan de toonbank van een drukke bar. Je wilt snel een klein, sterk kopje zwarte koffie."
+          "situatie": "Het is half elf en je staat aan de toonbank van een drukke bar. Je wilt snel een klein, sterk kopje zwarte koffie.",
+          "zinnen": [
+            {
+              "zin": "Koffie met opgeschuimde melk bestel je zo: un ___, per favore.",
+              "antwoord": "cappuccino"
+            }
+          ],
+          "uitspraak": "Un caffè, per favore."
         },
         {
           "titel": "Acqua naturale is zonder bubbels, frizzante met",
@@ -422,7 +486,14 @@
               "rosso"
             ]
           },
-          "situatie": "De ober zet de menukaarten neer en vraagt wat je wilt drinken. Je hebt dorst en wilt een fles bruisend water."
+          "situatie": "De ober zet de menukaarten neer en vraagt wat je wilt drinken. Je hebt dorst en wilt een fles bruisend water.",
+          "zinnen": [
+            {
+              "zin": "Water met bubbels is acqua ___.",
+              "antwoord": "frizzante"
+            }
+          ],
+          "uitspraak": "Acqua naturale. Acqua frizzante."
         },
         {
           "titel": "Un bicchiere di vino: een glas wijn",
@@ -435,7 +506,7 @@
             "opties": [
               "Un bicchiere di vino bianco",
               "Un bicchiere di vino rosso",
-              "Una bottiglia di acqua",
+              "Una bottiglia di vino rosso",
               "Un bicchiere di latte"
             ],
             "uitleg": "Bianco is wit, rosso is rood. Una bottiglia is een fles."
@@ -461,7 +532,14 @@
               "naturale"
             ]
           },
-          "situatie": "Je eet alleen in een trattoria. Een hele fles is te veel, maar bij je biefstuk wil je wel iets roods om te drinken."
+          "situatie": "Je eet alleen in een trattoria. Een hele fles is te veel, maar bij je biefstuk wil je wel iets roods om te drinken.",
+          "zinnen": [
+            {
+              "zin": "Een glas witte wijn is un bicchiere di vino ___.",
+              "antwoord": "bianco"
+            }
+          ],
+          "uitspraak": "Un bicchiere di vino rosso."
         },
         {
           "titel": "Il conto, per favore: de rekening graag",
@@ -500,7 +578,14 @@
               "treno"
             ]
           },
-          "situatie": "Het dessert is op en je zit al een kwartier te wachten, maar er komt niemand meer langs met iets. Je wilt betalen en verder."
+          "situatie": "Het dessert is op en je zit al een kwartier te wachten, maar er komt niemand meer langs met iets. Je wilt betalen en verder.",
+          "zinnen": [
+            {
+              "zin": "De ober loopt langs. Je vraagt: il ___, per favore.",
+              "antwoord": "conto"
+            }
+          ],
+          "uitspraak": "Il conto, per favore."
         }
       ]
     },
@@ -548,12 +633,19 @@
             "zin": "Scusi, ___ la stazione?",
             "antwoord": "dov'è",
             "afleiders": [
-              "quanto costa",
               "vorrei",
-              "prego"
+              "prendo",
+              "grazie"
             ]
           },
-          "situatie": "Je loopt door een smal straatje in Napels en bent je kaart kwijt. Je wilt weten hoe je bij het treinstation komt en spreekt een voorbijganger aan."
+          "situatie": "Je loopt door een smal straatje in Napels en bent je kaart kwijt. Je wilt weten hoe je bij het treinstation komt en spreekt een voorbijganger aan.",
+          "zinnen": [
+            {
+              "zin": "Je zoekt de wc: scusi, ___ il bagno?",
+              "antwoord": "dov'è"
+            }
+          ],
+          "uitspraak": "Scusi, dov'è la stazione?"
         },
         {
           "titel": "A destra is rechts, a sinistra is links",
@@ -565,7 +657,7 @@
             "vraag": "Iemand zegt: sempre dritto. Wat doe je?",
             "opties": [
               "Je loopt rechtdoor",
-              "Je slaat rechtsaf",
+              "Je slaat hier rechtsaf",
               "Je slaat linksaf",
               "Je keert om"
             ],
@@ -592,7 +684,14 @@
               "favore"
             ]
           },
-          "situatie": "Een vriendelijke man legt uit hoe je bij de kerk komt. Hij wijst met zijn arm eerst de ene kant op, en bij de bakker de andere kant."
+          "situatie": "Een vriendelijke man legt uit hoe je bij de kerk komt. Hij wijst met zijn arm eerst de ene kant op, en bij de bakker de andere kant.",
+          "zinnen": [
+            {
+              "zin": "Linksaf heet in het Italiaans a ___.",
+              "antwoord": "sinistra"
+            }
+          ],
+          "uitspraak": "A destra. A sinistra."
         },
         {
           "titel": "È lontano? betekent is het ver?",
@@ -631,7 +730,14 @@
               "frizzante"
             ]
           },
-          "situatie": "Je staat bij je hotel en wilt naar het museum. Je twijfelt of je kunt lopen of beter een taxi neemt, en vraagt het aan de receptie."
+          "situatie": "Je staat bij je hotel en wilt naar het museum. Je twijfelt of je kunt lopen of beter een taxi neemt, en vraagt het aan de receptie.",
+          "zinnen": [
+            {
+              "zin": "Dichtbij is in het Italiaans ___.",
+              "antwoord": "vicino"
+            }
+          ],
+          "uitspraak": "È lontano?"
         },
         {
           "titel": "Un biglietto per Firenze: een kaartje naar Florence",
@@ -643,7 +749,7 @@
             "vraag": "Wat betekent un biglietto per Roma?",
             "opties": [
               "Een kaartje naar Rome",
-              "Een tafel in Rome",
+              "Een tafel voor twee in Rome",
               "De trein uit Rome",
               "Het station van Rome"
             ],
@@ -670,7 +776,14 @@
               "bicchiere"
             ]
           },
-          "situatie": "Je staat aan het loket van het station in Milaan. Je wilt vandaag nog met de trein naar Venetië."
+          "situatie": "Je staat aan het loket van het station in Milaan. Je wilt vandaag nog met de trein naar Venetië.",
+          "zinnen": [
+            {
+              "zin": "Twee kaartjes naar Rome: due ___ per Roma.",
+              "antwoord": "biglietti"
+            }
+          ],
+          "uitspraak": "Un biglietto per Firenze, per favore."
         },
         {
           "titel": "Andata e ritorno is een retourtje",
@@ -695,7 +808,7 @@
               "uitleg": "Solo is alleen, andata is de heenreis."
             },
             {
-              "tekst": "Andata e ritorno is alleen de terugreis.",
+              "tekst": "Andata e ritorno is de terugreis.",
               "waar": false,
               "uitleg": "Andata e ritorno is heen en terug."
             }
@@ -709,7 +822,14 @@
               "vicino"
             ]
           },
-          "situatie": "Je logeert in Florence en wilt een dag naar Pisa. 's Avonds wil je weer in je eigen hotel slapen, dus je wilt meteen voor beide ritten betalen."
+          "situatie": "Je logeert in Florence en wilt een dag naar Pisa. 's Avonds wil je weer in je eigen hotel slapen, dus je wilt meteen voor beide ritten betalen.",
+          "zinnen": [
+            {
+              "zin": "Alleen de heenreis: solo ___.",
+              "antwoord": "andata"
+            }
+          ],
+          "uitspraak": "Andata e ritorno."
         },
         {
           "titel": "A che ora parte? Hoe laat vertrekt hij?",
@@ -721,7 +841,7 @@
             "vraag": "Wat vraag je met a che ora parte il treno?",
             "opties": [
               "Hoe laat vertrekt de trein?",
-              "Waar is de trein?",
+              "Waar vertrekt de trein vandaag?",
               "Hoeveel kost de trein?",
               "Is de trein ver weg?"
             ],
@@ -748,7 +868,14 @@
               "vorrei"
             ]
           },
-          "situatie": "Je hebt een treinrit naar Bologna gekocht maar ziet nergens een bord met tijden. Je wilt weten of je nog tijd hebt voor een broodje."
+          "situatie": "Je hebt een treinrit naar Bologna gekocht maar ziet nergens een bord met tijden. Je wilt weten of je nog tijd hebt voor een broodje.",
+          "zinnen": [
+            {
+              "zin": "Hoe laat vertrekt de bus? A che ___ parte l'autobus?",
+              "antwoord": "ora"
+            }
+          ],
+          "uitspraak": "A che ora parte il treno per Bologna?"
         }
       ]
     },
@@ -801,7 +928,14 @@
               "vorrei"
             ]
           },
-          "situatie": "Op de markt ligt een mooie leren riem, maar er hangt geen prijskaartje aan. De verkoper staat ernaast."
+          "situatie": "Op de markt ligt een mooie leren riem, maar er hangt geen prijskaartje aan. De verkoper staat ernaast.",
+          "zinnen": [
+            {
+              "zin": "Hoeveel kosten ze samen? Quanto ___?",
+              "antwoord": "costano"
+            }
+          ],
+          "uitspraak": "Scusi, quanto costa questa borsa?"
         },
         {
           "titel": "Sto solo guardando: ik kijk alleen even",
@@ -813,7 +947,7 @@
             "vraag": "Een verkoper vraagt of ze je kan helpen, maar je kijkt nog rond. Wat zeg je?",
             "opties": [
               "Sto solo guardando, grazie",
-              "Il conto, per favore",
+              "Il conto, per favore, grazie",
               "Lo prendo, grazie",
               "Un biglietto, per favore"
             ],
@@ -840,7 +974,14 @@
               "frizzante"
             ]
           },
-          "situatie": "Je loopt een schoenenwinkel binnen om wat rond te neuzen. Meteen komt er een verkoopster naar je toe die vraagt of ze iets voor je kan doen."
+          "situatie": "Je loopt een schoenenwinkel binnen om wat rond te neuzen. Meteen komt er een verkoopster naar je toe die vraagt of ze iets voor je kan doen.",
+          "zinnen": [
+            {
+              "zin": "Ik kijk alleen even: ___ solo guardando.",
+              "antwoord": "sto"
+            }
+          ],
+          "uitspraak": "Sto solo guardando, grazie."
         },
         {
           "titel": "Lo prendo: ik neem het",
@@ -865,7 +1006,7 @@
               "uitleg": "Het betekent ik neem het."
             },
             {
-              "tekst": "Lo prendo betekent ik kijk alleen even.",
+              "tekst": "Lo prendo betekent ik kijk even rond.",
               "waar": false,
               "uitleg": "Ik kijk alleen even is sto solo guardando."
             }
@@ -879,7 +1020,14 @@
               "ritorno"
             ]
           },
-          "situatie": "Je hebt het horloge drie keer omgedaan en de prijs valt mee. Je draait je om naar de verkoper en wilt laten weten dat je het koopt."
+          "situatie": "Je hebt het horloge drie keer omgedaan en de prijs valt mee. Je draait je om naar de verkoper en wilt laten weten dat je het koopt.",
+          "zinnen": [
+            {
+              "zin": "De tas is mooi en je koopt hem: ___.",
+              "antwoord": "la prendo"
+            }
+          ],
+          "uitspraak": "Questo libro è bello. Lo prendo."
         },
         {
           "titel": "Posso pagare con la carta? Kan ik pinnen?",
@@ -891,7 +1039,7 @@
             "vraag": "Wat vraag je met posso pagare con la carta?",
             "opties": [
               "Kan ik met de kaart betalen?",
-              "Mag ik de menukaart zien?",
+              "Mag ik de menukaart nog even zien?",
               "Waar is de geldautomaat?",
               "Hoeveel kost het kaartje?"
             ],
@@ -918,7 +1066,14 @@
               "lontano"
             ]
           },
-          "situatie": "Je staat bij de kassa van een kleine winkel met een fles olijfolie. Je hebt geen euro's op zak, alleen je bankpas."
+          "situatie": "Je staat bij de kassa van een kleine winkel met een fles olijfolie. Je hebt geen euro's op zak, alleen je bankpas.",
+          "zinnen": [
+            {
+              "zin": "Mag ik met de kaart betalen? ___ pagare con la carta?",
+              "antwoord": "Posso"
+            }
+          ],
+          "uitspraak": "Posso pagare con la carta?"
         },
         {
           "titel": "In contanti betekent contant",
@@ -957,7 +1112,14 @@
               "conto"
             ]
           },
-          "situatie": "Bij een ijskraampje betaal je liever met de munten die je nog in je broekzak hebt. De verkoper wil weten hoe je afrekent."
+          "situatie": "Bij een ijskraampje betaal je liever met de munten die je nog in je broekzak hebt. De verkoper wil weten hoe je afrekent.",
+          "zinnen": [
+            {
+              "zin": "De kassa vraagt: ___ o carta?",
+              "antwoord": "contanti"
+            }
+          ],
+          "uitspraak": "In contanti."
         },
         {
           "titel": "Lo scontrino is de kassabon",
@@ -996,7 +1158,14 @@
               "bicchiere"
             ]
           },
-          "situatie": "Je hebt een paar schoenen gekocht en wilt ze misschien later ruilen. De verkoper geeft je het wisselgeld maar geen papiertje."
+          "situatie": "Je hebt een paar schoenen gekocht en wilt ze misschien later ruilen. De verkoper geeft je het wisselgeld maar geen papiertje.",
+          "zinnen": [
+            {
+              "zin": "Heeft u de kassabon voor mij? Lo ___, per favore.",
+              "antwoord": "scontrino"
+            }
+          ],
+          "uitspraak": "Lo scontrino, per favore."
         }
       ]
     },
@@ -1049,7 +1218,14 @@
               "scusi"
             ]
           },
-          "situatie": "Je ziet op het strand iemand in het water spartelen die niet meer boven komt. Je wilt dat de mensen om je heen het meteen merken."
+          "situatie": "Je ziet op het strand iemand in het water spartelen die niet meer boven komt. Je wilt dat de mensen om je heen het meteen merken.",
+          "zinnen": [
+            {
+              "zin": "Je bent in gevaar en roept: ___!",
+              "antwoord": "aiuto"
+            }
+          ],
+          "uitspraak": "Aiuto!"
         },
         {
           "titel": "Non parlo italiano: ik spreek geen Italiaans",
@@ -1061,7 +1237,7 @@
             "vraag": "Wat betekent non parlo italiano?",
             "opties": [
               "Ik spreek geen Italiaans",
-              "Ik begrijp het niet",
+              "Ik begrijp niet wat u zegt",
               "Spreekt u Engels?",
               "Ik kom uit Nederland"
             ],
@@ -1088,7 +1264,14 @@
               "vorrei"
             ]
           },
-          "situatie": "Een vrouw op straat begint een lang en snel verhaal tegen je in haar eigen taal. Je wilt haar vriendelijk laten weten dat je die taal niet beheerst."
+          "situatie": "Een vrouw op straat begint een lang en snel verhaal tegen je in haar eigen taal. Je wilt haar vriendelijk laten weten dat je die taal niet beheerst.",
+          "zinnen": [
+            {
+              "zin": "Ik spreek geen Italiaans: non ___ italiano.",
+              "antwoord": "parlo"
+            }
+          ],
+          "uitspraak": "Scusi, non parlo italiano."
         },
         {
           "titel": "Parla inglese? Spreekt u Engels?",
@@ -1127,7 +1310,14 @@
               "scontrino"
             ]
           },
-          "situatie": "Je moet bij de apotheek uitleggen welke medicijnen je zoekt. Dat lukt je niet in het Italiaans, maar in een andere taal wel."
+          "situatie": "Je moet bij de apotheek uitleggen welke medicijnen je zoekt. Dat lukt je niet in het Italiaans, maar in een andere taal wel.",
+          "zinnen": [
+            {
+              "zin": "Spreekt u Engels? ___ inglese?",
+              "antwoord": "Parla"
+            }
+          ],
+          "uitspraak": "Scusi, parla inglese?"
         },
         {
           "titel": "Non capisco: ik begrijp het niet",
@@ -1139,7 +1329,7 @@
             "vraag": "De conducteur zegt iets wat je niet verstaat. Wat zeg je?",
             "opties": [
               "Non capisco, può ripetere?",
-              "Non parlo, posso pagare?",
+              "Non parlo inglese, posso pagare?",
               "Lo prendo, grazie mille.",
               "Il conto, per favore."
             ],
@@ -1166,7 +1356,14 @@
               "costa"
             ]
           },
-          "situatie": "De man achter het loket geeft je snel uitleg over je overstap. Je hebt er geen woord van meegekregen en wilt het nog een keer horen."
+          "situatie": "De man achter het loket geeft je snel uitleg over je overstap. Je hebt er geen woord van meegekregen en wilt het nog een keer horen.",
+          "zinnen": [
+            {
+              "zin": "Kunt u het herhalen? Può ___, per favore?",
+              "antwoord": "ripetere"
+            }
+          ],
+          "uitspraak": "Non capisco, può ripetere?"
         },
         {
           "titel": "Ho bisogno di un medico: ik heb een dokter nodig",
@@ -1205,7 +1402,14 @@
               "scontrino"
             ]
           },
-          "situatie": "Je bent op een trap uitgegleden en je enkel wordt dik en blauw. Je kunt er bijna niet op staan en wilt dat iemand ernaar kijkt."
+          "situatie": "Je bent op een trap uitgegleden en je enkel wordt dik en blauw. Je kunt er bijna niet op staan en wilt dat iemand ernaar kijkt.",
+          "zinnen": [
+            {
+              "zin": "Ik heb een dokter nodig: ho ___ di un medico.",
+              "antwoord": "bisogno"
+            }
+          ],
+          "uitspraak": "Ho bisogno di un medico."
         },
         {
           "titel": "Ho perso betekent ik ben kwijt",
@@ -1244,7 +1448,14 @@
               "prendo"
             ]
           },
-          "situatie": "Terug in je hotel zoek je je tas helemaal door, maar je reisdocument zit er niet meer in. Je gaat naar het politiebureau om het te melden."
+          "situatie": "Terug in je hotel zoek je je tas helemaal door, maar je reisdocument zit er niet meer in. Je gaat naar het politiebureau om het te melden.",
+          "zinnen": [
+            {
+              "zin": "Ik ben mijn paspoort kwijt: ho perso il ___.",
+              "antwoord": "passaporto"
+            }
+          ],
+          "uitspraak": "Ho perso il passaporto."
         }
       ]
     }
